@@ -73,6 +73,7 @@
 
     --color-frame:       #0f0d1d;
     --color-frame-text:  #ece8fa;
+    --color-label-edge:  rgb(255 255 255 / 0.25);
 
     --color-paper:       #ebe6d6;  /* Papier etwas gedämpft, blendet weniger */
     --color-folder:      #d9c493;
