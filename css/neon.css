@@ -224,6 +224,108 @@ body,
   filter: drop-shadow(0 0 3px var(--uv-glow)) drop-shadow(0 0 10px var(--uv-glow));
 }
 
+/* ==========================================================
+   4. Verzweifelte Ermittlerin: Kritzeleien, Durchgestrichenes,
+      hektische Kreise – ebenfalls nur unter UV-Licht sichtbar
+   ========================================================== */
+
+/* Alle UV-Zeichnungen: nur Linien, in UV-Tinte */
+.uv-svg {
+  display: block;
+  fill: none;
+  stroke: var(--uv-ink, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .uv-svg {
+  filter: drop-shadow(0 0 3px var(--uv-glow)) drop-shadow(0 0 8px var(--uv-glow));
+}
+
+/* Durchgestrichen – dicker, leicht schräger Strich */
+.uv s {
+  text-decoration: line-through 3px var(--uv-ink, transparent);
+}
+
+.uv--desperate {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+/* Hektischer Kreis um das Fragezeichen der Polaroids */
+.polaroid__photo {
+  position: relative;
+}
+
+.uv--circle {
+  inset: 8%;
+  display: block !important; /* auch auf kleinen Bildschirmen: bleibt im Foto */
+}
+
+.uv--circle .uv-svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.5;
+}
+
+/* Positionen auf grossen Bildschirmen */
+.uv--portrait { left: 0;     top: calc(100% + 1rem); transform: rotate(-5deg); }
+.uv--status   { right: 0.5rem; top: calc(100% + 0.8rem); transform: rotate(3deg); } /* rechtsbündig: bleibt im Bild */
+.uv--news     { left: 0.5rem; top: calc(100% + 0.6rem); transform: rotate(-2deg); }
+.uv--contact  { right: 1rem; top: -3.2rem; font-size: 2.6rem; transform: rotate(12deg); }
+
+.uv--logbook {
+  right: -6.8rem;
+  top: 18%;
+  font-size: 1.6rem;
+  white-space: normal;
+  width: 6rem;
+  transform: rotate(6deg);
+}
+
+.uv--logbook .uv-svg--arrow {
+  width: 4.5rem;
+  margin-top: 0.3rem;
+  transform: rotate(20deg);
+}
+
+/* Strichliste auf dem Kork über dem Dossier */
+.uv--tally {
+  right: 2rem;
+  top: -3.6rem;
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.3rem;
+  transform: rotate(-4deg);
+}
+
+.uv-svg--tally {
+  width: 4.5rem;
+}
+
+/* Zickzack-Kritzelei unter der Notiz */
+.uv--memo {
+  left: -1rem;
+  top: calc(100% + 0.5rem);
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: rotate(-6deg);
+}
+
+.uv-svg--zigzag {
+  width: 9rem;
+}
+
+@media (min-width: 64rem) {
+  .uv--tally,
+  .uv--memo {
+    display: flex;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body,
   .note,
