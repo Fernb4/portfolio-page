@@ -5,6 +5,7 @@
 
 import { initNavigation } from "./navigation.js";
 import { initThreads } from "./threads.js";
+import { initFocus } from "./focus.js";
 
 // JavaScript läuft: Klasse wechseln, damit das CSS das Mobile-Menü
 // einklappen darf. Ohne JavaScript bleibt die Navigation immer sichtbar.
@@ -24,3 +25,4 @@ function setCurrentYear() {
 setCurrentYear();
 initNavigation(document.querySelector(".site-header"));
 initThreads(document.querySelector(".board"));
+initFocus(document.querySelector(".board"));
