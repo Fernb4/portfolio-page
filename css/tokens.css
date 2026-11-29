@@ -5,54 +5,69 @@
    ========================================================== */
 
 :root {
-  /* --- Farben: Hellmodus --- */
-  --color-bg:          #f7f5fc;  /* sehr helles Lavendel */
-  --color-surface:     #ffffff;
+  /* --- Board: Hellmodus = Korkwand --- */
+  --color-bg:          #c79b6b;  /* Kork */
+  --color-bg-speck:    #a87a4d;  /* dunklere Korkkörner */
+  --color-frame:       #6b4426;  /* Holzrahmen / Header */
+  --color-frame-text:  #fbf6ea;
+
+  /* --- Papier --- */
+  --color-paper:       #fbf8ef;
+  --color-folder:      #ecd8a8;  /* Aktendeckel */
+  --color-sticky:      #f6e27a;  /* gelber Notizzettel */
   --color-text:        #1e1a33;  /* fast schwarz mit Violettstich */
   --color-text-muted:  #4f4868;
-  --color-primary:     #4b3fa8;  /* kühles Violett – Grundfarbe */
-  --color-primary-soft:#e6e2f8;
-  --color-accent:      #e8a33d;  /* Safran – der bewusste Farbbruch */
-  --color-accent-text: #1e1a33;  /* Text auf Safran-Flächen */
-  --color-border:      #d9d4ec;
-  --color-focus:       #e8a33d;
+  --color-line:        #d9d2c0;  /* Linien auf Papier */
+
+  /* --- Akzente --- */
+  --color-primary:     #4b3fa8;  /* kühles Violett – Pins, Stempel, Links */
+  --color-accent:      #e8a33d;  /* Safran – Klebeband, Button */
+  --color-accent-text: #1e1a33;
+  --color-thread:      #b3261e;  /* rote Fäden – der Farbbruch */
+  --color-focus:       #4b3fa8;
+  --shadow-note:       0 2px 4px rgb(0 0 0 / 0.18), 0 10px 24px rgb(0 0 0 / 0.22);
 
   /* --- Schriften --- */
-  --font-heading: "Cormorant Garamond", Georgia, serif;
-  --font-body:    "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-type: "Special Elite", "Courier New", monospace;     /* Schreibmaschine */
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;             /* Handschrift */
 
   /* Schriftgrössen wachsen fliessend mit der Bildschirmbreite (clamp = min, ideal, max) */
   --text-sm:   0.9rem;
   --text-base: 1.0625rem;
   --text-lg:   clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
-  --text-xl:   clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
-  --text-2xl:  clamp(2.75rem, 1.8rem + 5vw, 5.5rem);
+  --text-xl:   clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  --text-2xl:  clamp(2.3rem, 1.4rem + 4vw, 4.5rem);
 
   /* --- Abstände --- */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
-  --space-lg: 3rem;
-  --space-xl: clamp(4rem, 3rem + 5vw, 7rem);
+  --space-lg: 2.5rem;
+  --space-xl: clamp(3rem, 2rem + 4vw, 5rem);
 
   /* --- Sonstiges --- */
-  --radius:        0.75rem;
-  --container-max: 70rem;
-  --header-height: 4.5rem;
+  --radius:        0.4rem;
+  --board-max:     78rem;
+  --header-height: 4.25rem;
 }
 
-/* --- Farben: Dunkelmodus (folgt vorerst der Systemeinstellung) --- */
+/* --- Dunkelmodus = nächtliche Ermittlung (folgt vorerst der Systemeinstellung) --- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg:          #15122a;
-    --color-surface:     #1f1b3a;
-    --color-text:        #ece8fa;
-    --color-text-muted:  #b9b2d6;
-    --color-primary:     #b7aef5;
-    --color-primary-soft:#2c2652;
-    --color-accent:      #f2b65a;
-    --color-accent-text: #15122a;
-    --color-border:      #3a3363;
+    --color-bg:          #1b1830;  /* dunkles Filz-Board mit Violettstich */
+    --color-bg-speck:    #26213f;
+    --color-frame:       #0f0d1d;
+    --color-frame-text:  #ece8fa;
+
+    --color-paper:       #ebe6d6;  /* Papier etwas gedämpft, blendet weniger */
+    --color-folder:      #d9c493;
+    --color-sticky:      #e6d36f;
+    --color-line:        #cfc7b2;
+
+    --color-primary:     #4b3fa8;  /* Violett bleibt: steht auf hellem Papier */
+    --color-thread:      #e0463c;  /* Fäden leuchten auf dunklem Grund heller */
     --color-focus:       #f2b65a;
+    --shadow-note:       0 2px 4px rgb(0 0 0 / 0.5), 0 12px 28px rgb(0 0 0 / 0.55);
   }
 }

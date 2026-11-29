@@ -38,9 +38,9 @@ img {
 h1,
 h2,
 h3 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.1;
+  font-family: var(--font-type);
+  font-weight: 400; /* Schreibmaschinenschrift hat nur eine Stärke */
+  line-height: 1.15;
   margin: 0 0 var(--space-sm);
 }
 
