@@ -10,13 +10,11 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const CONNECTIONS = [
   ["case", "photo1"],
   ["photo1", "status"],
-  ["case", "about"],
-  ["about", "skills"],
   ["status", "skills"],
-  ["about", "news"],
+  ["portrait", "about"],
+  ["about", "skills"],
   ["news", "photo2"],
   ["photo2", "memo"],
-  ["skills", "memo"],
   ["news", "logbook"],
   ["memo", "contact"],
   ["logbook", "contact"],
@@ -27,7 +25,7 @@ const CONNECTIONS = [
  * relativ zur linken oberen Ecke des Boards.
  */
 function anchorPoint(note, boardRect) {
-  const anchor = note.querySelector(".pin, .tape") ?? note;
+  const anchor = note.querySelector(":scope > .pin, :scope > div > .pin") ?? note.querySelector(".pin, .tape") ?? note;
   const rect = anchor.getBoundingClientRect();
   return {
     x: rect.left + rect.width / 2 - boardRect.left,
@@ -36,14 +34,25 @@ function anchorPoint(note, boardRect) {
 }
 
 /**
- * Pfad zwischen zwei Punkten, der in der Mitte leicht durchhängt –
- * wie ein echter Faden. Q = quadratische Bézierkurve.
+ * Pfad zwischen zwei Punkten, der locker durchhängt wie ein echter Faden.
+ * Kubische Bézierkurve (C): beide Kontrollpunkte liegen unterhalb der
+ * Verbindungslinie. Je länger der Faden, desto stärker der Bogen.
+ * Steile Fäden bekommen zusätzlich einen seitlichen Schwung,
+ * abwechselnd nach links und rechts (index).
  */
-function saggingPath(a, b) {
-  const distance = Math.hypot(b.x - a.x, b.y - a.y);
-  const midX = (a.x + b.x) / 2;
-  const midY = (a.y + b.y) / 2 + distance * 0.08;
-  return `M ${a.x} ${a.y} Q ${midX} ${midY} ${b.x} ${b.y}`;
+function saggingPath(a, b, index) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const distance = Math.hypot(dx, dy);
+  const sag = distance * 0.16;                              // Durchhang nach unten
+  const sway = (Math.abs(dy) / distance) * distance * 0.06; // seitlicher Schwung bei steilen Fäden
+  const side = index % 2 === 0 ? 1 : -1;
+
+  const c1x = a.x + dx * 0.25 + sway * side;
+  const c1y = a.y + dy * 0.25 + sag;
+  const c2x = a.x + dx * 0.75 + sway * side;
+  const c2y = a.y + dy * 0.75 + sag;
+  return `M ${a.x} ${a.y} C ${c1x} ${c1y} ${c2x} ${c2y} ${b.x} ${b.y}`;
 }
 
 /**
@@ -63,11 +72,20 @@ function draw(board, svg) {
     points[note.dataset.thread] = anchorPoint(note, boardRect);
   });
 
-  CONNECTIONS.forEach(([from, to]) => {
+  CONNECTIONS.forEach(([from, to], index) => {
     if (!points[from] || !points[to]) return;
     const path = document.createElementNS(SVG_NS, "path");
-    path.setAttribute("d", saggingPath(points[from], points[to]));
+    path.setAttribute("d", saggingPath(points[from], points[to], index));
     svg.append(path);
+  });
+
+  // Knoten über jedem Pin, damit die Fäden „festgeknotet“ wirken
+  Object.values(points).forEach(({ x, y }) => {
+    const knot = document.createElementNS(SVG_NS, "circle");
+    knot.setAttribute("cx", x);
+    knot.setAttribute("cy", y);
+    knot.setAttribute("r", 4);
+    svg.append(knot);
   });
 }
 
