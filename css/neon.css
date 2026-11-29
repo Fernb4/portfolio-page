@@ -358,6 +358,100 @@ body,
   }
 }
 
+/* ==========================================================
+   5. Grosse Verzweiflungs-Blöcke (.uv--rant)
+   Absolut positioniert, aber in einem Grid-Bereich des Boards:
+   grid-row / grid-column legen fest, auf welchen Bereich sich
+   top/left/bottom/right beziehen. Das Layout bleibt unverändert.
+   Wichtig: bei absoluter Position heisst ein fehlendes Ende „bis zum
+   Rand des Boards“ – darum immer „/ span 1“ angeben.
+   ========================================================== */
+
+.uv--rant {
+  white-space: normal;
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+
+.uv--rant p {
+  margin: 0;
+}
+
+/* Jede Zeile etwas schiefer als die vorherige – Hand wird unruhiger */
+.uv--rant p:nth-child(1) { transform: rotate(-2deg); }
+.uv--rant p:nth-child(2) { transform: rotate(1.5deg) translateX(0.6rem); }
+.uv--rant p:nth-child(3) { transform: rotate(-3deg) translateX(-0.3rem); }
+.uv--rant p:nth-child(4) { transform: rotate(2.5deg) translateX(0.8rem); }
+
+.rant__mid  { font-size: 1.9rem; }
+.rant__big  { font-size: 2.2rem; }
+.rant__last { font-size: 2.6rem; letter-spacing: 0.04em; }
+.rant__huge { font-size: 3.6rem; }
+
+/* Einfach, doppelt, dreifach unterstrichen – mit currentColor gezeichnet */
+.uu,
+.uuu {
+  padding-bottom: 0.25em;
+  background-repeat: no-repeat;
+}
+
+.uu {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor);
+  background-size: 100% 2px, 90% 2px;
+  background-position: 0 85%, 40% 100%;
+}
+
+.uuu {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor);
+  background-size: 104% 3px, 96% 2px, 86% 2px;
+  background-position: 0 80%, 60% 92%, 20% 104%;
+}
+
+/* Eingekreist */
+.ring {
+  display: inline-block;
+  padding: 0 0.25em;
+  border: 2.5px solid currentColor;
+  border-radius: 50% 46% 52% 48%;
+  transform: rotate(-5deg);
+}
+
+/* Durchgekritzelt: Querstrich + zwei schräge Striche */
+.scratch {
+  text-decoration: line-through 3px currentColor;
+  background-image:
+    linear-gradient(165deg, transparent 44%, currentColor 44% 50%, transparent 50%),
+    linear-gradient(15deg, transparent 47%, currentColor 47% 52%, transparent 52%);
+}
+
+/* Unter UV-Licht: Linien und Kreise leuchten mit */
+[data-theme="dark"] .uv--rant,
+[data-theme="dark"] .uuu,
+[data-theme="dark"] .uu {
+  filter: drop-shadow(0 0 3px var(--uv-glow));
+}
+
+/* --- Positionen (nur Desktop, dort ist Platz auf dem Kork) --- */
+@media (min-width: 64rem) {
+  /* rechts unter Polaroid und Status-Zettel */
+  .rant-search  { grid-row: 1 / span 1; grid-column: 8 / span 5; bottom: -0.5rem; left: 0.5rem; }
+  /* links unter dem Porträt */
+  .rant-who     { grid-row: 1 / span 1; grid-column: 1 / span 3; bottom: 0; left: 0; width: 13rem; }
+  /* in der Lücke über den Skills */
+  .rant-close   { grid-row: 2 / span 1; grid-column: 8 / span 5; top: -1.6rem; left: 0; }
+  /* quer über den Zeitungsausschnitt (Platzhalter) */
+  .rant-why     { grid-row: 3 / span 1; grid-column: 2 / span 4; top: 45%; left: 18%; transform: rotate(-12deg); z-index: 8; }
+  /* auf der Notiz (Platzhalter) */
+  .rant-works   { grid-row: 3 / span 1; grid-column: 10 / span 3; top: 3.6rem; left: 0.4rem; font-size: 1.35rem; }
+  /* zwischen Logbuch und Kontakt, unten */
+  .rant-session { grid-row: 4 / span 1; grid-column: 1 / span 12; bottom: -4.6rem; left: 34%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body,
   .note,

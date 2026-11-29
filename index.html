@@ -82,6 +82,39 @@
 
   <!-- Das Ermittlungsboard: jeder Bereich ist ein angepinnter Zettel -->
   <main id="main" class="board">
+    <!-- UV-Verzweiflung: grosse Kritzel-Blöcke direkt auf dem Board (nur im UV-Licht, Deko).
+         Positioniert über Grid-Bereiche, verändern also das Layout nicht. -->
+    <div class="uv uv--rant rant-search" aria-hidden="true">
+      <p>Wo ist der Fehler? <span class="uu">Wo ist der Fehler?</span></p>
+      <p>Er <span class="scratch">muss</span> <span class="scratch">MUSS</span> hier sein.</p>
+      <p class="rant__big">→ Er <span class="ring">IST</span> hier.</p>
+      <p class="rant__last"><span class="uuu">ER IST HIER.</span></p>
+    </div>
+
+    <div class="uv uv--rant rant-who" aria-hidden="true">
+      <p>Wer bist du?</p>
+      <p class="rant__mid">Wer bist du??</p>
+      <p class="rant__big"><span class="uu">WER BIST DU?!</span></p>
+    </div>
+
+    <div class="uv uv--rant rant-close" aria-hidden="true">
+      <p>nah dran. nah dran. <span class="uuu">NAH DRAN.</span> <span class="ring">!!</span></p>
+    </div>
+
+    <div class="uv uv--rant rant-why" aria-hidden="true">
+      <p class="rant__huge"><span class="ring">WARUM?</span></p>
+    </div>
+
+    <div class="uv uv--rant rant-works" aria-hidden="true">
+      <p>es läuft.</p>
+      <p><span class="scratch">es läuft nicht.</span></p>
+      <p class="rant__big">es <span class="uuu">LÄUFT</span>.</p>
+    </div>
+
+    <div class="uv uv--rant rant-session" aria-hidden="true">
+      <p>noch eine Sitzung. <span class="uu">nur noch eine.</span> <span class="rant__big uuu">NUR NOCH EINE.</span></p>
+    </div>
+
     <!-- Ebene für die roten Fäden – wird per JavaScript gezeichnet, rein dekorativ -->
     <svg class="board__threads" aria-hidden="true" focusable="false"></svg>
 
@@ -116,7 +149,7 @@
       <span class="tape" aria-hidden="true"></span>
       <p class="note__hand">Status:</p>
       <p class="note__hand note__hand--big">Sucht neue Stelle in Daten &amp; Technik!</p>
-      <p class="uv uv--desperate uv--status" aria-hidden="true"><s>Montag?</s> <s>Dienstag?</s> JETZT!!</p>
+      <p class="uv uv--desperate uv--status" aria-hidden="true"><s>Montag?</s> <s>Dienstag?</s> <span class="uuu">JETZT!!</span></p>
     </aside>
 
     <!-- Deko-Platzhalter (Polaroid) – Inhalt folgt, bis dahin für Screenreader versteckt -->
@@ -218,7 +251,7 @@
       <p class="flag" aria-hidden="true">TODO</p>
       <p class="scribble scribble--blue logbook__scribble" aria-hidden="true">jede Sitzung = neue Akte!</p>
       <p class="uv uv--below" aria-hidden="true">Fall noch offen …</p>
-      <p class="uv uv--desperate uv--logbook" aria-hidden="true">Bug?<br><s>Feature?</s><br>BUG!!<svg class="uv-svg uv-svg--arrow" viewBox="0 0 80 60" focusable="false"><path d="M6 50 C 20 20, 45 12, 70 14"/><path d="M58 4 L71 14 L57 24"/></svg></p>
+      <p class="uv uv--desperate uv--logbook" aria-hidden="true">Bug?<br><s>Feature?</s><br><span class="uuu">BUG!!</span><svg class="uv-svg uv-svg--arrow" viewBox="0 0 80 60" focusable="false"><path d="M6 50 C 20 20, 45 12, 70 14"/><path d="M58 4 L71 14 L57 24"/></svg></p>
     </section>
 
     <!-- Hinweis abgeben: Kontakt -->

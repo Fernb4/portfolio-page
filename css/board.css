@@ -628,6 +628,9 @@ body {
 @media (min-width: 64rem) {
   .board {
     grid-template-columns: repeat(12, 1fr);
+    /* Vier ausdrücklich definierte Reihen: nötig, damit absolut positionierte
+       Elemente (UV-Kritzeleien) sich auf eine bestimmte Reihe beziehen können */
+    grid-template-rows: repeat(4, auto);
     gap: var(--space-xl) var(--space-lg);
   }
 
