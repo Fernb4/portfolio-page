@@ -6,15 +6,19 @@
   <title>Brightney Fernando – Portfolio</title>
   <meta name="description" content="Portfolio von Brightney Fernando – Studentin Digital Business &amp; AI an der BFH.">
 
-  <!-- Schriften: Cormorant Garamond (Überschriften) und Atkinson Hyperlegible (Fliesstext, gut lesbar bei Sehschwäche) -->
+  <!-- Schriften:
+       Special Elite        – Schreibmaschine für Akten-Titel und Etiketten
+       Atkinson Hyperlegible – Fliesstext, besonders gut lesbar bei Sehschwäche
+       Caveat               – Handschrift für Notizzettel -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Special+Elite&display=swap">
 
   <!-- Eigene Styles, nach Aufgabe getrennt -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/board.css">
 
   <!-- JavaScript als ES-Modul (wird automatisch nach dem HTML ausgeführt) -->
   <script type="module" src="js/main.js"></script>
@@ -24,8 +28,10 @@
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="site-header__logo" href="#top" aria-label="Brightney Fernando – zum Seitenanfang">B<span>F</span></a>
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="#top" aria-label="Brightney Fernando – zum Seitenanfang">
+        <span class="site-header__case" aria-hidden="true">Case</span> B.F.
+      </a>
 
       <nav class="site-nav" aria-label="Hauptnavigation">
         <!-- Menüknopf: nur auf kleinen Bildschirmen sichtbar, wird per JavaScript gesteuert -->
@@ -36,74 +42,95 @@
 
         <ul class="site-nav__list" id="site-nav-list">
           <li><a href="#about">Über mich</a></li>
-          <li><a href="#projects">Projekte</a></li>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#logbook">Lern-Logbuch</a></li>
           <li><a href="#contact">Kontakt</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container">
-        <p class="hero__eyebrow">Digital Business &amp; AI · BFH</p>
-        <h1 class="hero__title" id="hero-title">
-          Brightney <span class="hero__accent">Fernando</span>
-        </h1>
-        <p class="hero__slogan" lang="en">From desk to data.</p>
-        <p class="hero__intro">
-          Vom Schalter in die Welt der Daten: Ich verbinde Erfahrung im Kundenkontakt mit
-          meiner Neugier für Technik – und baue Schritt für Schritt meinen Weg in die digitale Welt.
-        </p>
-        <a class="button" href="#contact">Kontakt aufnehmen</a>
-      </div>
+  <!-- Das Ermittlungsboard: jeder Bereich ist ein angepinnter Zettel -->
+  <main id="main" class="board">
+    <!-- Ebene für die roten Fäden – wird per JavaScript gezeichnet, rein dekorativ -->
+    <svg class="board__threads" aria-hidden="true" focusable="false"></svg>
+
+    <!-- Fallakte: Startbereich -->
+    <section class="note note--folder" id="top" data-thread="case" aria-labelledby="hero-title">
+      <span class="pin" aria-hidden="true"></span>
+      <p class="note__label">Case File · Nr. 2026-BF</p>
+      <h1 class="note__title note__title--xl" id="hero-title">Brightney Fernando</h1>
+      <p class="slogan" lang="en">From desk to data.</p>
+      <p class="note__lead">
+        Vom Schalter in die Welt der Daten: Ich verbinde Erfahrung im Kundenkontakt mit
+        meiner Neugier für Technik – und baue Schritt für Schritt meinen Weg in die digitale Welt.
+      </p>
+      <a class="button" href="#contact">Hinweis abgeben</a>
+      <p class="stamp" aria-hidden="true">Open Case</p>
     </section>
 
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <h2 class="section__title" id="about-title">Über mich</h2>
-        <p>
-          Ich studiere Teilzeit <strong>Digital Business &amp; AI</strong> an der Berner Fachhochschule
-          und bin im 5. Semester. Geboren bin ich in Bern, meine Wurzeln liegen in Sri Lanka.
-        </p>
-        <p>
-          Seit zwei Jahren arbeite ich zu 50 % an der gibb Berufsfachschule Bern – vor allem in der
-          Administration und am Schalter. Jetzt suche ich eine neue Stelle, in der ich mehr mit
-          <strong>Technik und Daten</strong> arbeiten kann.
-        </p>
-        <p>
-          Abseits vom Studium faszinieren mich Mythen, Kalligraphie, Mode und Technik. Und ich bin überzeugte Feministin.
-        </p>
-      </div>
+    <!-- Notizzettel: aktueller Status -->
+    <aside class="note note--sticky" data-thread="status" aria-label="Aktueller Status">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="note__hand">Status:</p>
+      <p class="note__hand note__hand--big">Sucht neue Stelle in Daten &amp; Technik!</p>
+    </aside>
+
+    <!-- Dossier: Über mich -->
+    <section class="note note--paper" id="about" data-thread="about" aria-labelledby="about-title">
+      <span class="pin" aria-hidden="true"></span>
+      <p class="note__label">Dossier</p>
+      <h2 class="note__title" id="about-title">Über mich</h2>
+
+      <dl class="profile">
+        <div><dt>Studium</dt><dd>BSc Digital Business &amp; AI, BFH (Teilzeit, 5. Semester)</dd></div>
+        <div><dt>Aktuell</dt><dd>50 % Administration &amp; Schalter, gibb Berufsfachschule Bern</dd></div>
+        <div><dt>Herkunft</dt><dd>Geboren in Bern, Wurzeln in Sri Lanka</dd></div>
+        <div><dt>Lieblingsfarbe</dt><dd><span class="redacted" tabindex="0">kühles Violett</span></dd></div>
+      </dl>
+
+      <p>
+        Seit zwei Jahren arbeite ich an der gibb – vor allem in der Administration und am Schalter.
+        Jetzt suche ich eine Stelle, in der ich mehr mit <strong>Technik und Daten</strong> arbeiten kann.
+      </p>
+      <p>
+        Abseits vom Studium faszinieren mich Mythen, Kalligraphie, Mode und Technik.
+        Und ich bin überzeugte Feministin.
+      </p>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <h2 class="section__title" id="projects-title">Projekte</h2>
-        <p>Dieser Bereich wird in den nächsten Etappen gefüllt.</p>
-      </div>
+    <!-- Beweisstücke: Skills -->
+    <section class="note note--paper" id="skills" data-thread="skills" aria-labelledby="skills-title">
+      <span class="pin" aria-hidden="true"></span>
+      <p class="note__label">Beweisstücke</p>
+      <h2 class="note__title" id="skills-title">Skills</h2>
+      <ul class="evidence">
+        <li><span class="evidence__tag">Evidence #01</span> Python <small>(Grundlagen)</small></li>
+        <li><span class="evidence__tag">Evidence #02</span> HTML &amp; CSS <small>(in Ermittlung)</small></li>
+        <li><span class="evidence__tag">Evidence #03</span> JavaScript <small>(in Ermittlung)</small></li>
+      </ul>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <h2 class="section__title" id="skills-title">Skills</h2>
-        <p>Folgt in einer späteren Etappe.</p>
-      </div>
+    <!-- Case Files: Lern-Logbuch -->
+    <section class="note note--paper note--wide" id="logbook" data-thread="logbook" aria-labelledby="logbook-title">
+      <span class="pin" aria-hidden="true"></span>
+      <p class="note__label">Case Files</p>
+      <h2 class="note__title" id="logbook-title">Lern-Logbuch</h2>
+      <p class="slogan slogan--small" lang="en">Every bug leaves a trace.</p>
+      <p>Hier werden bald die Akten zu meinem Lernweg angelegt – mit Spuren direkt aus GitHub.</p>
     </section>
 
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <h2 class="section__title" id="contact-title">Kontakt</h2>
-        <p>Hier entsteht ein Kontaktformular.</p>
-      </div>
+    <!-- Hinweis abgeben: Kontakt -->
+    <section class="note note--paper" id="contact" data-thread="contact" aria-labelledby="contact-title">
+      <span class="pin" aria-hidden="true"></span>
+      <p class="note__label">Hinweis abgeben</p>
+      <h2 class="note__title" id="contact-title">Kontakt</h2>
+      <p>Hier entsteht ein Formular, über das du mir einen Hinweis schicken kannst.</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span data-year></span> Brightney Fernando</p>
-    </div>
+    <p>&copy; <span data-year></span> Brightney Fernando · Akte wird laufend ergänzt.</p>
   </footer>
 </body>
 </html>

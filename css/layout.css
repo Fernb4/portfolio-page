@@ -1,20 +1,15 @@
 /* ==========================================================
-   Layout: Container, Header, Navigation, Bereiche, Footer
+   Layout: Header (Holzrahmen), Navigation, Footer
    ========================================================== */
-
-.container {
-  width: min(100% - 2 * var(--space-md), var(--container-max));
-  margin-inline: auto;
-}
 
 /* --- Header --- */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-border);
+  z-index: 20;
+  background: var(--color-frame);
+  color: var(--color-frame-text);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
 }
 
 .site-header__inner {
@@ -22,19 +17,30 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
+  width: min(100% - 2 * var(--space-md), var(--board-max));
   min-height: var(--header-height);
+  margin-inline: auto;
 }
 
 .site-header__logo {
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-type);
+  font-size: 1.4rem;
   text-decoration: none;
-  color: var(--color-text);
+  color: var(--color-frame-text);
 }
 
-.site-header__logo span {
-  color: var(--color-primary);
+/* Kleines rotes Etikett „Case“ neben dem Logo */
+.site-header__case {
+  padding: 0.1em 0.45em;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-thread);
+  transform: rotate(-4deg);
 }
 
 /* --- Navigation (Flexbox) --- */
@@ -48,71 +54,28 @@
 }
 
 .site-nav__list a {
-  color: var(--color-text);
+  font-family: var(--font-type);
+  color: var(--color-frame-text);
   text-decoration: none;
-  font-weight: 700;
 }
 
 .site-nav__list a:hover {
-  color: var(--color-primary);
-}
-
-/* --- Hero --- */
-.hero {
-  padding-block: var(--space-xl);
-}
-
-.hero__eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.hero__title {
-  font-size: var(--text-2xl);
-}
-
-.hero__accent {
-  color: var(--color-primary);
-  font-style: italic;
-}
-
-.hero__slogan {
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-style: italic;
-  /* Farbbruch: Safran-Unterstrich unter dem Slogan */
-  text-decoration: underline var(--color-accent) 4px;
-  text-underline-offset: 0.25em;
-}
-
-.hero__intro {
-  font-size: var(--text-lg);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-md);
-}
-
-/* --- Inhaltsbereiche --- */
-.section {
-  padding-block: var(--space-lg);
-  border-top: 1px solid var(--color-border);
-}
-
-.section__title {
-  font-size: var(--text-xl);
+  text-decoration: underline var(--color-accent) 2px;
+  text-underline-offset: 0.3em;
 }
 
 /* --- Footer --- */
 .site-footer {
-  padding-block: var(--space-md);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  padding: var(--space-md);
+  text-align: center;
+  font-family: var(--font-type);
   font-size: var(--text-sm);
+  color: var(--color-frame-text);
+  background: var(--color-frame);
 }
 
 .site-footer p {
-  margin: 0;
+  margin: 0 auto;
 }
 
 /* --- Menüknopf (Hamburger) --- */
@@ -123,9 +86,9 @@
   height: 2.75rem;
   padding: 0;
   background: transparent;
-  border: 2px solid var(--color-border);
+  border: 2px solid currentColor;
   border-radius: var(--radius);
-  color: var(--color-text);
+  color: var(--color-frame-text);
   cursor: pointer;
 }
 
@@ -198,9 +161,8 @@
     flex-direction: column;
     gap: 0;
     padding: var(--space-xs) var(--space-md) var(--space-md);
-    background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
-    box-shadow: 0 12px 24px rgb(0 0 0 / 0.08);
+    background: var(--color-frame);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.3);
   }
 
   .js .is-nav-open .site-nav__list {
@@ -211,7 +173,7 @@
     display: block;
     padding: 0.75rem 0;
     font-size: var(--text-lg);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px dashed rgb(255 255 255 / 0.25);
   }
 
   .js .site-nav__list li:last-child a {

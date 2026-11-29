@@ -1,0 +1,311 @@
+/* ==========================================================
+   Ermittlungsboard: Korkwand, Zettel, Pins, Klebeband, Stempel
+   ========================================================== */
+
+/* --- Korkwand: Grundfarbe + zwei Ebenen feiner Körner --- */
+body {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 20% 30%, var(--color-bg-speck) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 80%, var(--color-bg-speck) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.06) 0 1px, transparent 1.5px);
+  background-size: 7px 9px, 13px 11px, 23px 19px;
+}
+
+/* --- Board-Raster --- */
+.board {
+  position: relative; /* Bezugspunkt für die Fäden-Ebene */
+  display: grid;
+  gap: var(--space-lg);
+  width: min(100% - 2 * var(--space-md), var(--board-max));
+  margin-inline: auto;
+  padding-block: var(--space-xl);
+}
+
+/* --- Fäden-Ebene (SVG über dem Board) --- */
+.board__threads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* hinter den Zetteln: Fäden verdecken nie Text */
+  pointer-events: none; /* Klicks gehen durch die Fäden hindurch */
+  overflow: visible;
+}
+
+.board__threads path {
+  fill: none;
+  stroke: var(--color-thread);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.35));
+}
+
+/* --- Zettel (Grundform) --- */
+.note {
+  --tilt: 0deg;
+  position: relative;
+  z-index: 1; /* über den Fäden */
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  color: var(--color-text);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-note);
+  transform: rotate(var(--tilt));
+}
+
+.note p:last-child {
+  margin-bottom: 0;
+}
+
+.note__label {
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-thread);
+}
+
+.note__title {
+  font-size: var(--text-xl);
+  border-bottom: 2px solid var(--color-line);
+  padding-bottom: var(--space-xs);
+}
+
+.note__title--xl {
+  font-size: var(--text-2xl);
+  border: 0;
+  padding: 0;
+}
+
+.note__lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* Aktendeckel mit Reiter */
+.note--folder {
+  background: var(--color-folder);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+}
+
+.note--folder::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 9rem;
+  height: 1.4rem;
+  background: var(--color-folder);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Gelber Notizzettel in Handschrift */
+.note--sticky {
+  background: var(--color-sticky);
+  padding: var(--space-md);
+}
+
+.note__hand {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.note__hand--big {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* --- Pin (Reissnagel) in Violett --- */
+.pin {
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-left: -0.65rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8f84e6, var(--color-primary) 55%, #2a2166);
+  box-shadow: 0 3px 4px rgb(0 0 0 / 0.4);
+  z-index: 2;
+}
+
+/* --- Klebeband in Safran --- */
+.tape {
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.6rem;
+  margin-left: -3rem;
+  background: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  transform: rotate(-6deg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+}
+
+/* --- Slogan wie getippt --- */
+.slogan {
+  font-family: var(--font-type);
+  font-size: var(--text-xl);
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+.slogan--small {
+  font-size: var(--text-lg);
+}
+
+/* --- Stempel --- */
+.stamp {
+  position: absolute;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  margin: 0;
+  padding: 0.2em 0.6em;
+  font-family: var(--font-type);
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  border: 3px double var(--color-primary);
+  border-radius: 0.3rem;
+  transform: rotate(-12deg);
+  opacity: 0.8;
+}
+
+/* --- Steckbrief (Definitionsliste) --- */
+.profile {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 var(--space-md);
+}
+
+.profile div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: var(--space-xs);
+  border-bottom: 1px dashed var(--color-line);
+  padding-bottom: 0.35rem;
+}
+
+.profile dt {
+  font-family: var(--font-type);
+  color: var(--color-text-muted);
+}
+
+.profile dd {
+  margin: 0;
+}
+
+/* Geschwärzt – wird beim Darüberfahren oder per Tastatur-Fokus aufgedeckt.
+   Screenreader lesen den Text ganz normal vor. */
+.redacted {
+  background: var(--color-text);
+  color: transparent;
+  border-radius: 2px;
+  cursor: help;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.redacted:hover,
+.redacted:focus {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+/* --- Beweisstücke --- */
+.evidence {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evidence li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+}
+
+.evidence__tag {
+  padding: 0.1em 0.5em;
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  color: var(--color-paper);
+  background: var(--color-primary);
+}
+
+.evidence small {
+  color: var(--color-text-muted);
+}
+
+/* --- Bewegung reduzieren --- */
+@media (prefers-reduced-motion: reduce) {
+  .redacted {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   Responsives Raster
+   ========================================================== */
+
+/* Handy: eine Spalte, nur leicht schräg, keine Fäden */
+.note:nth-of-type(odd)  { --tilt: -0.6deg; }
+.note:nth-of-type(even) { --tilt: 0.6deg; }
+
+.board__threads {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  /* Stempel unter den Button statt darüber */
+  .stamp {
+    position: static;
+    display: inline-block;
+    margin: var(--space-md) 0 0 var(--space-xs);
+  }
+
+  /* Steckbrief: Bezeichnung über dem Wert */
+  .profile div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Tablet: zwei Spalten */
+@media (min-width: 48rem) {
+  .board {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: dense;
+  }
+
+  .note--folder,
+  .note--wide {
+    grid-column: span 2;
+  }
+}
+
+/* Desktop: freies Board mit 12 Spalten und roten Fäden */
+@media (min-width: 64rem) {
+  .board {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-xl) var(--space-lg);
+  }
+
+  .board__threads {
+    display: block;
+  }
+
+  [data-thread="case"]    { grid-column: 1 / span 7;  --tilt: -1deg; }
+  [data-thread="status"]  { grid-column: 9 / span 3;  --tilt: 3deg; align-self: center; }
+  [data-thread="about"]   { grid-column: 2 / span 6;  --tilt: 1deg; }
+  [data-thread="skills"]  { grid-column: 8 / span 5;  --tilt: -2deg; align-self: start; margin-top: var(--space-lg); }
+  [data-thread="logbook"] { grid-column: 1 / span 7;  --tilt: -0.5deg; }
+  [data-thread="contact"] { grid-column: 9 / span 4;  --tilt: 2deg; align-self: center; }
+}
