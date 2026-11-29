@@ -47,16 +47,21 @@
         <feDisplacementMap in="SourceGraphic" scale="6"/>
       </filter>
     </defs>
-    <symbol id="uv-hand" viewBox="0 0 120 150">
-  <g filter="url(#uv-rough)">
-    <path d="M30 78 C 26 104, 38 134, 62 138 C 88 142, 102 118, 100 90 C 99 76, 92 68, 80 66 L 44 66 C 36 66, 31 70, 30 78 Z"/>
-    <ellipse cx="18" cy="86" rx="9" ry="22" transform="rotate(-38 18 86)"/>
-    <ellipse cx="38" cy="38" rx="8.5" ry="25" transform="rotate(-10 38 38)"/>
-    <ellipse cx="57" cy="28" rx="9" ry="29" transform="rotate(-2 57 28)"/>
-    <ellipse cx="76" cy="32" rx="8.5" ry="27" transform="rotate(6 76 32)"/>
-    <ellipse cx="94" cy="48" rx="7.5" ry="21" transform="rotate(16 94 48)"/>
-  </g>
-</symbol>
+    <symbol id="uv-hand" viewBox="0 0 200 240">
+      <mask id="uv-hand-lines" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="240">
+        <rect width="200" height="240" fill="#fff"/>
+        <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round">
+        <path d="M150 152 C 130 146, 112 152, 92 146"/>
+        <path d="M62 164 C 82 156, 102 162, 124 156"/>
+        <path d="M72 138 C 64 166, 70 200, 88 232"/>
+        <path d="M103 238 L 105 220"/>
+        </g>
+      </mask>
+      <g filter="url(#uv-rough)" mask="url(#uv-hand-lines)">
+        <path d="M60 126 C 76 116, 128 114, 150 128 C 160 142, 160 172, 153 198 C 146 222, 124 236, 100 237 C 77 238, 58 224, 52 200 C 47 176, 49 140, 60 126 Z"/>
+        <rect x="55.0" y="92.2" width="19.2" height="38.2" rx="4.2" transform="rotate(-15 64.6 111.3)"/><rect x="46.5" y="62.5" width="17.8" height="29.2" rx="3.9" transform="rotate(-15 55.4 77.1)"/><rect x="39.5" y="34.5" width="16.3" height="27.2" rx="8.2" transform="rotate(-15 47.7 48.1)"/><rect x="81.5" y="79.4" width="21.2" height="44.6" rx="4.7" transform="rotate(-3 92.1 101.7)"/><rect x="80.4" y="43.5" width="19.2" height="34.2" rx="4.2" transform="rotate(-3 90.0 60.6)"/><rect x="79.3" y="9.9" width="17.8" height="31.8" rx="8.9" transform="rotate(-3 88.2 25.8)"/><rect x="111.6" y="85.5" width="18.8" height="40.6" rx="4.1" transform="rotate(8 121.0 105.8)"/><rect x="117.3" y="53.0" width="17.9" height="31.1" rx="3.9" transform="rotate(8 126.2 68.6)"/><rect x="122.2" y="22.6" width="17.0" height="28.9" rx="8.5" transform="rotate(8 130.7 37.1)"/><rect x="137.9" y="108.4" width="16.7" height="30.2" rx="3.7" transform="rotate(21 146.3 123.5)"/><rect x="148.6" y="85.5" width="15.7" height="23.0" rx="3.4" transform="rotate(21 156.4 97.0)"/><rect x="158.3" y="63.9" width="13.4" height="21.4" rx="6.7" transform="rotate(21 165.0 74.6)"/><rect x="40.6" y="160.5" width="24.9" height="40.6" rx="5.5" transform="rotate(-60 53.1 180.8)"/><rect x="7.2" y="142.9" width="22.5" height="35.8" rx="11.3" transform="rotate(-60 18.4 160.8)"/>
+      </g>
+    </symbol>
     <symbol id="uv-spill" viewBox="0 0 200 200">
   <g filter="url(#uv-rough)"><path d="M146.3 90.0 Q146.3 90.0 146.3 99.6 Q146.4 109.2 145.6 122.0 Q144.9 134.9 131.4 134.0 Q117.9 133.2 108.9 135.7 Q100.0 138.3 90.2 137.8 Q80.4 137.3 77.3 126.5 Q74.2 115.8 64.7 112.2 Q55.3 108.5 51.3 99.3 Q47.3 90.0 46.5 78.8 Q45.8 67.5 61.2 67.0 Q76.5 66.5 80.5 59.4 Q84.4 52.3 92.2 54.6 Q100.0 56.9 111.3 46.1 Q122.7 35.2 130.8 43.1 Q138.9 51.1 133.9 64.5 Q128.9 78.0 137.6 84.0 Z"/><path d="M80 128 q3 30 -1 52 a5 5 0 0 0 9 0 q-3 -22 2 -50 Z"/><path d="M118 126 q2 18 0 30 a4 4 0 0 0 7 0 q-1 -14 1 -28 Z"/><circle cx="193.2" cy="81.6" r="5.1"/><circle cx="51.0" cy="55.2" r="1.6"/><circle cx="38.9" cy="81.2" r="2.5"/><circle cx="103.1" cy="138.8" r="4.1"/><circle cx="16.7" cy="116.1" r="4.4"/><circle cx="50.7" cy="42.2" r="5.1"/><circle cx="32.8" cy="104.8" r="7.0"/><circle cx="189.4" cy="88.1" r="5.4"/><circle cx="72.9" cy="139.9" r="3.1"/><circle cx="178.5" cy="119.7" r="3.7"/><circle cx="141.9" cy="41.7" r="6.8"/><circle cx="134.5" cy="50.7" r="2.7"/><circle cx="164.6" cy="57.3" r="6.9"/><circle cx="50.0" cy="120.1" r="5.0"/><circle cx="112.4" cy="35.3" r="2.0"/><circle cx="53.5" cy="155.1" r="5.7"/><circle cx="150.6" cy="127.1" r="2.1"/><circle cx="181.7" cy="115.8" r="2.5"/><circle cx="29.5" cy="68.0" r="2.5"/><circle cx="92.7" cy="38.7" r="5.0"/><circle cx="155.6" cy="130.0" r="2.7"/><circle cx="88.3" cy="164.6" r="5.9"/></g>
 </symbol>

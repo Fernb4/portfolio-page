@@ -9,6 +9,7 @@
 }
 
 html {
+  overflow-x: clip; /* Deko, die über den Rand ragt, erzeugt keine seitliche Scrollleiste */
   /* Weiches Scrollen zu den Ankern – aber nur, wenn niemand reduzierte Bewegung wünscht */
   scroll-padding-top: var(--header-height);
 }

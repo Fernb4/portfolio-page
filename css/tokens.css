@@ -75,8 +75,9 @@
   --neon-yellow: #fff35c;
   --neon-orange: #ffa94d;
   --neon-violet: #b99bff;
-  --uv-ink:      #f3e8ff;            /* „unsichtbare Tinte“ unter UV-Licht */
-  --uv-glow:     #a855ff;
+  --uv-ink:      #dcd8ff;            /* „unsichtbare Tinte“ unter UV-Licht – bläulich wie echte Schwarzlicht-Tinte */
+  --uv-glow:     #6b4dff;            /* Blau-Violett: Farbe einer echten UV-Lampe */
+  --uv-violet:   #7a5cff;
 
   --color-bg:          #0d0b19;  /* fast schwarzes Board, damit Neon leuchtet */
   --color-bg-speck:    #26213f;

@@ -119,8 +119,8 @@
 }
 
 .theme-toggle[aria-pressed="true"] .theme-toggle__lamp {
-  background: #c084fc;
-  box-shadow: 0 0 6px 2px #a855ff, 0 0 18px 6px rgb(168 85 255 / 0.6);
+  background: #9d8bff;
+  box-shadow: 0 0 6px 2px #6b4dff, 0 0 18px 6px rgb(107 77 255 / 0.6);
 }
 
 .theme-toggle:hover {

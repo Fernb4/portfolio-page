@@ -25,7 +25,7 @@ body,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 80% 55% at 50% -5%, rgb(150 70 255 / 0.28), transparent 70%);
+  background: radial-gradient(ellipse 80% 55% at 50% -5%, rgb(95 70 255 / 0.32), transparent 70%);
 }
 
 /* ==========================================================
@@ -78,8 +78,8 @@ body,
 /* Countdown: erscheint nur unter UV-Licht, mit leuchtenden Ziffern */
 [data-theme="dark"] .countdown {
   display: block;
-  border-color: #7b2cff;
-  box-shadow: 0 0 12px rgb(168 85 255 / 0.55), inset 0 0 10px rgb(168 85 255 / 0.25);
+  border-color: var(--uv-violet);
+  box-shadow: 0 0 12px rgb(107 77 255 / 0.6), inset 0 0 10px rgb(107 77 255 / 0.25);
   animation: uv-appear 0.8s ease;
 }
 
@@ -151,8 +151,8 @@ body,
 [data-theme="dark"] .theme-toggle {
   color: #f3e8ff;
   background: #1a0f2e;
-  border-color: #a855ff;
-  box-shadow: 0 0 14px rgb(168 85 255 / 0.6);
+  border-color: var(--uv-violet);
+  box-shadow: 0 0 14px rgb(107 77 255 / 0.65);
 }
 
 /* Absperrband in Neongelb */
@@ -244,7 +244,7 @@ body,
 }
 
 .uv-print {
-  width: 4.5rem;
+  width: 3.2rem;
   height: auto;
   fill: none;
   stroke: var(--uv-ink, transparent);
@@ -467,9 +467,9 @@ body,
 }
 
 .uv-mark {
-  width: 7.5rem;
+  width: 15rem;            /* echte Handgrösse im Verhältnis zum Fingerabdruck */
   height: auto;
-  aspect-ratio: 120 / 150;
+  aspect-ratio: 200 / 240;
   fill: var(--mark-color, transparent);
   z-index: 4; /* über den Zetteln, unter den Fäden */
 }
@@ -480,10 +480,10 @@ body,
 }
 
 /* Farben erst im UV-Licht – vorher gibt es nichts zu sehen */
-[data-theme="dark"] .hand-1  { --mark-color: var(--neon-lime); }
-[data-theme="dark"] .hand-2  { --mark-color: var(--neon-pink); }
-[data-theme="dark"] .hand-3  { --mark-color: var(--neon-cyan); }
-[data-theme="dark"] .hand-4  { --mark-color: var(--neon-lime); }
+[data-theme="dark"] .hand-1  { --mark-color: var(--uv-violet); }
+[data-theme="dark"] .hand-2  { --mark-color: var(--uv-violet); }
+[data-theme="dark"] .hand-3  { --mark-color: var(--uv-violet); }
+[data-theme="dark"] .hand-4  { --mark-color: var(--uv-violet); }
 [data-theme="dark"] .spill-1 { --mark-color: var(--neon-lime); }
 [data-theme="dark"] .spill-2 { --mark-color: var(--neon-pink); }
 [data-theme="dark"] .spill-3 { --mark-color: var(--neon-cyan); }
@@ -495,11 +495,11 @@ body,
 }
 
 @media (min-width: 64rem) {
-  /* Handabdrücke: an Zettelrändern, als hätte jemand das Board gepackt */
-  .hand-1  { grid-row: 1 / span 1; grid-column: 1 / span 2; top: -3.5rem; left: -2.5rem; transform: rotate(-24deg); }
-  .hand-2  { grid-row: 2 / span 1; grid-column: 6 / span 2; bottom: -2.5rem; right: -1rem; transform: rotate(28deg); width: 6.5rem; }
-  .hand-3  { grid-row: 4 / span 1; grid-column: 11 / span 2; bottom: -4rem; right: -2rem; transform: rotate(160deg); }
-  .hand-4  { grid-row: 1 / span 1; grid-column: 12 / span 1; top: -3rem; right: -2rem; transform: rotate(18deg) scaleX(-1); width: 6.5rem; }
+  /* Handabdrücke: gross, an Rändern und auf dem Kork, als hätte jemand das Board gepackt */
+  .hand-1  { grid-row: 1 / span 1; grid-column: 1 / span 3; top: -5rem; left: -5rem; transform: rotate(-28deg); }
+  .hand-2  { grid-row: 2 / span 1; grid-column: 6 / span 3; bottom: -9.5rem; left: 4.5rem; transform: rotate(22deg); width: 13rem; }
+  .hand-3  { grid-row: 4 / span 1; grid-column: 1 / span 3; top: -9rem; left: -8.5rem; transform: rotate(-70deg); }
+  .hand-4  { grid-row: 1 / span 1; grid-column: 10 / span 3; top: -6rem; right: -5rem; transform: rotate(20deg) scaleX(-1); width: 13rem; }
 
   /* Verschüttetes: Pfützen mit Spritzern auf dem Kork */
   .spill-1 { grid-row: 3 / span 1; grid-column: 5 / span 3; top: 52%; left: 10%; width: 11rem; transform: rotate(15deg); }
