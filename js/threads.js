@@ -23,6 +23,7 @@ const CONNECTIONS = [
 /**
  * Mittelpunkt des Pins (oder Klebebands) eines Zettels,
  * relativ zur linken oberen Ecke des Boards.
+ * isPin sagt, ob dort ein Reissnagel steckt (dann wird er über dem Faden gezeichnet).
  */
 function anchorPoint(note, boardRect) {
   const anchor = note.querySelector(":scope > .pin, :scope > div > .pin") ?? note.querySelector(".pin, .tape") ?? note;
@@ -30,7 +31,23 @@ function anchorPoint(note, boardRect) {
   return {
     x: rect.left + rect.width / 2 - boardRect.left,
     y: rect.top + rect.height / 2 - boardRect.top,
+    isPin: anchor.classList.contains("pin"),
   };
+}
+
+/**
+ * Farbverlauf für die Pinköpfe – einmal pro Zeichnung in <defs> anlegen.
+ * Gleiche Farben wie der CSS-Pin in board.css.
+ */
+function pinDefs() {
+  const defs = document.createElementNS(SVG_NS, "defs");
+  defs.innerHTML = `
+    <radialGradient id="pin-head" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#8f84e6"/>
+      <stop offset="55%" stop-color="#4b3fa8"/>
+      <stop offset="100%" stop-color="#2a2166"/>
+    </radialGradient>`;
+  return defs;
 }
 
 /**
@@ -65,6 +82,7 @@ function draw(board, svg) {
 
   const boardRect = board.getBoundingClientRect();
   svg.setAttribute("viewBox", `0 0 ${boardRect.width} ${boardRect.height}`);
+  svg.append(pinDefs());
 
   const points = {};
   board.querySelectorAll("[data-thread]").forEach((note) => {
@@ -79,13 +97,16 @@ function draw(board, svg) {
     svg.append(path);
   });
 
-  // Knoten über jedem Pin, damit die Fäden „festgeknotet“ wirken
-  Object.values(points).forEach(({ x, y }) => {
-    const knot = document.createElementNS(SVG_NS, "circle");
-    knot.setAttribute("cx", x);
-    knot.setAttribute("cy", y);
-    knot.setAttribute("r", 4);
-    svg.append(knot);
+  // Pinköpfe zuletzt zeichnen: sie liegen damit ÜBER den Fadenenden,
+  // die Knoten verschwinden darunter. (Die CSS-Pins sind auf Desktop versteckt.)
+  Object.values(points).forEach(({ x, y, isPin }) => {
+    if (!isPin) return; // Klebeband: Faden endet einfach darauf
+    const head = document.createElementNS(SVG_NS, "circle");
+    head.setAttribute("class", "thread-pin");
+    head.setAttribute("cx", x);
+    head.setAttribute("cy", y);
+    head.setAttribute("r", 10.5);
+    svg.append(head);
   });
 }
 
