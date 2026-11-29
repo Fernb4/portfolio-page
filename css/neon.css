@@ -452,6 +452,61 @@ body,
   .rant-session { grid-row: 4 / span 1; grid-column: 1 / span 12; bottom: -4.6rem; left: 34%; }
 }
 
+/* ==========================================================
+   6. Handabdrücke und verschüttete Leuchtfarbe
+   Vorlagen (#uv-hand, #uv-spill) stehen einmal oben im HTML,
+   jede Spur ist ein <svg><use></svg> mit eigener Farbe.
+   ========================================================== */
+
+/* Die Vorlagen selbst sind unsichtbar */
+.uv-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.uv-mark {
+  width: 7.5rem;
+  height: auto;
+  aspect-ratio: 120 / 150;
+  fill: var(--mark-color, transparent);
+  z-index: 4; /* über den Zetteln, unter den Fäden */
+}
+
+[data-theme="dark"] .uv-mark {
+  opacity: 0.72;
+  filter: drop-shadow(0 0 4px var(--mark-color)) drop-shadow(0 0 12px var(--mark-color));
+}
+
+/* Farben erst im UV-Licht – vorher gibt es nichts zu sehen */
+[data-theme="dark"] .hand-1  { --mark-color: var(--neon-lime); }
+[data-theme="dark"] .hand-2  { --mark-color: var(--neon-pink); }
+[data-theme="dark"] .hand-3  { --mark-color: var(--neon-cyan); }
+[data-theme="dark"] .hand-4  { --mark-color: var(--neon-lime); }
+[data-theme="dark"] .spill-1 { --mark-color: var(--neon-lime); }
+[data-theme="dark"] .spill-2 { --mark-color: var(--neon-pink); }
+[data-theme="dark"] .spill-3 { --mark-color: var(--neon-cyan); }
+
+.spill-1,
+.spill-2,
+.spill-3 {
+  aspect-ratio: 1;
+}
+
+@media (min-width: 64rem) {
+  /* Handabdrücke: an Zettelrändern, als hätte jemand das Board gepackt */
+  .hand-1  { grid-row: 1 / span 1; grid-column: 1 / span 2; top: -3.5rem; left: -2.5rem; transform: rotate(-24deg); }
+  .hand-2  { grid-row: 2 / span 1; grid-column: 6 / span 2; bottom: -2.5rem; right: -1rem; transform: rotate(28deg); width: 6.5rem; }
+  .hand-3  { grid-row: 4 / span 1; grid-column: 11 / span 2; bottom: -4rem; right: -2rem; transform: rotate(160deg); }
+  .hand-4  { grid-row: 1 / span 1; grid-column: 12 / span 1; top: -3rem; right: -2rem; transform: rotate(18deg) scaleX(-1); width: 6.5rem; }
+
+  /* Verschüttetes: Pfützen mit Spritzern auf dem Kork */
+  .spill-1 { grid-row: 3 / span 1; grid-column: 5 / span 3; top: 52%; left: 10%; width: 11rem; transform: rotate(15deg); }
+  .spill-2 { grid-row: 1 / span 1; grid-column: 8 / span 3; top: 40%; left: 10%; width: 8rem; transform: rotate(-30deg); }
+  .spill-3 { grid-row: 4 / span 1; grid-column: 7 / span 3; bottom: -4rem; left: 0; width: 9rem; transform: rotate(80deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body,
   .note,
