@@ -8,12 +8,17 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 
 // Welche Zettel miteinander verbunden sind (Werte aus data-thread)
 const CONNECTIONS = [
-  ["case", "status"],
+  ["case", "photo1"],
+  ["photo1", "status"],
   ["case", "about"],
   ["about", "skills"],
   ["status", "skills"],
-  ["about", "logbook"],
-  ["skills", "contact"],
+  ["about", "news"],
+  ["news", "photo2"],
+  ["photo2", "memo"],
+  ["skills", "memo"],
+  ["news", "logbook"],
+  ["memo", "contact"],
   ["logbook", "contact"],
 ];
 
@@ -54,6 +59,7 @@ function draw(board, svg) {
 
   const points = {};
   board.querySelectorAll("[data-thread]").forEach((note) => {
+    if (note.offsetParent === null) return; // versteckte Zettel überspringen
     points[note.dataset.thread] = anchorPoint(note, boardRect);
   });
 
