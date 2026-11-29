@@ -2,14 +2,17 @@
    Ermittlungsboard: Korkwand, Zettel, Pins, Klebeband, Stempel
    ========================================================== */
 
-/* --- Korkwand: Grundfarbe + zwei Ebenen feiner Körner --- */
+/* --- Korkwand ---
+   Vier SVG-Rauschmuster (feTurbulence) übereinander statt eines regelmässigen Rasters:
+   1. vereinzelte grössere Poren
+   2. viele feine dunkle Körner
+   3. helle Körner
+   4. grosse, weiche Flecken (Farbschwankungen im Kork)
+   Die Muster selbst stehen als Tokens in tokens.css (Hell- und Dunkelmodus). */
 body {
   background-color: var(--color-bg);
-  background-image:
-    radial-gradient(circle at 20% 30%, var(--color-bg-speck) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 70% 80%, var(--color-bg-speck) 0 1.2px, transparent 2px),
-    radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.06) 0 1px, transparent 1.5px);
-  background-size: 7px 9px, 13px 11px, 23px 19px;
+  background-image: var(--texture-pores), var(--texture-grain-dark), var(--texture-grain-light), var(--texture-mottle);
+  background-size: 320px 320px, 200px 200px, 250px 250px, 600px 600px;
 }
 
 /* --- Board-Raster --- */
