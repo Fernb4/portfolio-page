@@ -200,22 +200,6 @@ body {
   margin: 0;
 }
 
-/* Geschwärzt – wird beim Darüberfahren oder per Tastatur-Fokus aufgedeckt.
-   Screenreader lesen den Text ganz normal vor. */
-.redacted {
-  background: var(--color-text);
-  color: transparent;
-  border-radius: 2px;
-  cursor: help;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.redacted:hover,
-.redacted:focus {
-  background: transparent;
-  color: var(--color-primary);
-}
-
 /* --- Beweisstücke --- */
 .evidence {
   display: grid;
@@ -240,15 +224,14 @@ body {
   background: var(--color-primary);
 }
 
-.evidence small {
-  color: var(--color-text-muted);
+.note__subtitle {
+  margin: var(--space-md) 0 var(--space-sm);
+  font-size: var(--text-lg);
+  letter-spacing: 0.05em;
 }
 
-/* --- Bewegung reduzieren --- */
-@media (prefers-reduced-motion: reduce) {
-  .redacted {
-    transition: none;
-  }
+.evidence small {
+  color: var(--color-text-muted);
 }
 
 /* ==========================================================
