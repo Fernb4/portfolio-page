@@ -1,0 +1,239 @@
+/* ==========================================================
+   UV-Licht / Neon-Nacht (Dunkelmodus)
+   Gilt nur, wenn <html data-theme="dark"> gesetzt ist.
+   1. Jeder Zettel bekommt eine eigene Neonfarbe (--glow)
+   2. Header, Absperrband und Fäden leuchten
+   3. Versteckte UV-Botschaften (.uv) werden sichtbar
+   ========================================================== */
+
+/* --- Sanfter Wechsel zwischen den Modi --- */
+body,
+.note,
+.person__card,
+.person__photo,
+.clue--polaroid,
+.clue--memo,
+.clipping,
+.site-header {
+  transition: background-color 0.5s ease, box-shadow 0.5s ease, color 0.5s ease;
+}
+
+/* --- Violetter Schein der UV-Lampe von oben --- */
+[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 55% at 50% -5%, rgb(150 70 255 / 0.28), transparent 70%);
+}
+
+/* ==========================================================
+   1. Neonfarben pro Zettel
+   ========================================================== */
+
+[data-theme="dark"] .person__card       { --glow: var(--neon-violet); background: var(--neon-violet); }
+[data-theme="dark"] #about              { --glow: var(--neon-cyan);   background: var(--neon-cyan); }
+[data-theme="dark"] #skills             { --glow: var(--neon-lime);   background: var(--neon-lime); }
+[data-theme="dark"] #logbook            { --glow: var(--neon-yellow); background: var(--neon-yellow); }
+[data-theme="dark"] #contact            { --glow: var(--neon-pink);   background: var(--neon-pink); }
+[data-theme="dark"] .note--sticky       { --glow: var(--neon-orange); }
+
+/* Polaroid-Rahmen und Notiz */
+[data-theme="dark"] .person__photo      { --glow: var(--neon-pink);   background: var(--neon-pink); }
+[data-theme="dark"] [data-thread="photo1"] { --glow: var(--neon-cyan); background: var(--neon-cyan); }
+[data-theme="dark"] [data-thread="photo2"] { --glow: var(--neon-lime); background: var(--neon-lime); }
+[data-theme="dark"] .clue--memo {
+  --glow: var(--neon-pink);
+  background:
+    linear-gradient(to right, transparent 1.6rem, rgb(59 13 79 / 0.5) 1.6rem 1.7rem, transparent 1.7rem),
+    repeating-linear-gradient(to bottom, var(--neon-pink) 0 1.55rem, rgb(59 13 79 / 0.35) 1.55rem 1.6rem);
+}
+
+/* Leuchtrand: muss hier pro Element stehen, damit --glow die Farbe des Zettels nimmt */
+[data-theme="dark"] :is(.note:not(.note--person), .person__card, .person__photo, .clue--polaroid, .clue--memo) {
+  box-shadow:
+    0 0 0 2px var(--glow),
+    0 0 22px color-mix(in srgb, var(--glow) 60%, transparent),
+    0 14px 30px rgb(0 0 0 / 0.6);
+}
+
+/* Fokus-Zoom: kräftigerer Leuchtrand */
+[data-theme="dark"] .note.is-focused:not(.note--person) {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 36px 6px color-mix(in srgb, var(--glow) 75%, transparent),
+    0 24px 48px rgb(0 0 0 / 0.7);
+}
+
+/* Zeitungsausschnitt in Neongelb mit Leuchten */
+[data-theme="dark"] .clipping {
+  background: var(--neon-yellow);
+}
+
+[data-theme="dark"] .clue--clipping {
+  filter: drop-shadow(0 0 14px rgb(255 243 92 / 0.55));
+}
+
+/* Text auf Neonpapier: dunkle Linien statt heller */
+[data-theme="dark"] .note__title,
+[data-theme="dark"] .profile div {
+  border-color: rgb(30 26 51 / 0.3);
+}
+
+/* ==========================================================
+   2. Header, Absperrband, Fäden, Pins
+   ========================================================== */
+
+[data-theme="dark"] .site-header {
+  background: #07060f;
+  border-bottom: 2px solid var(--neon-pink);
+  box-shadow: 0 0 18px rgb(255 92 195 / 0.55), 0 6px 14px rgb(0 0 0 / 0.6);
+}
+
+/* Logo als Leuchtreklame */
+[data-theme="dark"] .site-header__logo {
+  color: #e9fdff;
+  text-shadow: 0 0 4px var(--neon-cyan), 0 0 12px var(--neon-cyan), 0 0 24px var(--neon-cyan);
+}
+
+[data-theme="dark"] .site-header__case {
+  background: var(--neon-pink);
+  color: #1a0420;
+  box-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* Navigation: Neonröhren-Rahmen */
+[data-theme="dark"] .site-nav__list a {
+  color: var(--neon-cyan);
+  background: transparent;
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--neon-cyan), 0 0 10px rgb(63 240 255 / 0.6), inset 0 0 8px rgb(63 240 255 / 0.4);
+  text-shadow: 0 0 6px rgb(63 240 255 / 0.8);
+}
+
+[data-theme="dark"] .site-nav__list a:hover,
+[data-theme="dark"] .site-nav__list a:focus-visible {
+  color: #1a0420;
+  background: var(--neon-pink);
+  box-shadow: 0 0 16px var(--neon-pink);
+  text-shadow: none;
+}
+
+[data-theme="dark"] .theme-toggle {
+  color: #f3e8ff;
+  background: #1a0f2e;
+  border-color: #a855ff;
+  box-shadow: 0 0 14px rgb(168 85 255 / 0.6);
+}
+
+/* Absperrband in Neongelb */
+[data-theme="dark"] .caution__tape {
+  background:
+    repeating-linear-gradient(-45deg, #111 0 10px, transparent 10px 20px) top / 100% 6px no-repeat,
+    repeating-linear-gradient(-45deg, #111 0 10px, transparent 10px 20px) bottom / 100% 6px no-repeat,
+    var(--neon-yellow);
+  box-shadow: 0 0 22px rgb(255 243 92 / 0.6);
+}
+
+/* Fäden leuchten pink */
+[data-theme="dark"] .board__threads path {
+  filter: drop-shadow(0 0 3px var(--neon-pink)) drop-shadow(0 0 8px rgb(255 59 127 / 0.6));
+}
+
+[data-theme="dark"] .pin {
+  box-shadow: 0 0 10px 2px rgb(185 155 255 / 0.8);
+}
+
+[data-theme="dark"] .site-footer {
+  color: var(--neon-cyan);
+  border-top: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 18px rgb(63 240 255 / 0.4);
+}
+
+/* ==========================================================
+   3. UV-Botschaften: „unsichtbare Tinte“
+   Im Hellmodus unsichtbar, unter UV-Licht leuchtend.
+   Rein dekorativ (aria-hidden im HTML).
+   ========================================================== */
+
+.uv {
+  position: absolute;
+  z-index: 7;
+  display: none;            /* auf dem Handy aus: zu wenig Platz zwischen den Zetteln */
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.7rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--uv-ink, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+@media (min-width: 64rem) {
+  .uv {
+    display: block;
+  }
+}
+
+[data-theme="dark"] .uv {
+  opacity: 1;
+  text-shadow: 0 0 4px var(--uv-glow), 0 0 12px var(--uv-glow), 0 0 26px var(--uv-glow);
+}
+
+/* Unter dem Zettel auf dem Kork, leicht schräg */
+.uv--below {
+  left: 1.5rem;
+  bottom: -2.9rem;
+  transform: rotate(-3deg);
+}
+
+/* Fingerabdruck mit Beschriftung, in der Lücke rechts neben dem Dossier */
+.uv--print {
+  right: -7.5rem;
+  top: 38%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 1.15rem;
+  text-align: center;
+  white-space: normal;
+  width: 7rem;
+  transform: rotate(-8deg);
+}
+
+@media (min-width: 64rem) {
+  .uv--print {
+    display: flex;
+  }
+}
+
+.uv-print {
+  width: 4.5rem;
+  height: auto;
+  fill: none;
+  stroke: var(--uv-ink, transparent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+[data-theme="dark"] .uv-print {
+  filter: drop-shadow(0 0 3px var(--uv-glow)) drop-shadow(0 0 10px var(--uv-glow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .note,
+  .person__card,
+  .person__photo,
+  .clue--polaroid,
+  .clue--memo,
+  .clipping,
+  .site-header,
+  .uv {
+    transition: none;
+  }
+}

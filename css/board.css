@@ -96,7 +96,7 @@ body {
   font-size: var(--text-sm);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-thread);
+  color: var(--color-label);
 }
 
 .note__title {
@@ -188,8 +188,8 @@ body {
   transform-origin: left center;
 }
 
-.scribble--red  { color: #a3241c; }
-.scribble--blue { color: #2f3b8f; }
+.scribble--red  { color: var(--color-ink-red); }
+.scribble--blue { color: var(--color-ink-blue); }
 
 /* Auf grösseren Bildschirmen „schweben“ die Notizen schräg am Rand */
 @media (min-width: 64rem) {
