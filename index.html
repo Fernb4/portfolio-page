@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,13 @@
       <a class="site-header__logo" href="#top" aria-label="Brightney Fernando – zum Seitenanfang">B<span>F</span></a>
 
       <nav class="site-nav" aria-label="Hauptnavigation">
-        <ul class="site-nav__list">
+        <!-- Menüknopf: nur auf kleinen Bildschirmen sichtbar, wird per JavaScript gesteuert -->
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Menü</span>
+        </button>
+
+        <ul class="site-nav__list" id="site-nav-list">
           <li><a href="#about">Über mich</a></li>
           <li><a href="#projects">Projekte</a></li>
           <li><a href="#skills">Skills</a></li>

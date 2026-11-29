@@ -1,8 +1,13 @@
 // ==========================================================
 // Einstiegspunkt der Seite.
-// Hier werden später die einzelnen Module (Navigation, Galerie,
-// Diagramm, Formular, ...) importiert und gestartet.
+// Importiert die einzelnen Module und startet sie.
 // ==========================================================
+
+import { initNavigation } from "./navigation.js";
+
+// JavaScript läuft: Klasse wechseln, damit das CSS das Mobile-Menü
+// einklappen darf. Ohne JavaScript bleibt die Navigation immer sichtbar.
+document.documentElement.classList.replace("no-js", "js");
 
 /**
  * Setzt das aktuelle Jahr überall dort ein, wo ein Element
@@ -16,3 +21,4 @@ function setCurrentYear() {
 }
 
 setCurrentYear();
+initNavigation(document.querySelector(".site-header"));
