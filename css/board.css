@@ -224,6 +224,11 @@ body {
   background: var(--color-primary);
 }
 
+.evidence--aligned .evidence__tag {
+  min-width: 9.5em; /* gleich breite Etiketten, damit die Sprachen bündig stehen */
+  text-align: center;
+}
+
 .note__subtitle {
   margin: var(--space-md) 0 var(--space-sm);
   font-size: var(--text-lg);
