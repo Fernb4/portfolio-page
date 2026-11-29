@@ -44,8 +44,9 @@ body {
   filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.35));
 }
 
-.board__threads circle {
-  fill: var(--color-thread);
+.board__threads .thread-pin {
+  fill: url(#pin-head);
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.4));
 }
 
 /* --- Zettel (Grundform) --- */
@@ -354,6 +355,60 @@ body {
   margin: 0;
 }
 
+/* --- Countdown bis zum Studienabschluss ---
+   Nur unter UV-Licht sichtbar (siehe neon.css). Im Hellmodus komplett aus,
+   damit keine Lücke entsteht und Screenreader ihn dort auch überspringen. */
+.countdown {
+  display: none;
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm);
+  border: 2px dashed var(--color-line);
+  border-radius: var(--radius);
+}
+
+.countdown__label {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-label);
+}
+
+.countdown__label span {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
+.countdown__clock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  font-family: var(--font-type);
+}
+
+/* Jede Einheit als kleine Anzeigetafel */
+.countdown__unit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  padding: 0.3em 0.6em;
+  font-size: var(--text-sm);
+  color: var(--color-paper);
+  background: var(--color-text);
+  border-radius: 3px;
+}
+
+.countdown__unit b {
+  min-width: 2ch;
+  font-size: 1.35rem;
+  font-weight: 400;
+  text-align: right;
+  font-variant-numeric: tabular-nums; /* Ziffern gleich breit: nichts springt */
+}
+
 /* --- Beweisstücke --- */
 .evidence {
   display: grid;
@@ -578,6 +633,16 @@ body {
 
   .board__threads {
     display: block;
+  }
+
+  /* Auf Desktop zeichnet js/threads.js die Pins über die Fäden – die CSS-Pins weichen.
+     Ausnahme: beim Zoom liegt der Zettel über den Fäden, dann zeigt er seinen eigenen Pin. */
+  .js .pin {
+    visibility: hidden;
+  }
+
+  .js .is-focused .pin {
+    visibility: visible;
   }
 
   .clue {
