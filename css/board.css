@@ -31,7 +31,7 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0; /* hinter den Zetteln: Fäden verdecken nie Text */
+  z-index: 5; /* über den Zetteln – wie echte Fäden */
   pointer-events: none; /* Klicks gehen durch die Fäden hindurch */
   overflow: visible;
 }
@@ -41,14 +41,18 @@ body {
   stroke: var(--color-thread);
   stroke-width: 2.5;
   stroke-linecap: round;
-  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.35));
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.35));
+}
+
+.board__threads circle {
+  fill: var(--color-thread);
 }
 
 /* --- Zettel (Grundform) --- */
 .note {
   --tilt: 0deg;
   position: relative;
-  z-index: 1; /* über den Fäden */
+  z-index: 1;
   padding: var(--space-lg) var(--space-md) var(--space-md);
   color: var(--color-text);
   background: var(--color-paper);
@@ -113,21 +117,158 @@ body {
   margin-bottom: var(--space-md);
 }
 
-/* Aktendeckel mit Reiter */
-.note--folder {
-  background: var(--color-folder);
-  border-radius: 0 var(--radius) var(--radius) var(--radius);
+/* --- Person of Interest: Porträt + Karteikarte --- */
+.note--person {
+  display: grid;
+  gap: var(--space-md);
+  align-items: start;
+  padding: 0;
+  background: none;      /* der Bereich selbst ist unsichtbar, */
+  box-shadow: none;      /* sichtbar sind nur Foto und Karte */
 }
 
-.note--folder::before {
+.note--person.is-focused {
+  box-shadow: none;
+}
+
+.person__photo {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 15rem);
+  margin: 0;
+  padding: 0.8rem 0.8rem 0;
+  background: #fdfdfb;
+  box-shadow: var(--shadow-note);
+  transform: rotate(-4deg);
+}
+
+.polaroid__photo--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+/* Karteikarte: rote Kopflinie, blaue Linien */
+.person__card {
+  position: relative;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-note);
+  transform: rotate(1deg);
+}
+
+/* Rote Kopflinie der Karteikarte – hängt am Label, passt sich also jeder Breite an */
+.person__card .note__label {
+  margin-inline: calc(-1 * var(--space-md));
+  padding: 0 var(--space-md) 0.6rem;
+  margin-bottom: var(--space-sm);
+  border-bottom: 2px solid rgb(179 38 30 / 0.55);
+}
+
+@media (min-width: 40rem) {
+  .note--person {
+    grid-template-columns: 13rem 1fr;
+  }
+
+  .person__photo {
+    width: 100%;
+    margin-top: var(--space-md);
+  }
+
+  .person__card {
+    margin-left: -1.5rem; /* Karte überlappt das Foto ein wenig */
+  }
+}
+
+/* --- Handschriftliche Randnotizen (Deko) --- */
+.scribble {
+  margin: var(--space-sm) 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  line-height: 1.15;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+.scribble--red  { color: #a3241c; }
+.scribble--blue { color: #2f3b8f; }
+
+/* Auf grösseren Bildschirmen „schweben“ die Notizen schräg am Rand */
+@media (min-width: 64rem) {
+  .scribble {
+    position: absolute;
+    margin: 0;
+  }
+
+  .person__scribble   { right: 1.2rem; bottom: 1.4rem; max-width: 12rem; text-align: right; transform: rotate(-6deg); }
+  .about__scribble    { right: -1rem;  bottom: -1.6rem; transform: rotate(-4deg); background: var(--color-sticky); padding: 0.3rem 0.7rem; box-shadow: 0 3px 8px rgb(0 0 0 / 0.25); }
+  .skills__scribble   { right: 1.5rem; bottom: 0.8rem; transform: rotate(-8deg); }
+  .logbook__scribble  { right: 2rem;   bottom: 1.4rem; transform: rotate(-4deg); }
+  .contact__scribble  { right: 1.2rem; top: 1.4rem; transform: rotate(6deg); }
+}
+
+/* Handgezeichneter Kreis um ein Wort */
+.circled {
+  position: relative;
+  padding: 0 0.2em;
+}
+
+.circled::after {
   content: "";
   position: absolute;
-  bottom: 100%;
-  left: 0;
-  width: 9rem;
-  height: 1.4rem;
-  background: var(--color-folder);
-  border-radius: var(--radius) var(--radius) 0 0;
+  inset: -0.35em -0.45em;
+  border: 2px solid #a3241c;
+  border-radius: 50% 45% 55% 48%;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+/* Kaffeefleck: Ring aus zwei radialen Verläufen */
+.coffee {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.4rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 54%, rgb(120 72 30 / 0.22) 58%, rgb(120 72 30 / 0.1) 64%, transparent 68%);
+  pointer-events: none;
+}
+
+/* Büroklammer aus zwei abgerundeten Rahmen */
+.paperclip {
+  position: absolute;
+  top: -1.1rem;
+  right: 2.2rem;
+  width: 1.1rem;
+  height: 3.4rem;
+  border: 3px solid #8b8f99;
+  border-radius: 0.6rem;
+  transform: rotate(8deg);
+  z-index: 2;
+}
+
+.paperclip::after {
+  content: "";
+  position: absolute;
+  inset: 0.45rem 0.12rem 0.9rem;
+  border: 3px solid #8b8f99;
+  border-top: 0;
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+/* Kleines Fähnchen (Haftnotiz-Streifen) am Rand */
+.flag {
+  position: absolute;
+  top: 2.2rem;
+  right: -0.9rem;
+  margin: 0;
+  padding: 0.25rem 0.8rem;
+  font-family: var(--font-type);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-text);
+  background: #f08aa6;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
+  transform: rotate(3deg);
 }
 
 /* Gelber Notizzettel in Handschrift */
@@ -186,24 +327,6 @@ body {
 
 .slogan--small {
   font-size: var(--text-lg);
-}
-
-/* --- Stempel --- */
-.stamp {
-  position: absolute;
-  right: var(--space-md);
-  bottom: var(--space-md);
-  margin: 0;
-  padding: 0.2em 0.6em;
-  font-family: var(--font-type);
-  font-size: 1.3rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-  border: 3px double var(--color-primary);
-  border-radius: 0.3rem;
-  transform: rotate(-12deg);
-  opacity: 0.8;
 }
 
 /* --- Steckbrief (Definitionsliste) --- */
@@ -414,13 +537,6 @@ body {
 }
 
 @media (max-width: 47.99rem) {
-  /* Stempel unter den Button statt darüber */
-  .stamp {
-    position: static;
-    display: inline-block;
-    margin: var(--space-md) 0 0 var(--space-xs);
-  }
-
   /* Steckbrief: Bezeichnung über dem Wert */
   .profile div {
     grid-template-columns: 1fr;
@@ -435,7 +551,7 @@ body {
     grid-auto-flow: dense;
   }
 
-  .note--folder,
+  .note--person,
   .note--wide {
     grid-column: span 2;
   }
@@ -470,7 +586,7 @@ body {
 
   /* Reihe 1: Fallakte, Polaroid, Notizzettel */
   [data-thread="case"]    { grid-row: 1; grid-column: 1 / span 7;  --tilt: -1deg; }
-  [data-thread="photo1"]  { grid-row: 1; grid-column: 8 / span 2;  --tilt: 5deg;  align-self: end; margin-bottom: var(--space-lg); }
+  [data-thread="photo1"]  { grid-row: 1; grid-column: 8 / span 2;  --tilt: 5deg;  align-self: start; margin-top: var(--space-sm); }
   [data-thread="status"]  { grid-row: 1; grid-column: 10 / span 3; --tilt: 3deg;  align-self: center; }
 
   /* Reihe 2: Dossier und Beweisstücke */
