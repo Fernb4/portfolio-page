@@ -132,6 +132,7 @@ body {
 
 /* Gelber Notizzettel in Handschrift */
 .note--sticky {
+  align-self: start; /* nicht auf die Höhe des Nachbarn strecken */
   background: var(--color-sticky);
   padding: var(--space-md);
 }
@@ -269,12 +270,144 @@ body {
 }
 
 /* ==========================================================
+   Deko-Elemente (Platzhalter): Polaroid, Zeitungsausschnitt, Notiz
+   ========================================================== */
+
+.clue {
+  --tilt: 0deg;
+  position: relative;
+  z-index: 1;
+  display: none; /* auf dem Handy ausgeblendet, damit die Inhalte im Fokus stehen */
+  transform: rotate(var(--tilt));
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.board.has-focus .clue {
+  opacity: 0.45;
+  filter: blur(1px) saturate(0.6);
+}
+
+/* --- Polaroid --- */
+.clue--polaroid {
+  padding: 0.7rem 0.7rem 0;
+  background: #fdfdfb;
+  box-shadow: var(--shadow-note);
+}
+
+.polaroid__photo {
+  aspect-ratio: 1;
+  /* Platzhalter-„Foto“: dunkler Verlauf mit grossem Fragezeichen */
+  background:
+    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.18), transparent 60%),
+    linear-gradient(160deg, #6a6583, #2b2840);
+  display: grid;
+  place-items: center;
+}
+
+.polaroid__photo::after {
+  content: "?";
+  font-family: var(--font-type);
+  font-size: 3.5rem;
+  color: rgb(255 255 255 / 0.35);
+}
+
+.polaroid__caption {
+  margin: 0;
+  padding: 0.5rem 0 0.7rem;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--color-text);
+}
+
+/* --- Zeitungsausschnitt --- */
+.clue--clipping {
+  /* drop-shadow statt box-shadow: folgt der ausgerissenen Form */
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.3));
+}
+
+.board.has-focus .clue--clipping {
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.3)) blur(1px) saturate(0.6);
+}
+
+.clipping {
+  padding: 1.4rem 1.1rem 1.6rem;
+  background: #eee8da; /* Zeitungspapier */
+  color: #2a2722;
+  /* Ausgerissene Ränder oben und unten */
+  clip-path: polygon(
+    0 3%, 8% 0, 17% 2%, 26% 0, 35% 3%, 46% 1%, 55% 3%, 66% 0, 77% 2%, 88% 0, 100% 2%,
+    100% 97%, 91% 100%, 82% 97%, 71% 100%, 60% 98%, 49% 100%, 38% 97%, 27% 100%, 15% 98%, 6% 100%, 0 97%
+  );
+}
+
+.clipping__paper {
+  margin: 0 0 0.4rem;
+  padding-bottom: 0.3rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  border-bottom: 3px double #2a2722;
+}
+
+.clipping__headline {
+  margin: 0 0 0.6rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Zwei Spalten „Text“ als graue Linien */
+.clipping__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.clipping__columns span {
+  height: 6.5rem;
+  background: repeating-linear-gradient(to bottom, #a49d8e 0 3px, transparent 3px 9px);
+}
+
+.clipping__columns span:last-child {
+  height: 4.5rem;
+}
+
+/* --- Notiz auf liniertem Papier --- */
+.clue--memo {
+  padding: 1.6rem 1rem 1.2rem 2.2rem;
+  min-height: 9rem;
+  background:
+    linear-gradient(to right, transparent 1.6rem, rgb(179 38 30 / 0.45) 1.6rem 1.7rem, transparent 1.7rem), /* roter Rand */
+    repeating-linear-gradient(to bottom, #fffef8 0 1.55rem, #b9c7e0 1.55rem 1.6rem);                     /* Linien */
+  box-shadow: var(--shadow-note);
+}
+
+.memo__text {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  line-height: 1.6rem;
+  color: #2f3b8f; /* Kugelschreiber-Blau */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clue {
+    transition: none;
+  }
+}
+
+/* ==========================================================
    Responsives Raster
    ========================================================== */
 
 /* Handy: eine Spalte, nur leicht schräg, keine Fäden */
-.note:nth-of-type(odd)  { --tilt: -0.6deg; }
-.note:nth-of-type(even) { --tilt: 0.6deg; }
+/* :where() hält die Spezifität niedrig, damit die Desktop-Regeln unten gewinnen */
+.note:where(:nth-of-type(odd))  { --tilt: -0.6deg; }
+.note:where(:nth-of-type(even)) { --tilt: 0.6deg; }
 
 .board__threads {
   display: none;
@@ -306,6 +439,17 @@ body {
   .note--wide {
     grid-column: span 2;
   }
+
+  .clue {
+    display: block;
+    width: min(100%, 15rem);
+    justify-self: center;
+  }
+
+  [data-thread="photo1"] { --tilt: -4deg; }
+  [data-thread="photo2"] { --tilt: 3deg; }
+  [data-thread="news"]   { --tilt: 2deg; }
+  [data-thread="memo"]   { --tilt: -3deg; }
 }
 
 /* Desktop: freies Board mit 12 Spalten und roten Fäden */
@@ -319,10 +463,26 @@ body {
     display: block;
   }
 
-  [data-thread="case"]    { grid-column: 1 / span 7;  --tilt: -1deg; }
-  [data-thread="status"]  { grid-column: 9 / span 3;  --tilt: 3deg; align-self: center; }
-  [data-thread="about"]   { grid-column: 2 / span 6;  --tilt: 1deg; }
-  [data-thread="skills"]  { grid-column: 8 / span 5;  --tilt: -2deg; align-self: start; margin-top: var(--space-lg); }
-  [data-thread="logbook"] { grid-column: 1 / span 7;  --tilt: -0.5deg; }
-  [data-thread="contact"] { grid-column: 9 / span 4;  --tilt: 2deg; align-self: center; }
+  .clue {
+    width: auto;
+    justify-self: stretch;
+  }
+
+  /* Reihe 1: Fallakte, Polaroid, Notizzettel */
+  [data-thread="case"]    { grid-row: 1; grid-column: 1 / span 7;  --tilt: -1deg; }
+  [data-thread="photo1"]  { grid-row: 1; grid-column: 8 / span 2;  --tilt: 5deg;  align-self: end; margin-bottom: var(--space-lg); }
+  [data-thread="status"]  { grid-row: 1; grid-column: 10 / span 3; --tilt: 3deg;  align-self: center; }
+
+  /* Reihe 2: Dossier und Beweisstücke */
+  [data-thread="about"]   { grid-row: 2; grid-column: 1 / span 6;  --tilt: 1deg; }
+  [data-thread="skills"]  { grid-row: 2; grid-column: 8 / span 5;  --tilt: -2deg; align-self: start; margin-top: var(--space-lg); }
+
+  /* Reihe 3: Zeitungsausschnitt, Polaroid, Notiz */
+  [data-thread="news"]    { grid-row: 3; grid-column: 2 / span 4;  --tilt: -2deg; }
+  [data-thread="photo2"]  { grid-row: 3; grid-column: 7 / span 2;  --tilt: -5deg; align-self: center; }
+  [data-thread="memo"]    { grid-row: 3; grid-column: 10 / span 2; --tilt: 4deg;  align-self: start; }
+
+  /* Reihe 4: Lern-Logbuch und Kontakt */
+  [data-thread="logbook"] { grid-row: 4; grid-column: 1 / span 7;  --tilt: -0.5deg; }
+  [data-thread="contact"] { grid-row: 4; grid-column: 9 / span 4;  --tilt: 2deg;  align-self: center; }
 }
