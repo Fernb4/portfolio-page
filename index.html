@@ -56,18 +56,28 @@
     <!-- Ebene für die roten Fäden – wird per JavaScript gezeichnet, rein dekorativ -->
     <svg class="board__threads" aria-hidden="true" focusable="false"></svg>
 
-    <!-- Fallakte: Startbereich -->
-    <section class="note note--folder" id="top" data-thread="case" aria-labelledby="hero-title">
-      <span class="pin" aria-hidden="true"></span>
-      <p class="note__label">Case File · Nr. 2026-BF</p>
-      <h1 class="note__title note__title--xl" id="hero-title">Brightney Fernando</h1>
-      <p class="slogan" lang="en">From desk to data.</p>
-      <p class="note__lead">
-        Vom Schalter in die Welt der Daten: Ich verbinde Erfahrung im Kundenkontakt mit
-        meiner Neugier für Technik – und baue Schritt für Schritt meinen Weg in die digitale Welt.
-      </p>
-      <a class="button" href="#contact">Hinweis abgeben</a>
-      <p class="stamp" aria-hidden="true">Open Case</p>
+    <!-- Person of Interest: Porträt + Karteikarte mit Name -->
+    <section class="note note--person" id="top" data-thread="case" aria-labelledby="hero-title">
+      <!-- Porträt: Platzhalter, bis das Foto da ist -->
+      <figure class="person__photo" data-thread="portrait">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="polaroid__photo polaroid__photo--portrait" role="img" aria-label="Porträt folgt"></div>
+        <figcaption class="polaroid__caption">B. Fernando</figcaption>
+      </figure>
+
+      <div class="person__card">
+        <span class="pin" aria-hidden="true"></span>
+        <p class="note__label">Person of Interest</p>
+        <h1 class="note__title note__title--xl" id="hero-title">Brightney Fernando</h1>
+        <p class="slogan" lang="en">From desk to data.</p>
+        <p class="note__lead">
+          Vom Schalter in die Welt der Daten: Ich verbinde Erfahrung im Kundenkontakt mit
+          meiner Neugier für Technik – und baue Schritt für Schritt meinen Weg in die digitale Welt.
+        </p>
+        <a class="button" href="#contact">Hinweis abgeben</a>
+        <!-- Handschriftliche Randnotiz der „Ermittlerin“ – Deko -->
+        <p class="scribble scribble--red person__scribble" aria-hidden="true">neugierig, hartnäckig → im Auge behalten!</p>
+      </div>
     </section>
 
     <!-- Notizzettel: aktueller Status -->
@@ -87,6 +97,7 @@
     <!-- Dossier: Über mich -->
     <section class="note note--paper" id="about" data-thread="about" aria-labelledby="about-title">
       <span class="pin" aria-hidden="true"></span>
+      <span class="coffee" aria-hidden="true"></span>
       <p class="note__label">Dossier</p>
       <h2 class="note__title" id="about-title">Über mich</h2>
 
@@ -104,15 +115,17 @@
         Abseits vom Studium faszinieren mich Mythen, Kalligraphie, Mode und Technik.
         Und ich bin überzeugte Feministin.
       </p>
+      <p class="scribble scribble--blue about__scribble" aria-hidden="true">Spur führt zu: Daten &amp; Technik ✓</p>
     </section>
 
     <!-- Beweisstücke: Skills -->
     <section class="note note--paper" id="skills" data-thread="skills" aria-labelledby="skills-title">
       <span class="pin" aria-hidden="true"></span>
+      <span class="paperclip" aria-hidden="true"></span>
       <p class="note__label">Beweisstücke</p>
       <h2 class="note__title" id="skills-title">Skills</h2>
       <ul class="evidence">
-        <li><span class="evidence__tag">Evidence #01</span> Python <small>(Grundlagen)</small></li>
+        <li><span class="evidence__tag">Evidence #01</span> <span class="circled">Python</span> <small>(Grundlagen)</small></li>
       </ul>
 
       <h3 class="note__subtitle">Sprachen</h3>
@@ -122,6 +135,7 @@
         <li><span class="evidence__tag">B2</span> Englisch</li>
         <li><span class="evidence__tag">B1</span> Französisch</li>
       </ul>
+      <p class="scribble scribble--red skills__scribble" aria-hidden="true">weitere Beweise folgen …</p>
     </section>
 
     <!-- Deko-Platzhalter: Zeitungsausschnitt, Polaroid, Notiz – Inhalt folgt -->
@@ -152,6 +166,8 @@
       <h2 class="note__title" id="logbook-title">Lern-Logbuch</h2>
       <p class="slogan slogan--small" lang="en">Every bug leaves a trace.</p>
       <p>Hier werden bald die Akten zu meinem Lernweg angelegt – mit Spuren direkt aus GitHub.</p>
+      <p class="flag" aria-hidden="true">TODO</p>
+      <p class="scribble scribble--blue logbook__scribble" aria-hidden="true">jede Sitzung = neue Akte!</p>
     </section>
 
     <!-- Hinweis abgeben: Kontakt -->
@@ -160,6 +176,7 @@
       <p class="note__label">Hinweis abgeben</p>
       <h2 class="note__title" id="contact-title">Kontakt</h2>
       <p>Hier entsteht ein Formular, über das du mir einen Hinweis schicken kannst.</p>
+      <p class="scribble scribble--red contact__scribble" aria-hidden="true">Hinweise erwünscht!</p>
     </section>
   </main>
 
