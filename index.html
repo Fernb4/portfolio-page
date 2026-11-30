@@ -75,21 +75,21 @@
       <p class="gate__label">Vertraulich · Akte Nr. 2026-BF</p>
       <h1 class="gate__title" id="gate-title">Akteneinsicht beantragen</h1>
       <p class="gate__intro" id="gate-intro">
-        Diese Akte ist vertraulich. Trag dich als Detective ein und löse das Rätsel, um Einsicht in die Ermittlungen zu erhalten.
+        Diese Akte ist vertraulich. Trag dich als Detective ein und finde heraus, wer hinter dieser Akte steckt.
       </p>
 
-      <!-- Das Rätsel -->
+      <!-- Das Rätsel: Buchstabensalat (wird von js/gate.js aus js/wordsearch.js aufgebaut) -->
       <div class="gate__clue">
-        <p class="gate__clue-label">Abgefangene Nachricht</p>
+        <p class="gate__clue-label">Beweismittel Nr. 7 · Buchstabensalat</p>
         <p class="gate__riddle">
-          Ich hinterlasse Spuren, aber keine Fussabdrücke.<br>
-          Ich zeige Muster, aber keine Bilder.<br>
-          Ich erzähle Geschichten in Zahlen.<br>
-          <strong>Was bin ich?</strong>
+          Alle Spuren sind gefunden und durchgestrichen.<br>
+          Nur ein Name ist übrig geblieben. <strong>Wer steckt dahinter?</strong>
         </p>
+        <div class="wordsearch" data-wordsearch role="img"
+             aria-label="Buchstabensalat mit zwölf durchgestrichenen Begriffen wie Tatort, Beweis und Daten. In Zeile 6 ist ein Name eingekreist: B R I G H T N E Y."></div>
         <p class="gate__hint gate__hint--extra" data-extra-hint hidden>
           <span class="gate__hint-label">Zusatzhinweis:</span>
-          Schau auf meinen Slogan: <span lang="en">„From desk to …“</span>
+          Schau in Zeile 6 – der eingekreiste Vorname ist die Lösung.
         </p>
       </div>
 
@@ -103,9 +103,9 @@
                    aria-describedby="gate-message" required>
           </div>
           <div class="gate__field">
-            <label class="gate__field-label" for="gate-answer">Lösung</label>
+            <label class="gate__field-label" for="gate-answer">Lösung: Name</label>
             <input class="gate__input gate__input--answer" id="gate-answer" name="answer" type="text"
-                   autocomplete="off" spellcheck="false" placeholder="Deine Antwort"
+                   autocomplete="off" spellcheck="false" placeholder="Wer ist es?"
                    aria-describedby="gate-message" required>
           </div>
         </div>

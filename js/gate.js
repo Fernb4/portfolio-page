@@ -1,7 +1,8 @@
 // ==========================================================
 // Zugangsseite „Akteneinsicht beantragen“
-// Ein Worträtsel vor der Seite. Besucher tragen sich als
-// Detective ein und tippen die Lösung (Gross/klein egal).
+// Ein Buchstabensalat vor der Seite: alle Begriffe sind schon
+// durchgestrichen, nur der eingekreiste Name bleibt. Besucher tragen
+// sich als Detective ein und tippen den Namen (Gross/klein egal).
 // Wer es löst (oder überspringt), sieht es beim nächsten Besuch
 // nicht mehr. Der Name bleibt nur im eigenen Browser gespeichert.
 //
@@ -9,21 +10,21 @@
 // steht im Code, und auf der Seite ist nichts Geheimes.
 // ==========================================================
 
+import { WORDSEARCH } from "./wordsearch.js";
+
 const ACCESS_KEY = "case-access";
 const NAME_KEY = "case-detective";
-const SOLUTIONS = ["DATEN", "DATA"]; // Deutsch und Englisch gelten
+const SOLUTIONS = ["BRIGHTNEY", "BRIGHTNEYFERNANDO"]; // Vorname oder ganzer Name
 const HINT_AFTER = 3;                 // Zusatzhinweis nach so vielen Fehlversuchen
 
 /**
- * Antwort vereinheitlichen: Grossbuchstaben, ohne Leer- und Satzzeichen,
- * Artikel am Anfang weg („die Daten“ → „DATEN“).
+ * Antwort vereinheitlichen: Grossbuchstaben, ohne Leer- und Satzzeichen
+ * („Brightney Fernando“ → „BRIGHTNEYFERNANDO“).
  * @param {string} value
  */
 export function normalizeAnswer(value) {
   return value
     .toUpperCase()
-    .trim()
-    .replace(/^(DIE|DER|DAS)\s+/, "")
     .replace(/[^A-ZÄÖÜ]/g, "");
 }
 
@@ -58,6 +59,73 @@ function write(key, value) {
   }
 }
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+const STEP = { h: [1, 0], v: [0, 1], d: [1, 1], u: [1, -1] };
+
+/**
+ * Baut den Buchstabensalat: ein Raster aus Buchstaben und darüber ein SVG
+ * mit Strichen (gefundene Begriffe) und einem Kreis um den Namen.
+ * Koordinaten im SVG = Feldnummern, Mitte eines Feldes = x + 0.5.
+ */
+function buildWordsearch(box, { rows, words }) {
+  const cols = rows[0].length;
+  box.style.setProperty("--cols", cols);
+
+  const nameCells = new Set();
+  words.filter((w) => w.name).forEach(({ word, x, y, d }) => {
+    for (let i = 0; i < word.length; i += 1) {
+      nameCells.add(`${x + STEP[d][0] * i},${y + STEP[d][1] * i}`);
+    }
+  });
+
+  rows.forEach((row, y) => {
+    row.split("").forEach((letter, x) => {
+      const cell = document.createElement("span");
+      cell.className = "wordsearch__cell";
+      if (nameCells.has(`${x},${y}`)) cell.classList.add("is-name");
+      cell.textContent = letter;
+      box.append(cell);
+    });
+  });
+
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", "wordsearch__marks");
+  svg.setAttribute("viewBox", `0 0 ${cols} ${rows.length}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+
+  words.forEach(({ word, x, y, d, name }) => {
+    const [dx, dy] = STEP[d];
+    const len = word.length - 1;
+    const x1 = x + 0.5;
+    const y1 = y + 0.5;
+    const x2 = x + dx * len + 0.5;
+    const y2 = y + dy * len + 0.5;
+
+    if (name) {
+      // Hand-Kreis um den Namen: Ellipse um die Mitte, leicht schräg
+      const ring = document.createElementNS(SVG_NS, "ellipse");
+      ring.setAttribute("class", "wordsearch__ring");
+      ring.setAttribute("cx", (x1 + x2) / 2);
+      ring.setAttribute("cy", (y1 + y2) / 2);
+      ring.setAttribute("rx", len / 2 + 0.85);
+      ring.setAttribute("ry", 0.75);
+      ring.setAttribute("transform", `rotate(-2 ${(x1 + x2) / 2} ${(y1 + y2) / 2})`);
+      svg.append(ring);
+      return;
+    }
+
+    // Durchgestrichen: Strich etwas über das erste und letzte Feld hinaus
+    const line = document.createElementNS(SVG_NS, "line");
+    line.setAttribute("x1", x1 - dx * 0.35);
+    line.setAttribute("y1", y1 - dy * 0.35);
+    line.setAttribute("x2", x2 + dx * 0.35);
+    line.setAttribute("y2", y2 + dy * 0.35);
+    svg.append(line);
+  });
+
+  box.append(svg);
+}
+
 /** Vermerk im Footer: „Eingesehen von Detective …“ */
 function showVisitor(name) {
   const visitor = document.querySelector("[data-visitor]");
@@ -75,6 +143,8 @@ export function initGate(dialog) {
 
   if (!dialog || typeof dialog.showModal !== "function") return;
   if (read(ACCESS_KEY) === "granted") return; // schon gelöst: Seite direkt zeigen
+
+  buildWordsearch(dialog.querySelector("[data-wordsearch]"), WORDSEARCH);
 
   const form = dialog.querySelector(".gate__form");
   const nameInput = form.elements.detective;
