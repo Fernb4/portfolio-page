@@ -1,7 +1,7 @@
 // ==========================================================
 // Zugangsseite „Akteneinsicht beantragen“
-// Ein Buchstabensalat vor der Seite: alle Begriffe sind schon
-// durchgestrichen, nur der eingekreiste Name bleibt. Besucher tragen
+// Ein Buchstabensalat vor der Seite: Krimi-Begriffe sind versteckt,
+// der Name sticht eingekreist heraus. Besucher tragen
 // sich als Detective ein und tippen den Namen (Gross/klein egal).
 // Wer es löst (oder überspringt), sieht es beim nächsten Besuch
 // nicht mehr. Der Name bleibt nur im eigenen Browser gespeichert.
@@ -64,7 +64,7 @@ const STEP = { h: [1, 0], v: [0, 1], d: [1, 1], u: [1, -1] };
 
 /**
  * Baut den Buchstabensalat: ein Raster aus Buchstaben und darüber ein SVG
- * mit Strichen (gefundene Begriffe) und einem Kreis um den Namen.
+ * mit einem Kreis um den Namen. Die übrigen Begriffe sind nur versteckt.
  * Koordinaten im SVG = Feldnummern, Mitte eines Feldes = x + 0.5.
  */
 function buildWordsearch(box, { rows, words }) {
@@ -111,16 +111,9 @@ function buildWordsearch(box, { rows, words }) {
       ring.setAttribute("ry", 0.75);
       ring.setAttribute("transform", `rotate(-2 ${(x1 + x2) / 2} ${(y1 + y2) / 2})`);
       svg.append(ring);
-      return;
     }
 
-    // Durchgestrichen: Strich etwas über das erste und letzte Feld hinaus
-    const line = document.createElementNS(SVG_NS, "line");
-    line.setAttribute("x1", x1 - dx * 0.35);
-    line.setAttribute("y1", y1 - dy * 0.35);
-    line.setAttribute("x2", x2 + dx * 0.35);
-    line.setAttribute("y2", y2 + dy * 0.35);
-    svg.append(line);
+    // Andere Wörter bleiben unmarkiert – nur der Name wird eingekreist
   });
 
   box.append(svg);

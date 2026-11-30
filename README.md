@@ -34,8 +34,8 @@ und dann http://localhost:8000 im Browser aufrufen.
 
 ## Zugangsseite
 
-Beim ersten Besuch erscheint ein Buchstabensalat („Akteneinsicht beantragen“): alle Begriffe sind durchgestrichen,
-nur der eingekreiste Name bleibt – er ist die Lösung. Es ist ein Spiel, kein Passwortschutz:
+Beim ersten Besuch erscheint ein Buchstabensalat („Akteneinsicht beantragen“) mit versteckten Krimi-Begriffen.
+Der eingekreiste Name ist die Lösung. Es ist ein Spiel, kein Passwortschutz:
 Die Lösung steht im Code, und es gibt einen Link zum Überspringen. Gelöst oder übersprungen wird es in
 `localStorage` gemerkt. Der eingegebene Detective-Name bleibt nur im eigenen Browser und erscheint im Footer.
 Zum erneuten Anzeigen: `localStorage.removeItem("case-access")` in der Browser-Konsole.

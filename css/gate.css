@@ -110,7 +110,7 @@
   color: var(--color-primary);
 }
 
-/* Striche und Kreis liegen als SVG über den Buchstaben */
+/* Der Kreis liegt als SVG über den Buchstaben */
 .wordsearch__marks {
   position: absolute;
   inset: 0;
@@ -118,13 +118,6 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-}
-
-.wordsearch__marks line {
-  stroke: #1c1b22;
-  stroke-width: 0.11;
-  stroke-linecap: round;
-  opacity: 0.85;
 }
 
 .wordsearch__ring {
