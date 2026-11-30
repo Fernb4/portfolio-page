@@ -16,7 +16,7 @@ js/threads.js       Rote Fäden zwischen den Zetteln (SVG)
 js/focus.js         Zoom auf einen Zettel beim Klick in der Navigation
 js/theme.js         Hell/Dunkel („UV-Licht“), Wahl in localStorage
 js/countdown.js     Countdown bis Studienende (nur im UV-Licht)
-js/gate.js          Zugangsseite: Caesar-Chiffre-Rätsel mit Entschlüsselungsrad
+js/gate.js          Zugangsseite: Worträtsel mit Detective-Namen und Validierung
 css/neon.css        UV-Licht: Neonfarben, versteckte Botschaften, Spuren
 css/gate.css        Zugangsseite
 ```
@@ -35,4 +35,5 @@ und dann http://localhost:8000 im Browser aufrufen.
 
 Beim ersten Besuch erscheint ein Rätsel („Akteneinsicht beantragen“). Es ist ein Spiel, kein Passwortschutz:
 Die Lösung steht im Code, und es gibt einen Link zum Überspringen. Gelöst oder übersprungen wird es in
-`localStorage` gemerkt. Zum erneuten Anzeigen: `localStorage.removeItem("case-access")` in der Browser-Konsole.
+`localStorage` gemerkt. Der eingegebene Detective-Name bleibt nur im eigenen Browser und erscheint im Footer.
+Zum erneuten Anzeigen: `localStorage.removeItem("case-access")` in der Browser-Konsole.

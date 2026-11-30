@@ -63,21 +63,8 @@
   color: #3b3426;
 }
 
-/* --- Rätsel + Rad nebeneinander (ab Tablet) --- */
-.gate__grid {
-  display: grid;
-  gap: var(--space-md);
-  margin: var(--space-md) 0;
-}
-
-@media (min-width: 40rem) {
-  .gate__grid {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-}
-
 .gate__clue {
+  margin: var(--space-md) 0;
   padding: var(--space-sm) var(--space-md);
   background: var(--color-paper);
   box-shadow: 0 3px 8px rgb(0 0 0 / 0.2);
@@ -97,13 +84,18 @@
   margin: 0;
 }
 
-/* Das verschlüsselte Wort – gross, wie gestempelt */
-.gate__cipher {
-  margin: 0.2em 0 0.3em;
+/* Das Rätsel – wie auf der Schreibmaschine getippt */
+.gate__riddle {
+  margin: 0.5rem 0 0.4rem;
   font-family: var(--font-type);
-  font-size: clamp(2.4rem, 1.6rem + 4vw, 3.6rem);
-  letter-spacing: 0.35em;
+  font-size: var(--text-lg);
+  line-height: 1.6;
   color: #2a1a7a;
+}
+
+.gate__riddle strong {
+  font-weight: 400;
+  color: #b3261e;
 }
 
 .gate__hint {
@@ -114,133 +106,6 @@
 .gate__hint--extra {
   padding: 0.4rem 0.6rem;
   background: var(--color-sticky);
-}
-
-/* --- Entschlüsselungsrad --- */
-.gate__wheel-box {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-xs);
-}
-
-.wheel {
-  --size: 13rem;
-  position: relative;
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50%;
-  background: radial-gradient(circle, #f4ecd8 0 58%, #2b2840 58% 100%);
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35), inset 0 0 0 3px #1c1b22;
-}
-
-.wheel__ring {
-  position: absolute;
-  inset: 0;
-  transition: transform 0.4s ease;
-}
-
-/* Jeder Buchstabe: in die Mitte setzen, drehen, nach aussen schieben */
-.wheel__ring span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.2rem;
-  margin: -0.6rem 0 0 -0.6rem;
-  text-align: center;
-  font-family: var(--font-type);
-  line-height: 1.2rem;
-  transform: rotate(var(--angle)) translateY(var(--radius));
-}
-
-/* Aussen: verschlüsselte Buchstaben (hell auf dunkel) */
-.wheel__ring--outer {
-  --radius: calc(var(--size) * -0.42);
-  color: #f3f1ea;
-  font-size: 0.95rem;
-}
-
-/* Innen: Klartext (dunkel auf Papier), dreht sich */
-.wheel__ring--inner {
-  --radius: calc(var(--size) * -0.24);
-  color: #b3261e;
-  font-size: 0.85rem;
-  transform: rotate(var(--turn, 0deg));
-}
-
-/* Markierung oben: hier liest man ab */
-.wheel__marker {
-  position: absolute;
-  top: 0.15rem;
-  left: 50%;
-  width: 1.6rem;
-  height: 40%;
-  margin-left: -0.8rem;
-  border: 2px solid var(--color-accent);
-  border-radius: 0.8rem;
-  pointer-events: none;
-}
-
-.wheel__hub {
-  position: absolute;
-  inset: 40%;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 1.2rem;
-}
-
-.wheel__controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.wheel__btn {
-  width: 2.75rem;
-  height: 2.75rem;
-  font-size: 1rem;
-  color: #fff;
-  background: #1c1b22;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.wheel__btn:hover {
-  background: var(--color-primary);
-}
-
-.wheel__shift {
-  display: grid;
-  justify-items: center;
-  font-family: var(--font-type);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.wheel__shift input {
-  width: 3.5rem;
-  padding: 0.2rem;
-  font: inherit;
-  font-size: 1.3rem;
-  text-align: center;
-  border: 2px solid #1c1b22;
-  border-radius: 0.3rem;
-  background: var(--color-paper);
-}
-
-.wheel__preview {
-  margin: 0;
-  font-family: var(--font-type);
-}
-
-.wheel__preview b {
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  color: #b3261e;
 }
 
 /* --- Eingabe --- */
@@ -256,20 +121,24 @@
   letter-spacing: 0.1em;
 }
 
-.gate__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
+.gate__fields {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+@media (min-width: 40rem) {
+  .gate__fields {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .gate__input {
-  flex: 1 1 12rem;
+  width: 100%;
   min-height: 2.9rem;
   padding: 0.4rem 0.8rem;
   font-family: var(--font-type);
-  font-size: 1.3rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 1.2rem;
   background: var(--color-paper);
   border: 2px solid #1c1b22;
   border-radius: 0.3rem;
@@ -278,6 +147,10 @@
 .gate__input[aria-invalid="true"] {
   border-color: #b3261e;
   box-shadow: 0 0 0 3px rgb(179 38 30 / 0.25);
+}
+
+.gate__input::placeholder {
+  color: #8a8172;
 }
 
 .gate__submit {
@@ -298,6 +171,12 @@
   color: #1f6b2c;
 }
 
+/* Besucher-Vermerk im Footer */
+.visitor b {
+  font-weight: 400;
+  color: var(--color-accent);
+}
+
 /* Überspringen */
 .gate__skip {
   display: block;
@@ -313,31 +192,38 @@
   cursor: pointer;
 }
 
-/* --- Stempel „Zugang gewährt“ --- */
+/* --- Stempel „APPROVED“: roter Gummistempel mit abgenutzter Farbe ---
+   Die Abnutzung kommt aus einer Maske mit SVG-Rauschen: wo das Rauschen
+   hell ist, bleibt Farbe stehen, sonst scheint das Papier durch. */
 .gate__stamp {
   position: absolute;
-  top: 40%;
+  top: 45%;
   left: 50%;
   margin: 0;
-  padding: 0.2em 0.6em;
-  font-family: var(--font-type);
-  font-size: clamp(2rem, 1.2rem + 4vw, 3.4rem);
-  letter-spacing: 0.1em;
+  padding: 0.05em 0.35em 0.1em;
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(3rem, 1.5rem + 7vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #1f6b2c;
-  border: 5px double #1f6b2c;
-  border-radius: 0.4rem;
-  background: rgb(232 211 162 / 0.85);
+  color: #e3262c;
+  border: 0.09em solid currentColor;
+  border-radius: 0.14em;
+  -webkit-mask-image: var(--stamp-grunge);
+          mask-image: var(--stamp-grunge);
+  -webkit-mask-size: 220px 220px;
+          mask-size: 220px 220px;
   opacity: 0;
-  transform: translate(-50%, -50%) rotate(-14deg) scale(2);
+  transform: translate(-50%, -50%) rotate(-22deg) scale(2.2);
   pointer-events: none;
+  --stamp-grunge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 .is-granted .gate__stamp {
-  opacity: 1;
-  transform: translate(-50%, -50%) rotate(-14deg) scale(1);
-  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s ease;
+  opacity: 0.92;
+  transform: translate(-50%, -50%) rotate(-22deg) scale(1);
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.15s ease;
 }
 
 /* --- Falsche Antwort: Akte wackelt --- */
@@ -351,7 +237,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wheel__ring,
   .is-granted .gate__stamp {
     transition: none;
   }
@@ -372,6 +257,6 @@
   box-shadow: 0 0 0 2px var(--uv-violet), 0 0 40px rgb(107 77 255 / 0.55), 0 30px 60px rgb(0 0 0 / 0.6);
 }
 
-[data-theme="dark"] .gate__cipher {
-  text-shadow: 0 0 10px rgb(107 77 255 / 0.6);
+[data-theme="dark"] .gate__riddle {
+  text-shadow: 0 0 10px rgb(107 77 255 / 0.35);
 }
