@@ -8,6 +8,7 @@ import { initThreads } from "./threads.js";
 import { initFocus } from "./focus.js";
 import { initTheme } from "./theme.js";
 import { initCountdown } from "./countdown.js";
+import { initGate } from "./gate.js";
 
 // JavaScript läuft: Klasse wechseln, damit das CSS das Mobile-Menü
 // einklappen darf. Ohne JavaScript bleibt die Navigation immer sichtbar.
@@ -30,3 +31,4 @@ initThreads(document.querySelector(".board"));
 initFocus(document.querySelector(".board"));
 initTheme(document.querySelector(".theme-toggle"));
 initCountdown(document.querySelector("[data-countdown]"));
+initGate(document.querySelector(".gate"));
