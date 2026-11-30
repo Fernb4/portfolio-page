@@ -16,7 +16,7 @@ js/threads.js       Rote Fäden zwischen den Zetteln (SVG)
 js/focus.js         Zoom auf einen Zettel beim Klick in der Navigation
 js/theme.js         Hell/Dunkel („UV-Licht“), Wahl in localStorage
 js/countdown.js     Countdown bis Studienende (nur im UV-Licht)
-js/gate.js          Zugangsseite: Buchstabensalat, Detective-Name, Validierung
+js/gate.js          Zugangsseite: klickbarer Buchstabensalat, Detective-Name, Validierung
 js/wordsearch.js    Daten des Buchstabensalats (Buchstaben + Wortpositionen)
 css/neon.css        UV-Licht: Neonfarben, versteckte Botschaften, Spuren
 css/gate.css        Zugangsseite
@@ -34,8 +34,9 @@ und dann http://localhost:8000 im Browser aufrufen.
 
 ## Zugangsseite
 
-Beim ersten Besuch erscheint ein Buchstabensalat („Akteneinsicht beantragen“) mit versteckten Krimi-Begriffen.
-Der eingekreiste Name ist die Lösung. Es ist ein Spiel, kein Passwortschutz:
+Beim ersten Besuch erscheint ein Buchstabensalat („Akteneinsicht beantragen“). Besucher suchen den Namen der
+gesuchten Person, tippen seine Buchstaben an (sie leuchten auf), tragen ihren eigenen Namen ein und bestätigen.
+Bedienbar mit Maus, Touch und Tastatur (Pfeiltasten + Enter). Es ist ein Spiel, kein Passwortschutz:
 Die Lösung steht im Code, und es gibt einen Link zum Überspringen. Gelöst oder übersprungen wird es in
 `localStorage` gemerkt. Der eingegebene Detective-Name bleibt nur im eigenen Browser und erscheint im Footer.
 Zum erneuten Anzeigen: `localStorage.removeItem("case-access")` in der Browser-Konsole.

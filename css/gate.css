@@ -84,46 +84,93 @@
   margin: 0;
 }
 
-/* --- Buchstabensalat --- */
+/* --- Buchstabensalat zum Anklicken --- */
+.gate__steps {
+  margin: 0 0 var(--space-sm);
+  padding-left: 1.4rem;
+  font-size: var(--text-sm);
+}
+
+.gate__steps li {
+  margin-bottom: 0.2rem;
+}
+
 .wordsearch {
-  position: relative;
+  display: grid;
+  gap: 2px;
+  max-width: 30rem;
+  margin: var(--space-sm) auto 0.4rem;
+}
+
+.wordsearch__row {
   display: grid;
   grid-template-columns: repeat(var(--cols), 1fr);
-  max-width: 28rem;
-  margin: var(--space-sm) auto 0.4rem;
-  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
-  font-size: clamp(0.8rem, 0.5rem + 1.2vw, 1.1rem);
-  color: #2b2a30;
+  gap: 2px;
 }
 
+/* Jedes Feld ist ein Knopf */
 .wordsearch__cell {
-  display: grid;
-  place-items: center;
   aspect-ratio: 1;
-  line-height: 1;
-}
-
-/* Der Name: fett, gross, violett – sticht sofort heraus */
-.wordsearch__cell.is-name {
+  min-width: 0;
+  padding: 0;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: clamp(0.8rem, 0.45rem + 1.3vw, 1.15rem);
   font-weight: 700;
-  font-size: 1.25em;
-  color: var(--color-primary);
+  color: #2b2a30;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
-/* Der Kreis liegt als SVG über den Buchstaben */
-.wordsearch__marks {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
+.wordsearch__cell:hover {
+  background: rgb(107 77 255 / 0.12);
 }
 
-.wordsearch__ring {
-  fill: rgb(232 163 61 / 0.18);
-  stroke: #b3261e;
-  stroke-width: 0.13;
+/* Markiert: leuchtet blau-violett wie unter UV-Licht */
+.wordsearch__cell[aria-pressed="true"] {
+  color: #fff;
+  background: #6b4dff;
+  box-shadow: 0 0 6px 1px rgb(107 77 255 / 0.8), 0 0 14px 2px rgb(107 77 255 / 0.45);
+  transform: scale(1.08);
+}
+
+/* Gelöst: alle markierten Buchstaben leuchten rot auf */
+.is-granted .wordsearch__cell[aria-pressed="true"] {
+  background: #e3262c;
+  box-shadow: 0 0 8px 2px rgb(227 38 44 / 0.75);
+}
+
+.wordsearch__status {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Handy: mehr Platz für die Buchstaben, damit sie gut antippbar sind */
+@media (max-width: 30rem) {
+  .gate__folder {
+    padding-inline: 0.75rem;
+  }
+
+  .gate__clue {
+    padding-inline: 0.5rem;
+    transform: none;
+  }
+
+  .wordsearch,
+  .wordsearch__row {
+    gap: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordsearch__cell {
+    transition: none;
+  }
 }
 
 /* Das Rätsel – wie auf der Schreibmaschine getippt */
@@ -163,16 +210,23 @@
   letter-spacing: 0.1em;
 }
 
-.gate__fields {
-  display: grid;
+.gate__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
 }
 
-@media (min-width: 40rem) {
-  .gate__fields {
-    grid-template-columns: 1fr 1fr;
-  }
+.gate__field {
+  flex: 1 1 16rem;
+}
+
+.gate__message {
+  flex-basis: 100%;
+}
+
+.gate__folder:focus {
+  outline: none;
 }
 
 .gate__input {
@@ -196,6 +250,7 @@
 }
 
 .gate__submit {
+  min-height: 2.9rem;
   border: 0;
   cursor: pointer;
   font: inherit;
@@ -238,8 +293,9 @@
    Die Abnutzung kommt aus einer Maske mit SVG-Rauschen: wo das Rauschen
    hell ist, bleibt Farbe stehen, sonst scheint das Papier durch. */
 .gate__stamp {
-  position: absolute;
-  top: 45%;
+  position: fixed;   /* mitten im Bildschirm, egal wie weit gescrollt ist */
+  z-index: 2;
+  top: 50%;
   left: 50%;
   margin: 0;
   padding: 0.05em 0.35em 0.1em;
