@@ -71,45 +71,42 @@
   <!-- Zugangsseite: Chiffre-Rätsel vor der Akteneinsicht (js/gate.js).
        Ohne JavaScript bleibt der Dialog zu – die Seite ist dann direkt sichtbar. -->
   <dialog class="gate" aria-labelledby="gate-title" aria-describedby="gate-intro">
-    <div class="gate__folder">
+    <div class="gate__folder" tabindex="-1">
       <p class="gate__label">Vertraulich · Akte Nr. 2026-BF</p>
       <h1 class="gate__title" id="gate-title">Akteneinsicht beantragen</h1>
       <p class="gate__intro" id="gate-intro">
-        Diese Akte ist vertraulich. Trag dich als Detective ein und finde heraus, wer hinter dieser Akte steckt.
+        Diese Akte ist vertraulich. Finde die gesuchte Person, trag dich als Detective ein – dann erhältst du Einsicht in die Ermittlungen.
       </p>
 
-      <!-- Das Rätsel: Buchstabensalat (wird von js/gate.js aus js/wordsearch.js aufgebaut) -->
+      <!-- Das Rätsel: Buchstabensalat zum Anklicken (aufgebaut von js/gate.js aus js/wordsearch.js) -->
       <div class="gate__clue">
-        <p class="gate__clue-label">Beweismittel Nr. 7 · Buchstabensalat</p>
+        <p class="gate__clue-label">Beweismittel Nr. 7 · Gesucht wird</p>
         <p class="gate__riddle">
-          In diesem Buchstabensalat verstecken sich viele Spuren.<br>
-          Ein Name sticht heraus. <strong>Wer steckt dahinter?</strong>
+          Wir suchen den <strong>Namen der gesuchten Person</strong>. Er versteckt sich irgendwo in diesem Buchstabensalat.
         </p>
-        <div class="wordsearch" data-wordsearch role="img"
-             aria-label="Buchstabensalat mit versteckten Begriffen wie Tatort, Beweis und Daten. In Zeile 6 ist ein Name eingekreist: B R I G H T N E Y."></div>
+        <ol class="gate__steps" id="gate-steps">
+          <li>Finde den Vornamen der gesuchten Person im Buchstabensalat.</li>
+          <li>Tippe alle seine Buchstaben an – sie leuchten auf. Nochmal tippen hebt die Markierung auf.</li>
+          <li>Trag deinen eigenen Namen als Detective ein und drücke „Bestätigen“.</li>
+        </ol>
+        <div class="wordsearch" data-wordsearch role="grid" aria-label="Buchstabensalat"
+             aria-describedby="gate-steps"></div>
+        <p class="wordsearch__status" data-ws-status aria-live="polite">0 Buchstaben markiert</p>
         <p class="gate__hint gate__hint--extra" data-extra-hint hidden>
           <span class="gate__hint-label">Zusatzhinweis:</span>
-          Schau in Zeile 6 – der eingekreiste Vorname ist die Lösung.
+          Der Name steht waagrecht in Zeile 6 und beginnt mit B.
         </p>
       </div>
 
-      <!-- Name und Lösung -->
+      <!-- Eigener Name + Bestätigen -->
       <form class="gate__form" novalidate>
-        <div class="gate__fields">
-          <div class="gate__field">
-            <label class="gate__field-label" for="gate-name">Detective</label>
-            <input class="gate__input" id="gate-name" name="detective" type="text"
-                   autocomplete="name" placeholder="Dein Name" maxlength="40"
-                   aria-describedby="gate-message" required>
-          </div>
-          <div class="gate__field">
-            <label class="gate__field-label" for="gate-answer">Lösung: Name</label>
-            <input class="gate__input gate__input--answer" id="gate-answer" name="answer" type="text"
-                   autocomplete="off" spellcheck="false" placeholder="Wer ist es?"
-                   aria-describedby="gate-message" required>
-          </div>
+        <div class="gate__field">
+          <label class="gate__field-label" for="gate-name">Detective (dein Name)</label>
+          <input class="gate__input" id="gate-name" name="detective" type="text"
+                 autocomplete="name" placeholder="Dein Name" maxlength="40"
+                 aria-describedby="gate-message" required>
         </div>
-        <button class="button gate__submit" type="submit">Akte öffnen</button>
+        <button class="button gate__submit" type="submit">Bestätigen</button>
         <p class="gate__message" id="gate-message" role="status" aria-live="polite"></p>
       </form>
 

@@ -1,10 +1,9 @@
 // ==========================================================
 // Zugangsseite „Akteneinsicht beantragen“
-// Ein Buchstabensalat vor der Seite: Krimi-Begriffe sind versteckt,
-// der Name sticht eingekreist heraus. Besucher tragen
-// sich als Detective ein und tippen den Namen (Gross/klein egal).
-// Wer es löst (oder überspringt), sieht es beim nächsten Besuch
-// nicht mehr. Der Name bleibt nur im eigenen Browser gespeichert.
+// Ein Buchstabensalat zum Anklicken: Besucher suchen den Namen
+// der gesuchten Person, tippen seine Buchstaben an (sie leuchten),
+// tragen ihren eigenen Namen ein und bestätigen → APPROVED.
+// Gelöst oder übersprungen: beim nächsten Besuch kein Rätsel mehr.
 //
 // Hinweis: Das ist ein Spiel, kein Passwortschutz – die Lösung
 // steht im Code, und auf der Seite ist nichts Geheimes.
@@ -14,26 +13,25 @@ import { WORDSEARCH } from "./wordsearch.js";
 
 const ACCESS_KEY = "case-access";
 const NAME_KEY = "case-detective";
-const SOLUTIONS = ["BRIGHTNEY", "BRIGHTNEYFERNANDO"]; // Vorname oder ganzer Name
-const HINT_AFTER = 3;                 // Zusatzhinweis nach so vielen Fehlversuchen
+const HINT_AFTER = 2; // Zusatzhinweis nach so vielen falschen Bestätigungen
+const STEP = { h: [1, 0], v: [0, 1], d: [1, 1], u: [1, -1] };
+
+/** Felder („x,y“) eines Wortes im Raster */
+export function cellsOf({ word, x, y, d }) {
+  const [dx, dy] = STEP[d];
+  return Array.from(word, (_, i) => `${x + dx * i},${y + dy * i}`);
+}
 
 /**
- * Antwort vereinheitlichen: Grossbuchstaben, ohne Leer- und Satzzeichen
- * („Brightney Fernando“ → „BRIGHTNEYFERNANDO“).
- * @param {string} value
+ * Stimmt die Auswahl? Genau die Felder des Namens, nicht mehr und nicht weniger.
+ * @param {Set<string>} selected
+ * @param {string[]} target
  */
-export function normalizeAnswer(value) {
-  return value
-    .toUpperCase()
-    .replace(/[^A-ZÄÖÜ]/g, "");
+export function isSolved(selected, target) {
+  return selected.size === target.length && target.every((cell) => selected.has(cell));
 }
 
-/** @param {string} value */
-export function isCorrect(value) {
-  return SOLUTIONS.includes(normalizeAnswer(value));
-}
-
-/** Name prüfen: 2–40 Zeichen, Buchstaben, Leerzeichen, Bindestrich, Apostroph */
+/** Eigenen Namen prüfen: mind. 2 Zeichen, nur Buchstaben, Leerzeichen, - ' . */
 export function validateName(value) {
   const name = value.trim();
   if (name === "") return "Bitte trag deinen Namen als Detective ein.";
@@ -59,66 +57,6 @@ function write(key, value) {
   }
 }
 
-const SVG_NS = "http://www.w3.org/2000/svg";
-const STEP = { h: [1, 0], v: [0, 1], d: [1, 1], u: [1, -1] };
-
-/**
- * Baut den Buchstabensalat: ein Raster aus Buchstaben und darüber ein SVG
- * mit einem Kreis um den Namen. Die übrigen Begriffe sind nur versteckt.
- * Koordinaten im SVG = Feldnummern, Mitte eines Feldes = x + 0.5.
- */
-function buildWordsearch(box, { rows, words }) {
-  const cols = rows[0].length;
-  box.style.setProperty("--cols", cols);
-
-  const nameCells = new Set();
-  words.filter((w) => w.name).forEach(({ word, x, y, d }) => {
-    for (let i = 0; i < word.length; i += 1) {
-      nameCells.add(`${x + STEP[d][0] * i},${y + STEP[d][1] * i}`);
-    }
-  });
-
-  rows.forEach((row, y) => {
-    row.split("").forEach((letter, x) => {
-      const cell = document.createElement("span");
-      cell.className = "wordsearch__cell";
-      if (nameCells.has(`${x},${y}`)) cell.classList.add("is-name");
-      cell.textContent = letter;
-      box.append(cell);
-    });
-  });
-
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("class", "wordsearch__marks");
-  svg.setAttribute("viewBox", `0 0 ${cols} ${rows.length}`);
-  svg.setAttribute("preserveAspectRatio", "none");
-
-  words.forEach(({ word, x, y, d, name }) => {
-    const [dx, dy] = STEP[d];
-    const len = word.length - 1;
-    const x1 = x + 0.5;
-    const y1 = y + 0.5;
-    const x2 = x + dx * len + 0.5;
-    const y2 = y + dy * len + 0.5;
-
-    if (name) {
-      // Hand-Kreis um den Namen: Ellipse um die Mitte, leicht schräg
-      const ring = document.createElementNS(SVG_NS, "ellipse");
-      ring.setAttribute("class", "wordsearch__ring");
-      ring.setAttribute("cx", (x1 + x2) / 2);
-      ring.setAttribute("cy", (y1 + y2) / 2);
-      ring.setAttribute("rx", len / 2 + 0.85);
-      ring.setAttribute("ry", 0.75);
-      ring.setAttribute("transform", `rotate(-2 ${(x1 + x2) / 2} ${(y1 + y2) / 2})`);
-      svg.append(ring);
-    }
-
-    // Andere Wörter bleiben unmarkiert – nur der Name wird eingekreist
-  });
-
-  box.append(svg);
-}
-
 /** Vermerk im Footer: „Eingesehen von Detective …“ */
 function showVisitor(name) {
   const visitor = document.querySelector("[data-visitor]");
@@ -126,6 +64,68 @@ function showVisitor(name) {
   // textContent statt innerHTML: eingegebener Text wird nie als HTML ausgeführt
   visitor.querySelector("[data-visitor-name]").textContent = name;
   visitor.hidden = false;
+}
+
+/**
+ * Baut das klickbare Raster. Jedes Feld ist ein Knopf (aria-pressed).
+ * Tastatur: nur ein Feld ist per Tab erreichbar, Pfeiltasten wandern
+ * durchs Raster („roving tabindex“) – sonst wären es 168 Tab-Stopps.
+ * @returns {Set<string>} die aktuell markierten Felder
+ */
+function buildWordsearch(box, { rows }, onChange) {
+  const cols = rows[0].length;
+  const selected = new Set();
+  const buttons = [];
+  box.style.setProperty("--cols", cols);
+
+  rows.forEach((row, y) => {
+    const rowEl = document.createElement("div");
+    rowEl.className = "wordsearch__row";
+    rowEl.setAttribute("role", "row");
+
+    row.split("").forEach((letter, x) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "wordsearch__cell";
+      button.textContent = letter;
+      button.dataset.cell = `${x},${y}`;
+      button.setAttribute("role", "gridcell");
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", `${letter}, Zeile ${y + 1}, Spalte ${x + 1}`);
+      button.tabIndex = x === 0 && y === 0 ? 0 : -1;
+      buttons.push(button);
+      rowEl.append(button);
+    });
+
+    box.append(rowEl);
+  });
+
+  // Antippen: markieren / Markierung aufheben
+  box.addEventListener("click", (event) => {
+    const button = event.target.closest(".wordsearch__cell");
+    if (!button) return;
+    const key = button.dataset.cell;
+    const on = !selected.has(key);
+    if (on) selected.add(key);
+    else selected.delete(key);
+    button.setAttribute("aria-pressed", String(on));
+    onChange(selected);
+  });
+
+  // Pfeiltasten: Fokus im Raster bewegen
+  box.addEventListener("keydown", (event) => {
+    const moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols };
+    if (!(event.key in moves)) return;
+    const index = buttons.indexOf(document.activeElement);
+    const next = buttons[index + moves[event.key]];
+    if (index === -1 || !next) return;
+    event.preventDefault();
+    buttons[index].tabIndex = -1;
+    next.tabIndex = 0;
+    next.focus();
+  });
+
+  return selected;
 }
 
 /**
@@ -137,14 +137,17 @@ export function initGate(dialog) {
   if (!dialog || typeof dialog.showModal !== "function") return;
   if (read(ACCESS_KEY) === "granted") return; // schon gelöst: Seite direkt zeigen
 
-  buildWordsearch(dialog.querySelector("[data-wordsearch]"), WORDSEARCH);
-
+  const target = cellsOf(WORDSEARCH.words.find((word) => word.name));
+  const status = dialog.querySelector("[data-ws-status]");
   const form = dialog.querySelector(".gate__form");
   const nameInput = form.elements.detective;
-  const answerInput = form.elements.answer;
   const message = dialog.querySelector(".gate__message");
   const extraHint = dialog.querySelector("[data-extra-hint]");
   let failedAttempts = 0;
+
+  const selected = buildWordsearch(dialog.querySelector("[data-wordsearch]"), WORDSEARCH, (cells) => {
+    status.textContent = `${cells.size} ${cells.size === 1 ? "Buchstabe" : "Buchstaben"} markiert`;
+  });
 
   const close = () => {
     write(ACCESS_KEY, "granted");
@@ -152,47 +155,46 @@ export function initGate(dialog) {
     document.documentElement.classList.remove("has-gate");
   };
 
-  const fail = (input, text) => {
-    message.textContent = text;
-    input.setAttribute("aria-invalid", "true");
-    input.focus();
+  const shake = () => {
+    dialog.classList.remove("is-wrong");
+    void dialog.offsetWidth; // Animation neu starten
+    dialog.classList.add("is-wrong");
   };
 
-  // Fehlermarkierung entfernen, sobald man tippt
-  [nameInput, answerInput].forEach((input) => {
-    input.addEventListener("input", () => input.removeAttribute("aria-invalid"));
-  });
+  nameInput.addEventListener("input", () => nameInput.removeAttribute("aria-invalid"));
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    message.textContent = "";
 
-    const nameError = validateName(nameInput.value);
-    if (nameError) return fail(nameInput, nameError);
-
-    if (answerInput.value.trim() === "") {
-      return fail(answerInput, "Bitte gib deine Lösung ein.");
-    }
-
-    if (!isCorrect(answerInput.value)) {
+    // 1. Ist der Name der gesuchten Person vollständig markiert?
+    if (!isSolved(selected, target)) {
       failedAttempts += 1;
-      fail(answerInput, `Falsche Spur (${failedAttempts}). Versuch's nochmal.`);
-      answerInput.select();
-      dialog.classList.remove("is-wrong");
-      void dialog.offsetWidth; // Wackel-Animation neu starten
-      dialog.classList.add("is-wrong");
+      message.textContent =
+        selected.size === 0
+          ? "Markiere zuerst den Namen der gesuchten Person im Buchstabensalat."
+          : "Falsche Spur – das ist noch nicht der gesuchte Name. Prüf deine Markierungen.";
       if (failedAttempts >= HINT_AFTER) extraHint.hidden = false;
+      shake();
       return;
     }
 
-    // Richtig!
+    // 2. Eigener Name als Detective
+    const nameError = validateName(nameInput.value);
+    if (nameError) {
+      message.textContent = nameError;
+      nameInput.setAttribute("aria-invalid", "true");
+      nameInput.focus();
+      return;
+    }
+
+    // Gelöst!
     const name = nameInput.value.trim();
     write(NAME_KEY, name);
     showVisitor(name);
-    message.textContent = `Willkommen, Detective ${name}. Die Akte wird geöffnet …`;
+    message.textContent = `Approved! Willkommen, Detective ${name}. Die Akte wird geöffnet …`;
     dialog.classList.add("is-granted");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(close, reduceMotion ? 800 : 1800);
+    setTimeout(close, reduceMotion ? 900 : 2000);
   });
 
   // Überspringen: Link oder Escape-Taste
@@ -204,6 +206,6 @@ export function initGate(dialog) {
 
   document.documentElement.classList.add("has-gate");
   dialog.showModal();
-  nameInput.focus({ preventScroll: true });
+  dialog.querySelector(".gate__folder").focus({ preventScroll: true });
   dialog.querySelector(".gate__folder").scrollTop = 0;
 }
