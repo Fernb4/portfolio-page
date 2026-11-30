@@ -97,7 +97,7 @@
 
 .wordsearch {
   display: grid;
-  gap: 2px;
+  gap: 4px;
   max-width: 30rem;
   margin: var(--space-sm) auto 0.4rem;
 }
@@ -105,7 +105,7 @@
 .wordsearch__row {
   display: grid;
   grid-template-columns: repeat(var(--cols), 1fr);
-  gap: 2px;
+  gap: 4px;
 }
 
 /* Jedes Feld ist ein Knopf */
@@ -114,12 +114,13 @@
   min-width: 0;
   padding: 0;
   font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
-  font-size: clamp(0.8rem, 0.45rem + 1.3vw, 1.15rem);
+  font-size: clamp(1.15rem, 0.7rem + 2vw, 1.6rem);
   font-weight: 700;
   color: #2b2a30;
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
+  background: rgb(255 255 255 / 0.6);  /* leichte Kachel: man sieht, wo man tippen kann */
+  border: 1px solid rgb(30 26 51 / 0.12);
+  border-radius: 0.45rem;
+  touch-action: manipulation;          /* kein Doppeltipp-Zoom auf dem Handy */
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
@@ -163,7 +164,7 @@
 
   .wordsearch,
   .wordsearch__row {
-    gap: 1px;
+    gap: 3px;
   }
 }
 
