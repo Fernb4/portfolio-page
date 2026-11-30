@@ -13,7 +13,7 @@
        Caveat               – Handschrift für Notizzettel -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Special+Elite&family=Anton&display=swap">
 
   <!-- Farbmodus sofort setzen (vor dem ersten Zeichnen), damit nichts hell aufblitzt.
        Gespeicherte Wahl hat Vorrang, sonst gilt die Systemeinstellung. -->
@@ -75,59 +75,45 @@
       <p class="gate__label">Vertraulich · Akte Nr. 2026-BF</p>
       <h1 class="gate__title" id="gate-title">Akteneinsicht beantragen</h1>
       <p class="gate__intro" id="gate-intro">
-        Diese Akte ist verschlüsselt. Entschlüssle das Codewort, um Einsicht in die Ermittlungen zu erhalten.
+        Diese Akte ist vertraulich. Trag dich als Detective ein und löse das Rätsel, um Einsicht in die Ermittlungen zu erhalten.
       </p>
 
-      <div class="gate__grid">
-        <!-- Das verschlüsselte Codewort und der Hinweis -->
-        <div class="gate__clue">
-          <p class="gate__clue-label">Abgefangene Nachricht</p>
-          <p class="gate__cipher" data-cipher lang="zxx" aria-label="Verschlüsseltes Codewort: H E X I R">HEXIR</p>
-          <p class="gate__hint">
-            <span class="gate__hint-label">Hinweis:</span>
-            Die Verschiebung entspricht der Anzahl Wörter im Slogan
-            <span lang="en">„From desk to data.“</span>
-          </p>
-          <p class="gate__hint gate__hint--extra" data-extra-hint hidden>
-            <span class="gate__hint-label">Zusatzhinweis:</span>
-            Drehe das Rad auf 4 – die Lösung hat mit dem zu tun, was ich suche.
-          </p>
-        </div>
-
-        <!-- Entschlüsselungsrad: äusserer Ring = verschlüsselt, innerer Ring = Klartext -->
-        <div class="gate__wheel-box">
-          <div class="wheel" aria-hidden="true">
-            <div class="wheel__ring wheel__ring--outer" data-ring="outer"></div>
-            <div class="wheel__ring wheel__ring--inner" data-ring="inner"></div>
-            <div class="wheel__marker"></div>
-            <div class="wheel__hub">⌖</div>
-          </div>
-
-          <div class="wheel__controls">
-            <button class="wheel__btn" type="button" data-step="-1" aria-label="Verschiebung verringern">◀</button>
-            <label class="wheel__shift">
-              Verschiebung
-              <input type="number" min="0" max="25" value="0" data-shift inputmode="numeric">
-            </label>
-            <button class="wheel__btn" type="button" data-step="1" aria-label="Verschiebung erhöhen">▶</button>
-          </div>
-          <p class="wheel__preview" aria-live="polite">Entschlüsselt: <b data-preview>HEXIR</b></p>
-        </div>
+      <!-- Das Rätsel -->
+      <div class="gate__clue">
+        <p class="gate__clue-label">Abgefangene Nachricht</p>
+        <p class="gate__riddle">
+          Ich hinterlasse Spuren, aber keine Fussabdrücke.<br>
+          Ich zeige Muster, aber keine Bilder.<br>
+          Ich erzähle Geschichten in Zahlen.<br>
+          <strong>Was bin ich?</strong>
+        </p>
+        <p class="gate__hint gate__hint--extra" data-extra-hint hidden>
+          <span class="gate__hint-label">Zusatzhinweis:</span>
+          Schau auf meinen Slogan: <span lang="en">„From desk to …“</span>
+        </p>
       </div>
 
-      <!-- Eingabe der Lösung -->
+      <!-- Name und Lösung -->
       <form class="gate__form" novalidate>
-        <label class="gate__field-label" for="gate-answer">Codewort</label>
-        <div class="gate__row">
-          <input class="gate__input" id="gate-answer" name="answer" type="text"
-                 autocomplete="off" autocapitalize="characters" spellcheck="false"
-                 aria-describedby="gate-message" required>
-          <button class="button gate__submit" type="submit">Akte öffnen</button>
+        <div class="gate__fields">
+          <div class="gate__field">
+            <label class="gate__field-label" for="gate-name">Detective</label>
+            <input class="gate__input" id="gate-name" name="detective" type="text"
+                   autocomplete="name" placeholder="Dein Name" maxlength="40"
+                   aria-describedby="gate-message" required>
+          </div>
+          <div class="gate__field">
+            <label class="gate__field-label" for="gate-answer">Lösung</label>
+            <input class="gate__input gate__input--answer" id="gate-answer" name="answer" type="text"
+                   autocomplete="off" spellcheck="false" placeholder="Deine Antwort"
+                   aria-describedby="gate-message" required>
+          </div>
         </div>
+        <button class="button gate__submit" type="submit">Akte öffnen</button>
         <p class="gate__message" id="gate-message" role="status" aria-live="polite"></p>
       </form>
 
-      <p class="gate__stamp" aria-hidden="true">Zugang gewährt</p>
+      <p class="gate__stamp" aria-hidden="true" lang="en">Approved</p>
 
       <button class="gate__skip" type="button" data-skip>Ich bin vom Fach – direkt zur Akte →</button>
     </div>
@@ -370,7 +356,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span data-year></span> Brightney Fernando · Akte wird laufend ergänzt.</p>
+    <p>&copy; <span data-year></span> Brightney Fernando · Akte wird laufend ergänzt.<span class="visitor" data-visitor hidden> · Eingesehen von Detective <b data-visitor-name></b></span></p>
   </footer>
 </body>
 </html>

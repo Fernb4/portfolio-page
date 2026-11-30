@@ -1,146 +1,135 @@
 // ==========================================================
 // Zugangsseite „Akteneinsicht beantragen“
-// Ein Caesar-Chiffre-Rätsel vor der Seite. Wer es löst (oder
-// überspringt), sieht es beim nächsten Besuch nicht mehr.
+// Ein Worträtsel vor der Seite. Besucher tragen sich als
+// Detective ein und tippen die Lösung (Gross/klein egal).
+// Wer es löst (oder überspringt), sieht es beim nächsten Besuch
+// nicht mehr. Der Name bleibt nur im eigenen Browser gespeichert.
 //
 // Hinweis: Das ist ein Spiel, kein Passwortschutz – die Lösung
 // steht im Code, und auf der Seite ist nichts Geheimes.
 // ==========================================================
 
-const STORAGE_KEY = "case-access";
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const SOLUTION = "DATEN";
-const HINT_AFTER = 3; // Zusatzhinweis nach so vielen Fehlversuchen
+const ACCESS_KEY = "case-access";
+const NAME_KEY = "case-detective";
+const SOLUTIONS = ["DATEN", "DATA"]; // Deutsch und Englisch gelten
+const HINT_AFTER = 3;                 // Zusatzhinweis nach so vielen Fehlversuchen
 
 /**
- * Verschiebt jeden Buchstaben um `shift` Stellen im Alphabet.
- * Mit negativem shift wird entschlüsselt. Andere Zeichen bleiben gleich.
- * @param {string} text
- * @param {number} shift
+ * Antwort vereinheitlichen: Grossbuchstaben, ohne Leer- und Satzzeichen,
+ * Artikel am Anfang weg („die Daten“ → „DATEN“).
+ * @param {string} value
  */
-export function caesar(text, shift) {
-  return text
+export function normalizeAnswer(value) {
+  return value
     .toUpperCase()
-    .split("")
-    .map((char) => {
-      const index = ALPHABET.indexOf(char);
-      if (index === -1) return char;
-      // ((x % n) + n) % n: funktioniert auch mit negativen Zahlen
-      return ALPHABET[(((index + shift) % 26) + 26) % 26];
-    })
-    .join("");
+    .trim()
+    .replace(/^(DIE|DER|DAS)\s+/, "")
+    .replace(/[^A-ZÄÖÜ]/g, "");
 }
 
-/** Eingabe vereinheitlichen: Leerzeichen weg, Grossbuchstaben */
-const normalize = (value) => value.trim().replace(/\s+/g, "").toUpperCase();
+/** @param {string} value */
+export function isCorrect(value) {
+  return SOLUTIONS.includes(normalizeAnswer(value));
+}
 
-function hasAccess() {
+/** Name prüfen: 2–40 Zeichen, Buchstaben, Leerzeichen, Bindestrich, Apostroph */
+export function validateName(value) {
+  const name = value.trim();
+  if (name === "") return "Bitte trag deinen Namen als Detective ein.";
+  if (name.length < 2) return "Der Name ist etwas kurz – mindestens 2 Zeichen.";
+  if (!/^[\p{L}][\p{L} '\-.]*$/u.test(name)) return "Der Name darf nur Buchstaben enthalten.";
+  return "";
+}
+
+// --- localStorage, abgesichert (kann im Browser gesperrt sein) ---
+function read(key) {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "granted";
+    return localStorage.getItem(key);
   } catch {
-    return false;
+    return null;
   }
 }
 
-function rememberAccess() {
+function write(key, value) {
   try {
-    localStorage.setItem(STORAGE_KEY, "granted");
+    localStorage.setItem(key, value);
   } catch {
-    /* nicht speicherbar: Rätsel erscheint beim nächsten Besuch wieder */
+    /* nicht speicherbar: gilt dann nur bis zum Neuladen */
   }
 }
 
-/** Buchstaben im Kreis anordnen (ein Ring des Entschlüsselungsrads) */
-function buildRing(ring) {
-  ALPHABET.split("").forEach((letter, index) => {
-    const span = document.createElement("span");
-    span.textContent = letter;
-    span.style.setProperty("--angle", `${(360 / 26) * index}deg`);
-    ring.append(span);
-  });
+/** Vermerk im Footer: „Eingesehen von Detective …“ */
+function showVisitor(name) {
+  const visitor = document.querySelector("[data-visitor]");
+  if (!visitor || !name) return;
+  // textContent statt innerHTML: eingegebener Text wird nie als HTML ausgeführt
+  visitor.querySelector("[data-visitor-name]").textContent = name;
+  visitor.hidden = false;
 }
 
 /**
  * @param {HTMLDialogElement} dialog
  */
 export function initGate(dialog) {
-  if (!dialog || typeof dialog.showModal !== "function") return;
-  if (hasAccess()) return; // schon gelöst: Seite direkt zeigen
+  showVisitor(read(NAME_KEY));
 
-  const cipherText = dialog.querySelector("[data-cipher]").textContent.trim();
-  const shiftInput = dialog.querySelector("[data-shift]");
-  const preview = dialog.querySelector("[data-preview]");
-  const innerRing = dialog.querySelector('[data-ring="inner"]');
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  if (read(ACCESS_KEY) === "granted") return; // schon gelöst: Seite direkt zeigen
+
   const form = dialog.querySelector(".gate__form");
-  const answer = form.elements.answer;
+  const nameInput = form.elements.detective;
+  const answerInput = form.elements.answer;
   const message = dialog.querySelector(".gate__message");
   const extraHint = dialog.querySelector("[data-extra-hint]");
-
-  buildRing(dialog.querySelector('[data-ring="outer"]'));
-  buildRing(innerRing);
-
   let failedAttempts = 0;
 
-  // --- Entschlüsselungsrad ---
-  const setShift = (value) => {
-    const shift = ((Number(value) % 26) + 26) % 26 || 0;
-    shiftInput.value = shift;
-    // Innerer Ring dreht sich: Buchstabe X aussen steht über X - shift innen
-    innerRing.style.setProperty("--turn", `${(360 / 26) * shift}deg`);
-    preview.textContent = caesar(cipherText, -shift);
-  };
-
-  dialog.querySelectorAll("[data-step]").forEach((button) => {
-    button.addEventListener("click", () => {
-      setShift(Number(shiftInput.value) + Number(button.dataset.step));
-    });
-  });
-  shiftInput.addEventListener("input", () => setShift(shiftInput.value));
-
-  // --- Schliessen ---
   const close = () => {
-    rememberAccess();
+    write(ACCESS_KEY, "granted");
     dialog.close();
     document.documentElement.classList.remove("has-gate");
   };
 
-  // --- Lösung prüfen ---
+  const fail = (input, text) => {
+    message.textContent = text;
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+  };
+
+  // Fehlermarkierung entfernen, sobald man tippt
+  [nameInput, answerInput].forEach((input) => {
+    input.addEventListener("input", () => input.removeAttribute("aria-invalid"));
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const value = normalize(answer.value);
+    message.textContent = "";
 
-    if (value === "") {
-      message.textContent = "Bitte gib ein Codewort ein.";
-      answer.setAttribute("aria-invalid", "true");
-      answer.focus();
-      return;
+    const nameError = validateName(nameInput.value);
+    if (nameError) return fail(nameInput, nameError);
+
+    if (answerInput.value.trim() === "") {
+      return fail(answerInput, "Bitte gib deine Lösung ein.");
     }
 
-    if (!/^[A-ZÄÖÜ]+$/.test(value)) {
-      message.textContent = "Das Codewort besteht nur aus Buchstaben.";
-      answer.setAttribute("aria-invalid", "true");
-      answer.focus();
-      return;
-    }
-
-    if (value !== SOLUTION) {
+    if (!isCorrect(answerInput.value)) {
       failedAttempts += 1;
-      message.textContent = `Falsche Spur (${failedAttempts}). Versuch's nochmal.`;
-      answer.setAttribute("aria-invalid", "true");
+      fail(answerInput, `Falsche Spur (${failedAttempts}). Versuch's nochmal.`);
+      answerInput.select();
       dialog.classList.remove("is-wrong");
-      void dialog.offsetWidth; // Animation neu starten
+      void dialog.offsetWidth; // Wackel-Animation neu starten
       dialog.classList.add("is-wrong");
       if (failedAttempts >= HINT_AFTER) extraHint.hidden = false;
-      answer.select();
       return;
     }
 
     // Richtig!
-    answer.removeAttribute("aria-invalid");
-    message.textContent = "Zugang gewährt. Die Akte wird geöffnet …";
+    const name = nameInput.value.trim();
+    write(NAME_KEY, name);
+    showVisitor(name);
+    message.textContent = `Willkommen, Detective ${name}. Die Akte wird geöffnet …`;
     dialog.classList.add("is-granted");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(close, reduceMotion ? 600 : 1600);
+    setTimeout(close, reduceMotion ? 800 : 1800);
   });
 
   // Überspringen: Link oder Escape-Taste
@@ -150,10 +139,8 @@ export function initGate(dialog) {
     close();
   });
 
-  setShift(0);
   document.documentElement.classList.add("has-gate");
   dialog.showModal();
-  // Fokus ins Eingabefeld, ohne den Titel auf kleinen Bildschirmen wegzuscrollen
-  answer.focus({ preventScroll: true });
+  nameInput.focus({ preventScroll: true });
   dialog.querySelector(".gate__folder").scrollTop = 0;
 }
