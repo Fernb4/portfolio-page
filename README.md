@@ -13,6 +13,12 @@ css/board.css       Ermittlungsboard: Zettel, Pins, Klebeband, Stempel, Raster
 js/main.js          Einstiegspunkt (ES-Modul)
 js/navigation.js    Mobile-Menü (aria-expanded, Escape, Link-Klick)
 js/threads.js       Rote Fäden zwischen den Zetteln (SVG)
+js/focus.js         Zoom auf einen Zettel beim Klick in der Navigation
+js/theme.js         Hell/Dunkel („UV-Licht“), Wahl in localStorage
+js/countdown.js     Countdown bis Studienende (nur im UV-Licht)
+js/gate.js          Zugangsseite: Caesar-Chiffre-Rätsel mit Entschlüsselungsrad
+css/neon.css        UV-Licht: Neonfarben, versteckte Botschaften, Spuren
+css/gate.css        Zugangsseite
 ```
 
 ## Lokal ansehen
@@ -24,3 +30,9 @@ python -m http.server
 ```
 
 und dann http://localhost:8000 im Browser aufrufen.
+
+## Zugangsseite
+
+Beim ersten Besuch erscheint ein Rätsel („Akteneinsicht beantragen“). Es ist ein Spiel, kein Passwortschutz:
+Die Lösung steht im Code, und es gibt einen Link zum Überspringen. Gelöst oder übersprungen wird es in
+`localStorage` gemerkt. Zum erneuten Anzeigen: `localStorage.removeItem("case-access")` in der Browser-Konsole.

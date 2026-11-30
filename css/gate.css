@@ -1,0 +1,377 @@
+/* ==========================================================
+   Zugangsseite „Akteneinsicht beantragen“ (js/gate.js)
+   Ein <dialog> mit Aktendeckel, Chiffre und Entschlüsselungsrad.
+   ========================================================== */
+
+/* Hintergrund hinter dem Dialog: dunkel und unscharf */
+.gate::backdrop {
+  background: rgb(10 8 20 / 0.82);
+  backdrop-filter: blur(6px);
+}
+
+/* Solange das Rätsel offen ist, scrollt die Seite nicht */
+.has-gate body {
+  overflow: hidden;
+}
+
+.gate {
+  width: min(100% - 2rem, 52rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  overflow: visible;
+}
+
+/* --- Aktendeckel --- */
+.gate__folder {
+  position: relative;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  background: #e8d3a2;
+  border-radius: 0 0.5rem 0.5rem 0.5rem;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
+}
+
+/* Roter Vertraulich-Streifen oben */
+.gate__folder::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.5rem;
+  background: repeating-linear-gradient(-45deg, #b3261e 0 12px, #e8d3a2 12px 20px);
+  border-radius: 0 0.5rem 0 0;
+}
+
+.gate__label {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #b3261e;
+}
+
+.gate__title {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-xs);
+}
+
+.gate__intro {
+  color: #3b3426;
+}
+
+/* --- Rätsel + Rad nebeneinander (ab Tablet) --- */
+.gate__grid {
+  display: grid;
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+
+@media (min-width: 40rem) {
+  .gate__grid {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.gate__clue {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-paper);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.2);
+  transform: rotate(-1deg);
+}
+
+.gate__clue-label,
+.gate__hint-label {
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.gate__clue-label {
+  margin: 0;
+}
+
+/* Das verschlüsselte Wort – gross, wie gestempelt */
+.gate__cipher {
+  margin: 0.2em 0 0.3em;
+  font-family: var(--font-type);
+  font-size: clamp(2.4rem, 1.6rem + 4vw, 3.6rem);
+  letter-spacing: 0.35em;
+  color: #2a1a7a;
+}
+
+.gate__hint {
+  margin: 0 0 0.4rem;
+  font-size: var(--text-sm);
+}
+
+.gate__hint--extra {
+  padding: 0.4rem 0.6rem;
+  background: var(--color-sticky);
+}
+
+/* --- Entschlüsselungsrad --- */
+.gate__wheel-box {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+}
+
+.wheel {
+  --size: 13rem;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle, #f4ecd8 0 58%, #2b2840 58% 100%);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35), inset 0 0 0 3px #1c1b22;
+}
+
+.wheel__ring {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.4s ease;
+}
+
+/* Jeder Buchstabe: in die Mitte setzen, drehen, nach aussen schieben */
+.wheel__ring span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.2rem;
+  margin: -0.6rem 0 0 -0.6rem;
+  text-align: center;
+  font-family: var(--font-type);
+  line-height: 1.2rem;
+  transform: rotate(var(--angle)) translateY(var(--radius));
+}
+
+/* Aussen: verschlüsselte Buchstaben (hell auf dunkel) */
+.wheel__ring--outer {
+  --radius: calc(var(--size) * -0.42);
+  color: #f3f1ea;
+  font-size: 0.95rem;
+}
+
+/* Innen: Klartext (dunkel auf Papier), dreht sich */
+.wheel__ring--inner {
+  --radius: calc(var(--size) * -0.24);
+  color: #b3261e;
+  font-size: 0.85rem;
+  transform: rotate(var(--turn, 0deg));
+}
+
+/* Markierung oben: hier liest man ab */
+.wheel__marker {
+  position: absolute;
+  top: 0.15rem;
+  left: 50%;
+  width: 1.6rem;
+  height: 40%;
+  margin-left: -0.8rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 0.8rem;
+  pointer-events: none;
+}
+
+.wheel__hub {
+  position: absolute;
+  inset: 40%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.wheel__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.wheel__btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1rem;
+  color: #fff;
+  background: #1c1b22;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.wheel__btn:hover {
+  background: var(--color-primary);
+}
+
+.wheel__shift {
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-type);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.wheel__shift input {
+  width: 3.5rem;
+  padding: 0.2rem;
+  font: inherit;
+  font-size: 1.3rem;
+  text-align: center;
+  border: 2px solid #1c1b22;
+  border-radius: 0.3rem;
+  background: var(--color-paper);
+}
+
+.wheel__preview {
+  margin: 0;
+  font-family: var(--font-type);
+}
+
+.wheel__preview b {
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: #b3261e;
+}
+
+/* --- Eingabe --- */
+.gate__form {
+  margin-top: var(--space-sm);
+}
+
+.gate__field-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-type);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.gate__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.gate__input {
+  flex: 1 1 12rem;
+  min-height: 2.9rem;
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-type);
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--color-paper);
+  border: 2px solid #1c1b22;
+  border-radius: 0.3rem;
+}
+
+.gate__input[aria-invalid="true"] {
+  border-color: #b3261e;
+  box-shadow: 0 0 0 3px rgb(179 38 30 / 0.25);
+}
+
+.gate__submit {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.gate__message {
+  min-height: 1.5em;
+  margin: 0.4rem 0 0;
+  font-weight: 700;
+  color: #8a1c16;
+}
+
+.is-granted .gate__message {
+  color: #1f6b2c;
+}
+
+/* Überspringen */
+.gate__skip {
+  display: block;
+  margin: var(--space-sm) 0 0 auto;
+  padding: 0.4rem 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: #3b3426;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* --- Stempel „Zugang gewährt“ --- */
+.gate__stamp {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  margin: 0;
+  padding: 0.2em 0.6em;
+  font-family: var(--font-type);
+  font-size: clamp(2rem, 1.2rem + 4vw, 3.4rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #1f6b2c;
+  border: 5px double #1f6b2c;
+  border-radius: 0.4rem;
+  background: rgb(232 211 162 / 0.85);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-14deg) scale(2);
+  pointer-events: none;
+}
+
+.is-granted .gate__stamp {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s ease;
+}
+
+/* --- Falsche Antwort: Akte wackelt --- */
+.is-wrong .gate__folder {
+  animation: gate-shake 0.4s ease;
+}
+
+@keyframes gate-shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel__ring,
+  .is-granted .gate__stamp {
+    transition: none;
+  }
+
+  .is-wrong .gate__folder {
+    animation: none;
+  }
+}
+
+/* --- UV-Licht: die Akte leuchtet violett --- */
+[data-theme="dark"] .gate::backdrop {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(95 70 255 / 0.35), transparent 70%),
+    rgb(6 5 14 / 0.9);
+}
+
+[data-theme="dark"] .gate__folder {
+  box-shadow: 0 0 0 2px var(--uv-violet), 0 0 40px rgb(107 77 255 / 0.55), 0 30px 60px rgb(0 0 0 / 0.6);
+}
+
+[data-theme="dark"] .gate__cipher {
+  text-shadow: 0 0 10px rgb(107 77 255 / 0.6);
+}
