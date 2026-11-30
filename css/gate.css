@@ -294,9 +294,9 @@
    Die Abnutzung kommt aus einer Maske mit SVG-Rauschen: wo das Rauschen
    hell ist, bleibt Farbe stehen, sonst scheint das Papier durch. */
 .gate__stamp {
-  position: fixed;   /* mitten im Bildschirm, egal wie weit gescrollt ist */
+  position: fixed;   /* im oberen Bildschirmdrittel, egal wie weit gescrollt ist */
   z-index: 2;
-  top: 50%;
+  top: 28%;
   left: 50%;
   margin: 0;
   padding: 0.05em 0.35em 0.1em;
