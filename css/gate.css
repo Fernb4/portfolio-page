@@ -84,6 +84,55 @@
   margin: 0;
 }
 
+/* --- Buchstabensalat --- */
+.wordsearch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  max-width: 28rem;
+  margin: var(--space-sm) auto 0.4rem;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: clamp(0.8rem, 0.5rem + 1.2vw, 1.1rem);
+  color: #2b2a30;
+}
+
+.wordsearch__cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  line-height: 1;
+}
+
+/* Der Name: fett, gross, violett – sticht sofort heraus */
+.wordsearch__cell.is-name {
+  font-weight: 700;
+  font-size: 1.25em;
+  color: var(--color-primary);
+}
+
+/* Striche und Kreis liegen als SVG über den Buchstaben */
+.wordsearch__marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wordsearch__marks line {
+  stroke: #1c1b22;
+  stroke-width: 0.11;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.wordsearch__ring {
+  fill: rgb(232 163 61 / 0.18);
+  stroke: #b3261e;
+  stroke-width: 0.13;
+}
+
 /* Das Rätsel – wie auf der Schreibmaschine getippt */
 .gate__riddle {
   margin: 0.5rem 0 0.4rem;

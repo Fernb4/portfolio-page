@@ -16,7 +16,8 @@ js/threads.js       Rote Fäden zwischen den Zetteln (SVG)
 js/focus.js         Zoom auf einen Zettel beim Klick in der Navigation
 js/theme.js         Hell/Dunkel („UV-Licht“), Wahl in localStorage
 js/countdown.js     Countdown bis Studienende (nur im UV-Licht)
-js/gate.js          Zugangsseite: Worträtsel mit Detective-Namen und Validierung
+js/gate.js          Zugangsseite: Buchstabensalat, Detective-Name, Validierung
+js/wordsearch.js    Daten des Buchstabensalats (Buchstaben + Wortpositionen)
 css/neon.css        UV-Licht: Neonfarben, versteckte Botschaften, Spuren
 css/gate.css        Zugangsseite
 ```
@@ -33,7 +34,8 @@ und dann http://localhost:8000 im Browser aufrufen.
 
 ## Zugangsseite
 
-Beim ersten Besuch erscheint ein Rätsel („Akteneinsicht beantragen“). Es ist ein Spiel, kein Passwortschutz:
+Beim ersten Besuch erscheint ein Buchstabensalat („Akteneinsicht beantragen“): alle Begriffe sind durchgestrichen,
+nur der eingekreiste Name bleibt – er ist die Lösung. Es ist ein Spiel, kein Passwortschutz:
 Die Lösung steht im Code, und es gibt einen Link zum Überspringen. Gelöst oder übersprungen wird es in
 `localStorage` gemerkt. Der eingegebene Detective-Name bleibt nur im eigenen Browser und erscheint im Footer.
 Zum erneuten Anzeigen: `localStorage.removeItem("case-access")` in der Browser-Konsole.
