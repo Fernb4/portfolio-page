@@ -115,6 +115,28 @@
   font-weight: 700;
 }
 
+.case__tech {
+  margin-bottom: var(--space-xs);
+}
+
+.case__tech p {
+  margin: var(--space-xs) 0 0.3rem;
+  font-size: var(--text-sm);
+}
+
+/* Code-Beispiel wie ein Ausdruck aus dem Terminal */
+.case__code {
+  margin: 0 0 var(--space-xs);
+  padding: 0.6rem 0.8rem;
+  overflow-x: auto;           /* lange Zeilen scrollen statt die Seite zu verbreitern */
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #e9e6ff;
+  background: #1c1b22;
+  border-radius: 0.3rem;
+}
+
+.case__tech summary,
 .case__traces summary {
   cursor: pointer;
   font-family: var(--font-type);

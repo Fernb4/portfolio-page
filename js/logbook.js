@@ -76,6 +76,19 @@ function renderCase(entry) {
   note.append(el("span", "case__note-label", "Erkenntnis: "));
   note.append(entry.note ? entry.note : el("em", "", "Notiz folgt …"));
 
+  // „So funktioniert's“: technische Erklärung mit Code-Beispiel
+  let tech = null;
+  if (entry.tech?.length) {
+    tech = el("details", "case__tech");
+    tech.append(el("summary", "", "So funktioniert's"));
+    entry.tech.forEach(({ text, code }) => {
+      tech.append(el("p", "", text));
+      const pre = el("pre", "case__code");
+      pre.append(el("code", "", code)); // textContent: Code wird angezeigt, nicht ausgeführt
+      tech.append(pre);
+    });
+  }
+
   const traces = el("details", "case__traces");
   const summary = el("summary", "", `Spuren: ${entry.commits.length} Commits`);
   traces.append(summary);
@@ -92,6 +105,7 @@ function renderCase(entry) {
   traces.append(list);
 
   card.append(head, title, tags, note);
+  if (tech) card.append(tech);
   if (entry.commits.length > 0) card.append(traces);
   card.append(el("p", "case__stamp", entry.commits.length > 0 ? "Solved" : "Open"));
   return card;
