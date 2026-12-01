@@ -1,32 +1,70 @@
 {
-  "_info": "Meine Lern-Notizen. Jeder Eintrag wird mit den GitHub-Commits vom selben Tag zu einer Fallakte verknüpft. note = in meinen eigenen Worten.",
+  "_info": "Meine Lern-Notizen. Jeder Eintrag wird mit den GitHub-Commits vom selben Tag zu einer Fallakte verknüpft. note = in meinen eigenen Worten, tech = wie es technisch funktioniert (mit Code-Beispiel).",
   "cases": [
     {
       "id": 1,
       "date": "2026-11-24",
       "title": "Die Akte wird angelegt",
-      "tags": ["HTML", "CSS", "Git"],
+      "tags": [
+        "HTML",
+        "CSS",
+        "Git"
+      ],
       "note": ""
     },
     {
       "id": 2,
       "date": "2026-11-29",
       "title": "Das Board bekommt Gestalt",
-      "tags": ["CSS", "JavaScript", "Barrierefreiheit"],
-      "note": ""
+      "tags": [
+        "CSS",
+        "JavaScript",
+        "Barrierefreiheit"
+      ],
+      "note": "Ich habe gelernt, wie das mit den Neonfarben funktioniert und wie man Bilder wie z. B. Handabdrücke einfügt. Ich habe gelernt, wie man die Schrift zum Leuchten bringt.",
+      "tech": [
+        {
+          "text": "Neonfarben: Ein Knopf setzt data-theme=\"dark\" auf <html>. Alle Farben sind CSS-Variablen, die in diesem Modus neue Werte bekommen.",
+          "code": ":root[data-theme=\"dark\"] {\n  --neon-cyan: #3ff0ff;\n}\n[data-theme=\"dark\"] #about {\n  background: var(--neon-cyan);\n}"
+        },
+        {
+          "text": "Leuchtende Schrift: Mehrere Schatten in derselben Farbe übereinander ergeben das Glühen.",
+          "code": ".site-header__logo {\n  text-shadow: 0 0 4px #3ff0ff,\n               0 0 12px #3ff0ff,\n               0 0 24px #3ff0ff;\n}"
+        },
+        {
+          "text": "Handabdrücke: Die Form ist einmal als SVG-<symbol> gezeichnet und wird mit <use> mehrfach eingesetzt. Die Farbe kommt aus CSS.",
+          "code": "<svg><symbol id=\"uv-hand\">…</symbol></svg>\n\n<svg class=\"uv-mark\"><use href=\"#uv-hand\"/></svg>\n\n.uv-mark { fill: var(--uv-violet); }"
+        }
+      ]
     },
     {
       "id": 3,
       "date": "2026-11-30",
       "title": "Wer darf die Akte sehen?",
-      "tags": ["JavaScript", "Barrierefreiheit"],
-      "note": ""
+      "tags": [
+        "JavaScript",
+        "Barrierefreiheit"
+      ],
+      "note": "Ich weiss, wie man einen Buchstabensalat macht. Ich habe gelernt, wie man Animationen wie beim Stempel einfügt.",
+      "tech": [
+        {
+          "text": "Buchstabensalat: Jeder Buchstabe ist ein <button> in einem CSS-Grid. Ein Klick schaltet aria-pressed um, und das CSS färbt markierte Felder ein.",
+          "code": "button.setAttribute(\"aria-pressed\", String(on));\n\n.wordsearch__cell[aria-pressed=\"true\"] {\n  background: #6b4dff;\n}"
+        },
+        {
+          "text": "Stempel-Animation: Der Stempel ist zuerst unsichtbar und doppelt so gross. Wird die Klasse is-granted gesetzt, schrumpft er mit einer transition auf normale Grösse – das wirkt wie ein Aufschlag.",
+          "code": ".gate__stamp {\n  opacity: 0;\n  transform: rotate(-22deg) scale(2.2);\n}\n.is-granted .gate__stamp {\n  opacity: 0.92;\n  transform: rotate(-22deg) scale(1);\n  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);\n}"
+        }
+      ]
     },
     {
       "id": 4,
       "date": "2026-12-01",
       "title": "Spuren aus GitHub",
-      "tags": ["JavaScript", "API"],
+      "tags": [
+        "JavaScript",
+        "API"
+      ],
       "note": ""
     }
   ]
