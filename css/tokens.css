@@ -59,8 +59,17 @@
 
   /* --- Sonstiges --- */
   --radius:        0.4rem;
-  --board-max:     78rem;
+  --board-max:     78rem;  /* wächst auf grossen Bildschirmen, siehe unten */
   --header-height: 4.25rem;
+}
+
+/* Grosse Bildschirme: das Board wächst mit (bis 120rem), damit weniger leerer Kork-Rand bleibt.
+   Die Schrift wächst leicht mit, damit die Zettel nicht leer wirken. */
+@media (min-width: 100rem) {
+  :root {
+    --board-max: min(92vw, 120rem);
+    --text-base: 1.15rem;
+  }
 }
 
 /* --- Dunkelmodus = UV-Licht / Neon-Nacht ---

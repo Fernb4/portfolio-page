@@ -650,8 +650,13 @@ body {
   }
 
   .clue {
-    width: auto;
-    justify-self: stretch;
+    width: 100%;
+    max-width: 17rem;      /* Polaroids und Notizen behalten auch auf breiten Bildschirmen ihre Grösse */
+    justify-self: center;
+  }
+
+  .clue--clipping {
+    max-width: 24rem;
   }
 
   /* Reihe 1: Fallakte, Polaroid, Notizzettel */
