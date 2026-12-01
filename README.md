@@ -20,6 +20,10 @@ js/gate.js          Zugangsseite: klickbarer Buchstabensalat, Detective-Name, Va
 js/wordsearch.js    Daten des Buchstabensalats (Buchstaben + Wortpositionen)
 css/neon.css        UV-Licht: Neonfarben, versteckte Botschaften, Spuren
 css/gate.css        Zugangsseite
+js/api.js           GitHub-API (Commits, Pagination über Link-Header) + Cache in localStorage
+js/logbook.js       Lern-Logbuch: Notizen + Commits kombiniert, Filter, Pagination
+css/logbook.css     Styles der Fallakten
+data/learnings.json Meine Lern-Notizen pro Arbeitstag
 ```
 
 ## Lokal ansehen
@@ -40,3 +44,11 @@ Bedienbar mit Maus, Touch und Tastatur (Pfeiltasten + Enter). Es ist ein Spiel, 
 Die Lösung steht im Code, und es gibt einen Link zum Überspringen. Gelöst oder übersprungen wird es in
 `localStorage` gemerkt. Der eingegebene Detective-Name bleibt nur im eigenen Browser und erscheint im Footer.
 Zum erneuten Anzeigen: `localStorage.removeItem("case-access")` in der Browser-Konsole.
+
+## Lern-Logbuch
+
+`data/learnings.json` enthält pro Arbeitstag eine Notiz in meinen eigenen Worten. `js/api.js` lädt die Commits
+des Repos über die GitHub-API (alle Seiten über den `Link`-Header) und speichert sie 30 Minuten in `localStorage`,
+weil die API ohne Anmeldung nur 60 Anfragen pro Stunde erlaubt. `js/logbook.js` verknüpft beides über das Datum
+(Schweizer Zeit) zu Fallakten, mit Filter nach Thema und Pagination. Ist GitHub nicht erreichbar, erscheinen die
+Akten ohne Spuren.

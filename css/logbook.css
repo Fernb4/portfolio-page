@@ -1,0 +1,187 @@
+/* ==========================================================
+   Lern-Logbuch „Case Files“ (js/logbook.js)
+   ========================================================== */
+
+.logbook {
+  margin-top: var(--space-md);
+}
+
+/* --- Filter nach Thema --- */
+.logbook__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.logbook__filter-btn,
+.logbook__page-btn {
+  min-height: 2.5rem;
+  padding: 0.3em 0.9em;
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: var(--color-paper);
+  border: 2px solid var(--color-text);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.logbook__filter-btn[aria-pressed="true"] {
+  color: #fff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.logbook__status {
+  margin-bottom: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* --- Akten nebeneinander (ab Tablet), sonst untereinander --- */
+.logbook__list {
+  display: grid;
+  align-items: start; /* Akten nicht auf gleiche Höhe strecken */
+  gap: var(--space-md);
+}
+
+.logbook__list:focus {
+  outline: none;
+}
+
+@media (min-width: 40rem) {
+  .logbook__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Eine Fallakte --- */
+.case {
+  position: relative;
+  padding: var(--space-sm) var(--space-sm) var(--space-md);
+  background: #efe2bf;              /* Aktendeckel */
+  border-left: 6px solid var(--color-primary);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.18);
+}
+
+.case__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+}
+
+.case__head p {
+  margin: 0;
+}
+
+.case__number {
+  color: var(--color-label);
+}
+
+.case__date {
+  color: var(--color-text-muted);
+}
+
+.case__title {
+  margin: 0.4rem 0;
+  font-size: var(--text-lg);
+}
+
+.case__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.case__tags li {
+  padding: 0.05em 0.5em;
+  font-size: 0.8rem;
+  font-family: var(--font-type);
+  color: var(--color-paper);
+  background: var(--color-text);
+}
+
+.case__note {
+  margin-bottom: var(--space-xs);
+}
+
+.case__note-label {
+  font-weight: 700;
+}
+
+.case__traces summary {
+  cursor: pointer;
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+}
+
+.case__commits {
+  margin: var(--space-xs) 0 0;
+  padding-left: 1.2rem;
+  font-size: var(--text-sm);
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.case__commits li {
+  margin-bottom: 0.25rem;
+}
+
+.case__time {
+  font-family: var(--font-type);
+  color: var(--color-text-muted);
+}
+
+/* Stempel SOLVED / OPEN */
+.case__stamp {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.4rem;
+  margin: 0;
+  padding: 0 0.4em;
+  font-family: var(--font-type);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-label);
+  border: 2px solid currentColor;
+  transform: rotate(-8deg);
+  opacity: 0.75;
+}
+
+/* --- Blättern --- */
+.logbook__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.logbook__page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.logbook__page-info {
+  margin: 0;
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+}
+
+/* --- UV-Licht --- */
+[data-theme="dark"] .case {
+  background: #fff7c9;
+  border-left-color: var(--uv-violet);
+}
+
+[data-theme="dark"] .logbook__filter-btn[aria-pressed="true"] {
+  background: #2a1a7a;
+  border-color: #2a1a7a;
+}
