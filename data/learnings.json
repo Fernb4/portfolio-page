@@ -1,0 +1,33 @@
+{
+  "_info": "Meine Lern-Notizen. Jeder Eintrag wird mit den GitHub-Commits vom selben Tag zu einer Fallakte verknüpft. note = in meinen eigenen Worten.",
+  "cases": [
+    {
+      "id": 1,
+      "date": "2026-11-24",
+      "title": "Die Akte wird angelegt",
+      "tags": ["HTML", "CSS", "Git"],
+      "note": ""
+    },
+    {
+      "id": 2,
+      "date": "2026-11-29",
+      "title": "Das Board bekommt Gestalt",
+      "tags": ["CSS", "JavaScript", "Barrierefreiheit"],
+      "note": ""
+    },
+    {
+      "id": 3,
+      "date": "2026-11-30",
+      "title": "Wer darf die Akte sehen?",
+      "tags": ["JavaScript", "Barrierefreiheit"],
+      "note": ""
+    },
+    {
+      "id": 4,
+      "date": "2026-12-01",
+      "title": "Spuren aus GitHub",
+      "tags": ["JavaScript", "API"],
+      "note": ""
+    }
+  ]
+}
