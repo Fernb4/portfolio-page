@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="css/board.css">
   <link rel="stylesheet" href="css/neon.css">
   <link rel="stylesheet" href="css/gate.css">
+  <link rel="stylesheet" href="css/logbook.css">
 
   <!-- JavaScript als ES-Modul (wird automatisch nach dem HTML ausgeführt) -->
   <script type="module" src="js/main.js"></script>
@@ -333,8 +334,15 @@
       <p class="note__label">Case Files</p>
       <h2 class="note__title" id="logbook-title">Lern-Logbuch</h2>
       <p class="slogan slogan--small" lang="en">Every bug leaves a trace.</p>
-      <p>Hier werden bald die Akten zu meinem Lernweg angelegt – mit Spuren direkt aus GitHub.</p>
-      <p class="flag" aria-hidden="true">TODO</p>
+      <p>Jede Akte ist ein Arbeitstag an dieser Seite: meine Erkenntnis in eigenen Worten, verknüpft mit den Spuren (Commits) direkt aus GitHub.</p>
+
+      <!-- Wird von js/logbook.js gefüllt -->
+      <div class="logbook" data-logbook>
+        <div class="logbook__filter" data-logbook-filter role="group" aria-label="Akten nach Thema filtern"></div>
+        <p class="logbook__status" data-logbook-status role="status"></p>
+        <div class="logbook__list" data-logbook-list tabindex="-1" aria-label="Fallakten"></div>
+        <nav class="logbook__pager" data-logbook-pager aria-label="Akten blättern"></nav>
+      </div>
       <p class="scribble scribble--blue logbook__scribble" aria-hidden="true">jede Sitzung = neue Akte!</p>
       <p class="uv uv--below" aria-hidden="true">Fall noch offen …</p>
       <p class="uv uv--desperate uv--logbook" aria-hidden="true">Bug?<br><s>Feature?</s><br><span class="uuu">BUG!!</span><svg class="uv-svg uv-svg--arrow" viewBox="0 0 80 60" focusable="false"><path d="M6 50 C 20 20, 45 12, 70 14"/><path d="M58 4 L71 14 L57 24"/></svg></p>
