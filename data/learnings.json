@@ -10,7 +10,17 @@
         "CSS",
         "Git"
       ],
-      "note": ""
+      "note": "Commits sind Einträge, die zeigen, was man gemacht hat, damit jemand anderes weiss, was gemacht wurde – sichtbar werden sie aber erst, wenn man sie pusht. GitHub Pages macht meine Webseite live, damit sie eingesehen werden kann.",
+      "tech": [
+        {
+          "text": "Commit und Push: Ein Commit speichert einen Arbeitsschritt mit kurzer Nachricht auf dem eigenen Computer. Mit push wird er zu GitHub hochgeladen.",
+          "code": "git add index.html\ngit commit -m \"Grundgerüst der Seite\"\ngit push origin main"
+        },
+        {
+          "text": "GitHub Pages: In den Repo-Einstellungen unter Pages wird „Deploy from a branch → main“ gewählt. Danach veröffentlicht GitHub die Dateien aus main automatisch als Website.",
+          "code": "Settings → Pages → Branch: main / (root) → Save\n\nhttps://fernb4.github.io/portfolio-page/"
+        }
+      ]
     },
     {
       "id": 2,
@@ -65,7 +75,17 @@
         "JavaScript",
         "API"
       ],
-      "note": ""
+      "note": "Eine API ist eine Schnittstelle: Wenn ich sie mit meiner Webseite verbinde, greift die Seite auf externe Daten zu, ohne dass ich alles selbst erstellen muss. Der Cache ist ein Zwischenspeicher.",
+      "tech": [
+        {
+          "text": "API: Mit fetch() fragt die Seite bei GitHub die Commits an und bekommt sie als JSON zurück.",
+          "code": "const response = await fetch(\n  \"https://api.github.com/repos/Fernb4/portfolio-page/commits\"\n);\nconst commits = await response.json();"
+        },
+        {
+          "text": "Cache: Die Antwort wird 30 Minuten in localStorage gespeichert. Ist sie noch frisch, wird GitHub nicht neu gefragt – wichtig, weil die API ohne Anmeldung nur 60 Anfragen pro Stunde erlaubt.",
+          "code": "localStorage.setItem(\"case-commits\",\n  JSON.stringify({ savedAt: Date.now(), commits }));\n\nif (Date.now() - cached.savedAt < 30 * 60 * 1000) {\n  return cached.commits; // aus dem Zwischenspeicher\n}"
+        }
+      ]
     }
   ]
 }
