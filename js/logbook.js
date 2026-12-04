@@ -151,14 +151,31 @@ export async function initLogbook(root) {
     const button = el("button", "logbook__filter-btn", name);
     button.type = "button";
     button.setAttribute("aria-pressed", String(name === ALL));
-    button.addEventListener("click", () => {
-      tag = name;
-      page = 1;
-      filterBox.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-      render();
-    });
+    button.addEventListener("click", () => setTag(name));
     filterBox.append(button);
   });
+
+  /** Filter setzen – von den Knöpfen und vom Netzwerk aus */
+  function setTag(name) {
+    tag = name;
+    page = 1;
+    filterBox.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === name)));
+    render();
+  }
+
+  // Ermittlungsnetzwerk (D3) separat laden: fällt das CDN aus, läuft das Logbuch trotzdem
+  const networkBox = root.querySelector("[data-network]");
+  if (networkBox) {
+    import("./network.js")
+      .then(({ drawNetwork }) => drawNetwork(networkBox, cases, (name) => {
+        setTag(name);
+        list.focus({ preventScroll: true });
+        list.scrollIntoView({ behavior: "smooth", block: "start" });
+      }))
+      .catch(() => {
+        networkBox.hidden = true;
+      });
+  }
 
   function render() {
     const filtered = filterCases(cases, tag);

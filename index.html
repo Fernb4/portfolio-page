@@ -338,6 +338,15 @@
 
       <!-- Wird von js/logbook.js gefüllt -->
       <div class="logbook" data-logbook>
+        <!-- Ermittlungsnetzwerk: D3-Grafik aus js/network.js -->
+        <figure class="network">
+          <figcaption class="network__caption">
+            <span class="network__label">Ermittlungsnetzwerk</span>
+            Welche Akte gehört zu welchem Thema? Pins verschieben, Thema anklicken zum Filtern.
+          </figcaption>
+          <div class="network__box" data-network></div>
+        </figure>
+
         <div class="logbook__filter" data-logbook-filter role="group" aria-label="Akten nach Thema filtern"></div>
         <p class="logbook__status" data-logbook-status role="status"></p>
         <div class="logbook__list" data-logbook-list tabindex="-1" aria-label="Fallakten"></div>
