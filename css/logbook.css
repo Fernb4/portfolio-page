@@ -6,6 +6,118 @@
   margin-top: var(--space-md);
 }
 
+/* --- Ermittlungsnetzwerk (D3) --- */
+.network {
+  margin: 0 0 var(--space-md);
+}
+
+.network__caption {
+  margin-bottom: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.network__label {
+  display: block;
+  font-family: var(--font-type);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-label);
+}
+
+.network__box {
+  position: relative;
+  /* kleines Kork-Feld im Zettel */
+  background-color: var(--color-bg);
+  background-image: var(--texture-grain-dark), var(--texture-grain-light);
+  background-size: 200px 200px, 250px 250px;
+  border-radius: 0.3rem;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.network__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none; /* Ziehen auf dem Handy verschiebt den Pin, nicht die Seite */
+}
+
+.network__links path {
+  fill: none;
+  stroke: var(--color-thread);
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.3));
+}
+
+.network__node {
+  cursor: grab;
+}
+
+.network__node:active {
+  cursor: grabbing;
+}
+
+.network__node text {
+  font-family: var(--font-type);
+  font-size: 13px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* Akte = Karteikarte */
+.network__node--case rect {
+  fill: #fbf8ef;
+  stroke: #c9bfa5;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.3));
+}
+
+.network__node--case text {
+  fill: #b3261e;
+}
+
+/* Thema = violetter Pin */
+.network__node--tag {
+  cursor: pointer;
+}
+
+.network__node--tag circle {
+  fill: url(#net-pin); /* Farbverlauf aus js/network.js: Lichtpunkt wie beim Reissnagel */
+  stroke: #2a2166;
+  stroke-width: 2;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.35));
+  transition: fill 0.2s ease;
+}
+
+.network__node--tag:hover circle {
+  stroke: #6b4dff;
+  stroke-width: 3;
+}
+
+.network__tag-label rect {
+  fill: #1c1b22;
+}
+
+.network__tag-label text {
+  fill: #f3f1ea;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.network__node--tag:hover .network__tag-label rect {
+  fill: #b3261e;
+}
+
+/* UV-Licht: Netzwerk leuchtet */
+[data-theme="dark"] .network__links path {
+  filter: drop-shadow(0 0 3px var(--neon-pink));
+}
+
+[data-theme="dark"] .network__node--tag circle {
+  fill: #2a1a7a;
+  stroke: var(--uv-violet);
+  filter: drop-shadow(0 0 6px var(--uv-violet));
+}
+
 /* --- Filter nach Thema --- */
 .logbook__filter {
   display: flex;

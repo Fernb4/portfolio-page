@@ -22,7 +22,8 @@ css/neon.css        UV-Licht: Neonfarben, versteckte Botschaften, Spuren
 css/gate.css        Zugangsseite
 js/api.js           GitHub-API (Commits, Pagination über Link-Header) + Cache in localStorage
 js/logbook.js       Lern-Logbuch: Notizen + Commits kombiniert, Filter, Pagination
-css/logbook.css     Styles der Fallakten
+js/network.js       Ermittlungsnetzwerk mit D3.js (Kraft-Simulation, Ziehen, Klick filtert)
+css/logbook.css     Styles der Fallakten und des Netzwerks
 data/learnings.json Meine Lern-Notizen pro Arbeitstag
 ```
 
@@ -52,3 +53,11 @@ des Repos über die GitHub-API (alle Seiten über den `Link`-Header) und speiche
 weil die API ohne Anmeldung nur 60 Anfragen pro Stunde erlaubt. `js/logbook.js` verknüpft beides über das Datum
 (Schweizer Zeit) zu Fallakten, mit Filter nach Thema und Pagination. Ist GitHub nicht erreichbar, erscheinen die
 Akten ohne Spuren.
+
+## Ermittlungsnetzwerk (D3.js)
+
+`js/network.js` zeichnet aus `learnings.json` ein Netzwerk: Fallakten als Karteikarten, Themen als Pins
+(Grösse = Anzahl Akten), verbunden mit roten Fäden. D3 wird als ES-Modul von jsDelivr geladen; eine
+`forceSimulation` ordnet die Knoten an, `d3.drag` macht sie verschiebbar. Ein Klick auf ein Thema setzt den
+Filter im Logbuch. Ist das CDN nicht erreichbar, wird das Netzwerk ausgeblendet und das Logbuch läuft weiter.
+Für Screenreader steht dieselbe Information als Liste daneben.
