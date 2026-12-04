@@ -86,6 +86,30 @@
           "code": "localStorage.setItem(\"case-commits\",\n  JSON.stringify({ savedAt: Date.now(), commits }));\n\nif (Date.now() - cached.savedAt < 30 * 60 * 1000) {\n  return cached.commits; // aus dem Zwischenspeicher\n}"
         }
       ]
+    },
+    {
+      "id": 5,
+      "date": "2026-12-04",
+      "title": "Das Netz der Spuren",
+      "tags": [
+        "JavaScript",
+        "D3"
+      ],
+      "note": "Ein Netzwerk-Diagramm visualisiert Beziehungen und Verbindungen zwischen verschiedenen Elementen. D3 ist eine JavaScript-Bibliothek, mit der sich Daten interaktiv und individuell visualisieren lassen.",
+      "tech": [
+        {
+          "text": "Daten vorbereiten: Aus den Akten werden Knoten (Akten und Themen) und Verbindungen (welche Akte gehört zu welchem Thema).",
+          "code": "const nodes = [{ id: \"case-1\" }, { id: \"tag-CSS\" }];\nconst links = [{ source: \"case-1\", target: \"tag-CSS\" }];"
+        },
+        {
+          "text": "Kraft-Simulation: Fäden ziehen wie Federn, Knoten stossen sich ab, alles bleibt in der Mitte. D3 berechnet laufend neue Positionen.",
+          "code": "d3.forceSimulation(nodes)\n  .force(\"link\", d3.forceLink(links).id((d) => d.id))\n  .force(\"charge\", d3.forceManyBody().strength(-380))\n  .force(\"center\", d3.forceCenter(320, 190));"
+        },
+        {
+          "text": "Verschieben: d3.drag hält einen Knoten fest (fx/fy), solange man ihn zieht.",
+          "code": "node.call(d3.drag()\n  .on(\"drag\", (event, d) => {\n    d.fx = event.x;\n    d.fy = event.y;\n  }));"
+        }
+      ]
     }
   ]
 }
