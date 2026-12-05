@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="css/neon.css">
   <link rel="stylesheet" href="css/gate.css">
   <link rel="stylesheet" href="css/logbook.css">
+  <link rel="stylesheet" href="css/contact.css">
 
   <!-- JavaScript als ES-Modul (wird automatisch nach dem HTML ausgeführt) -->
   <script type="module" src="js/main.js"></script>
@@ -362,7 +363,47 @@
       <span class="pin" aria-hidden="true"></span>
       <p class="note__label">Hinweis abgeben</p>
       <h2 class="note__title" id="contact-title">Kontakt</h2>
-      <p>Hier entsteht ein Formular, über das du mir einen Hinweis schicken kannst.</p>
+      <p>Du hast einen Hinweis, ein Jobangebot oder Feedback? Schreib mir.</p>
+
+      <!-- Kontaktformular: js/contact.js prüft die Eingaben und öffnet danach
+           das E-Mail-Programm mit der fertigen Nachricht (mailto) -->
+      <form class="contact-form" novalidate data-contact>
+        <div class="contact-form__field">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="60"
+                 aria-describedby="contact-name-error" required>
+          <p class="contact-form__error" id="contact-name-error"></p>
+        </div>
+
+        <div class="contact-form__field">
+          <label for="contact-email">E-Mail</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="100"
+                 aria-describedby="contact-email-error" required>
+          <p class="contact-form__error" id="contact-email-error"></p>
+        </div>
+
+        <div class="contact-form__field">
+          <label for="contact-topic">Art des Hinweises</label>
+          <select id="contact-topic" name="topic" aria-describedby="contact-topic-error" required>
+            <option value="">Bitte wählen …</option>
+            <option>Jobangebot</option>
+            <option>Feedback zur Seite</option>
+            <option>Sonstiges</option>
+          </select>
+          <p class="contact-form__error" id="contact-topic-error"></p>
+        </div>
+
+        <div class="contact-form__field">
+          <label for="contact-message">Nachricht</label>
+          <textarea id="contact-message" name="message" rows="5" maxlength="1000"
+                    aria-describedby="contact-message-hint contact-message-error" required></textarea>
+          <p class="contact-form__hint" id="contact-message-hint" data-counter>0 / 1000 Zeichen (mind. 20)</p>
+          <p class="contact-form__error" id="contact-message-error"></p>
+        </div>
+
+        <button class="button contact-form__submit" type="submit">Hinweis abgeben</button>
+        <p class="contact-form__status" role="status" data-contact-status></p>
+      </form>
       <p class="scribble scribble--red contact__scribble" aria-hidden="true">Hinweise erwünscht!</p>
       <p class="uv uv--below" aria-hidden="true">Psst – schreib mir!</p>
       <p class="uv uv--desperate uv--contact" aria-hidden="true">???</p>
