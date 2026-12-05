@@ -110,6 +110,31 @@
           "code": "node.call(d3.drag()\n  .on(\"drag\", (event, d) => {\n    d.fx = event.x;\n    d.fy = event.y;\n  }));"
         }
       ]
+    },
+    {
+      "id": 6,
+      "date": "2026-12-05",
+      "title": "Hinweise aus der Bevölkerung",
+      "tags": [
+        "JavaScript",
+        "HTML",
+        "Barrierefreiheit"
+      ],
+      "note": "Ich habe gelernt, wie man Formulare erstellt und Benutzereingaben mithilfe einer Validierung auf ihre Richtigkeit und Vollständigkeit überprüft. Zudem habe ich gelernt, wie Daten mit localStorage im Browser gespeichert und nach dem erneuten Laden der Webseite wieder abgerufen werden können.",
+      "tech": [
+        {
+          "text": "Validierung: Jedes Feld hat eine eigene Prüfregel. Ist etwas falsch, erscheint die Meldung unter dem Feld und aria-invalid markiert es für Screenreader.",
+          "code": "email(value) {\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(value))\n    return \"Das sieht nicht nach einer E-Mail-Adresse aus.\";\n  return \"\";\n}\n\nfield.setAttribute(\"aria-invalid\", \"true\");"
+        },
+        {
+          "text": "localStorage: Speichert nur Text. Darum wird die Liste der Hinweise mit JSON.stringify in Text verwandelt und beim Laden mit JSON.parse zurück.",
+          "code": "localStorage.setItem(\"case-tips\", JSON.stringify(tips));\n\nconst tips = JSON.parse(localStorage.getItem(\"case-tips\")) ?? [];"
+        },
+        {
+          "text": "Sicher anzeigen: Eingaben von Besuchern werden mit textContent eingefügt, nie mit innerHTML – so wird eingetippter Code nur als Text gezeigt.",
+          "code": "message.textContent = tip.message; // sicher\n// message.innerHTML = tip.message; // gefährlich!"
+        }
+      ]
     }
   ]
 }
