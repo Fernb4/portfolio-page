@@ -1,0 +1,191 @@
+/* ==========================================================
+   Hinweis-Board (hinweise.html): Post-its auf der Korkwand
+   ========================================================== */
+
+.tips {
+  width: min(100% - 2 * var(--space-md), var(--board-max));
+  margin-inline: auto;
+  padding-block: var(--space-xl);
+}
+
+/* Kopf als weisser Zettel */
+.tips__head {
+  max-width: 44rem;
+  margin: 0 auto var(--space-xl);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-note);
+  transform: rotate(-0.8deg);
+}
+
+.tips__title {
+  font-size: var(--text-2xl);
+}
+
+.tips__status {
+  margin: 0;
+  font-weight: 700;
+  color: #1f6b2c;
+}
+
+.tips__status:empty {
+  display: none;
+}
+
+/* --- Wand: Post-its im Raster --- */
+.tips__wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.postit {
+  --tilt: 0deg;
+  --paper: #fff27a;
+  position: relative;
+  min-height: 14rem;
+  padding: 1.6rem 1.1rem 1rem;
+  color: #2a2722;
+  /* leichter Farbverlauf: Ecke unten rechts etwas dunkler, wie gewölbtes Papier */
+  background: linear-gradient(160deg, var(--paper) 70%, color-mix(in srgb, var(--paper) 85%, #000) 100%);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.2), 0 12px 20px -6px rgb(0 0 0 / 0.35);
+  transform: rotate(var(--tilt));
+}
+
+.postit--yellow { --paper: #fff27a; }
+.postit--pink   { --paper: #ffb3d1; }
+.postit--blue   { --paper: #a9e4ff; }
+.postit--green  { --paper: #c9f29b; }
+.postit--orange { --paper: #ffc98a; }
+
+.postit__tape {
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.5rem;
+  margin-left: -2.75rem;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  transform: rotate(-4deg);
+}
+
+.postit__topic {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-type);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a1c16;
+}
+
+/* Nachricht in Handschrift */
+.postit__message {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  white-space: pre-line;     /* Zeilenumbrüche aus der Nachricht behalten */
+  overflow-wrap: anywhere;
+}
+
+.postit__from {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.postit__date {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  text-align: right;
+  color: rgb(0 0 0 / 0.55);
+}
+
+.postit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.postit__send,
+.postit__remove {
+  min-height: 2.5rem;
+  padding: 0.35em 0.8em;
+  font-family: var(--font-type);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.postit__send {
+  color: #fff;
+  text-decoration: none;
+  background: var(--color-primary);
+}
+
+.postit__remove {
+  color: #2a2722;
+  background: transparent;
+  border: 1px dashed rgb(0 0 0 / 0.4);
+}
+
+.postit--empty {
+  --paper: #fdfbf3;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+/* Neuer Hinweis: fliegt an die Wand und „klebt“ */
+.postit.is-new {
+  animation: postit-stick 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  outline: 3px solid var(--color-primary);
+  outline-offset: 6px;
+}
+
+@keyframes postit-stick {
+  from { opacity: 0; transform: translateY(-40px) rotate(calc(var(--tilt) - 12deg)) scale(1.3); }
+  to   { opacity: 1; transform: rotate(var(--tilt)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postit.is-new {
+    animation: none;
+  }
+}
+
+.tips__back {
+  max-width: none; /* hebt die Zeilenlängen-Regel für Absätze auf, damit der Knopf mittig steht */
+  margin-top: var(--space-xl);
+  text-align: center;
+}
+
+/* --- UV-Licht: Post-its leuchten in Neon --- */
+[data-theme="dark"] .tips__head {
+  background: var(--neon-violet);
+  box-shadow: 0 0 0 2px var(--neon-violet), 0 0 24px rgb(185 155 255 / 0.5);
+}
+
+[data-theme="dark"] .postit--yellow { --paper: var(--neon-yellow); }
+[data-theme="dark"] .postit--pink   { --paper: var(--neon-pink); }
+[data-theme="dark"] .postit--blue   { --paper: var(--neon-cyan); }
+[data-theme="dark"] .postit--green  { --paper: var(--neon-lime); }
+[data-theme="dark"] .postit--orange { --paper: var(--neon-orange); }
+
+[data-theme="dark"] .postit {
+  box-shadow: 0 0 22px color-mix(in srgb, var(--paper) 55%, transparent), 0 12px 20px -6px rgb(0 0 0 / 0.6);
+}
+
+[data-theme="dark"] .tips__status {
+  color: #10215f;
+}

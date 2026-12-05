@@ -26,6 +26,10 @@ js/network.js       Ermittlungsnetzwerk mit D3.js (Kraft-Simulation, Ziehen, Kli
 css/logbook.css     Styles der Fallakten und des Netzwerks
 js/contact.js       Kontaktformular: eigene Validierung, öffnet E-Mail-Programm (mailto)
 css/contact.css     Styles des Kontaktformulars
+hinweise.html       Hinweis-Board: eigene Hinweise als Post-its
+js/tips.js          Hinweise in localStorage speichern/lesen, mailto-Link bauen
+js/tips-page.js     Darstellung des Hinweis-Boards
+css/tips.css        Post-its und Board-Seite
 data/learnings.json Meine Lern-Notizen pro Arbeitstag
 ```
 
@@ -67,5 +71,8 @@ Für Screenreader steht dieselbe Information als Liste daneben.
 ## Kontaktformular
 
 `js/contact.js` prüft Name, E-Mail, Art des Hinweises und Nachricht (20–1000 Zeichen) mit eigenen Regeln
-(`novalidate`, Fehler unter dem Feld, `aria-invalid`). Ist alles gültig, wird ein `mailto:`-Link mit Betreff und
-Text gebaut (`encodeURIComponent`) und das E-Mail-Programm geöffnet. Die Adresse steht nicht als Ganzes im HTML.
+(`novalidate`, Fehler unter dem Feld, `aria-invalid`). Ist alles gültig, wird der Hinweis in `localStorage`
+gespeichert und `hinweise.html` geöffnet: Dort klebt er als Post-it am Board. Die Post-its sind nur im Browser der
+schreibenden Person sichtbar (GitHub Pages kann nichts serverseitig speichern). Über „An Brightney senden“ wird ein
+`mailto:`-Link mit Betreff und Text (`encodeURIComponent`) geöffnet. Eingaben werden nur mit `textContent`
+angezeigt, nie als HTML. Die Adresse steht nicht als Ganzes im HTML.

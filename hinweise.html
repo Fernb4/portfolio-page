@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hinweis-Board – Brightney Fernando</title>
+  <meta name="description" content="Hinweis-Board: deine Nachricht an Brightney Fernando als Post-it.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Special+Elite&display=swap">
+
+  <!-- Farbmodus sofort setzen (gleich wie auf der Startseite) -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) { theme = null; }
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/neon.css">
+  <link rel="stylesheet" href="css/tips.css">
+
+  <script type="module" src="js/tips-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html" aria-label="Brightney Fernando – zur Startseite">
+        <span class="site-header__case" aria-hidden="true">Case</span> B.F.
+      </a>
+
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        <span class="theme-toggle__lamp" aria-hidden="true"></span>
+        UV-Licht<span class="visually-hidden"> (Dunkelmodus)</span>
+      </button>
+
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Menü</span>
+        </button>
+        <ul class="site-nav__list" id="site-nav-list">
+          <li><a href="index.html#about">Über mich</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#logbook">Lern-Logbuch</a></li>
+          <li><a href="index.html#contact">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tips">
+    <header class="tips__head">
+      <p class="note__label">Beweismittel-Wand</p>
+      <h1 class="tips__title">Hinweis-Board</h1>
+      <p class="tips__intro">
+        Hier klebt dein Hinweis. Die Post-its sind nur in deinem Browser gespeichert –
+        <strong>niemand sonst sieht sie</strong>. Damit dein Hinweis auch bei mir ankommt,
+        schick ihn mir mit dem Knopf auf dem Post-it per E-Mail.
+      </p>
+      <p class="tips__status" role="status" data-tips-status></p>
+    </header>
+
+    <!-- Wird von js/tips-page.js gefüllt -->
+    <ul class="tips__wall" data-tips aria-label="Deine Hinweise"></ul>
+
+    <p class="tips__back"><a class="button" href="index.html#contact">← Noch einen Hinweis abgeben</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span data-year></span> Brightney Fernando · Akte wird laufend ergänzt.</p>
+  </footer>
+</body>
+</html>
