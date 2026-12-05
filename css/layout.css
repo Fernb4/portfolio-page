@@ -81,6 +81,10 @@
 .site-nav__list li:nth-child(odd)  a { --label-tilt: -1.5deg; }
 .site-nav__list li:nth-child(even) a { --label-tilt: 1deg; }
 
+.site-nav__list a[aria-current="page"] {
+  background: var(--color-thread); /* aktuelle Seite: rotes Etikett */
+}
+
 .site-nav__list a:hover,
 .site-nav__list a:focus-visible {
   background: var(--color-thread);
@@ -129,6 +133,28 @@
 
 .site-nav {
   margin-left: var(--space-md);
+}
+
+/* Mittlere Bildschirme: Etiketten kompakter, damit alle in eine Zeile passen */
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+  .site-nav__list {
+    gap: 0.4rem 0.6rem;
+  }
+
+  .site-nav__list a {
+    padding: 0.3em 0.5em;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+
+  .theme-toggle {
+    padding: 0 0.7em;
+    font-size: 0.8rem;
+  }
+
+  .site-nav {
+    margin-left: var(--space-sm);
+  }
 }
 
 /* --- Absperrband --- */
