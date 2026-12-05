@@ -1,14 +1,11 @@
 // ==========================================================
 // Kontaktformular „Hinweis abgeben“
 // Prüft jedes Feld selbst (eigene Validierung statt Browser-Blasen),
-// zeigt Fehler direkt unter dem Feld und öffnet danach das
-// E-Mail-Programm mit der fertigen Nachricht (mailto-Link).
+// zeigt Fehler direkt unter dem Feld. Ist alles gültig, wird der
+// Hinweis als Post-it gespeichert und das Hinweis-Board geöffnet.
 // ==========================================================
 
-// Adresse in Teilen: steht so nicht als Ganzes im HTML,
-// das erschwert automatisches Einsammeln durch Spam-Programme.
-const MAIL_USER = "fernb4";
-const MAIL_DOMAIN = "bfh.ch";
+import { addTip, buildMailto, MAIL_ADDRESS } from "./tips.js";
 
 const MIN_MESSAGE = 20;
 const MAX_MESSAGE = 1000;
@@ -41,15 +38,7 @@ export const rules = {
   },
 };
 
-/**
- * Baut den mailto-Link. encodeURIComponent sorgt dafür, dass Umlaute,
- * Leerzeichen und Zeilenumbrüche korrekt im Link landen.
- */
-export function buildMailto({ name, email, topic, message }) {
-  const subject = `Hinweis über Portfolio: ${topic}`;
-  const body = `${message.trim()}\n\n—\n${name.trim()}\n${email.trim()}`;
-  return `mailto:${MAIL_USER}@${MAIL_DOMAIN}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+export { buildMailto };
 
 /**
  * @param {HTMLFormElement} form
@@ -100,12 +89,17 @@ export function initContact(form) {
     }
 
     const data = Object.fromEntries(fields.map((field) => [field.name, field.value]));
-    window.location.href = buildMailto(data);
+    const id = addTip(data);
 
-    // Hinweis, falls kein E-Mail-Programm eingerichtet ist
-    status.textContent =
-      `Danke! Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. ` +
-      `Falls nicht, schreib mir direkt an ${MAIL_USER}@${MAIL_DOMAIN}.`;
+    if (id) {
+      // Weiter zum Hinweis-Board, dort klebt die Nachricht als Post-it
+      window.location.href = `hinweise.html?neu=${id}`;
+      return;
+    }
+
+    // Speichern nicht möglich (z. B. privater Modus): direkt per Mail
+    window.location.href = buildMailto(data);
+    status.textContent = `Danke! Dein E-Mail-Programm öffnet sich. Falls nicht, schreib mir an ${MAIL_ADDRESS}.`;
     form.classList.add("is-sent");
   });
 }
