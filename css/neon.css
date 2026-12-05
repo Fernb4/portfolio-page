@@ -305,7 +305,7 @@ body,
 .uv--portrait { left: 0;     top: calc(100% + 1rem); transform: rotate(-5deg); }
 .uv--status   { right: 0.5rem; top: calc(100% + 0.8rem); transform: rotate(3deg); } /* rechtsbündig: bleibt im Bild */
 .uv--news     { left: 0.5rem; top: calc(100% + 0.6rem); transform: rotate(-2deg); }
-.uv--contact  { right: 1rem; top: -3.2rem; font-size: 2.6rem; transform: rotate(12deg); }
+.uv--contact  { right: 1rem; top: -4rem; font-size: 2.6rem; transform: rotate(12deg); }
 
 .uv--logbook {
   right: -6.8rem;

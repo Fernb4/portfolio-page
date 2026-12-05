@@ -1,0 +1,88 @@
+/* ==========================================================
+   Kontaktformular „Hinweis abgeben“ (js/contact.js)
+   ========================================================== */
+
+.contact-form {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.contact-form__field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Eingabefelder wie liniertes Formular auf Papier */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  color: var(--color-text);
+  background: #fffef8;
+  border: 2px solid #1c1b22;
+  border-radius: 0.25rem;
+  scroll-margin-top: calc(var(--header-height) + 3rem); /* beim Fokus nicht unter dem Header landen */
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: #b3261e;
+  box-shadow: 0 0 0 3px rgb(179 38 30 / 0.2);
+}
+
+.contact-form__error {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: #8a1c16;
+}
+
+.contact-form__error:empty {
+  display: none;
+}
+
+.contact-form__hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.contact-form__submit {
+  justify-self: start;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.contact-form__status {
+  margin: 0;
+  font-weight: 700;
+}
+
+.contact-form.is-sent .contact-form__status {
+  color: #1f6b2c;
+}
+
+/* UV-Licht: Felder bleiben hell und gut lesbar auf dem Neon-Zettel */
+[data-theme="dark"] .contact-form input,
+[data-theme="dark"] .contact-form select,
+[data-theme="dark"] .contact-form textarea {
+  background: #fff;
+}
+
+[data-theme="dark"] .contact-form__error {
+  color: #3b0d4f;
+}

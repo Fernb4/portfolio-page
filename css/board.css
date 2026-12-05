@@ -205,7 +205,7 @@ body {
   .about__scribble    { right: -1rem;  bottom: -1.6rem; transform: rotate(-4deg); background: var(--color-sticky); padding: 0.3rem 0.7rem; box-shadow: 0 3px 8px rgb(0 0 0 / 0.25); }
   .skills__scribble   { right: 1.5rem; bottom: 0.8rem; transform: rotate(-8deg); }
   .logbook__scribble  { right: 2rem;   top: 1.6rem; transform: rotate(5deg); }
-  .contact__scribble  { right: 1.2rem; top: 1.4rem; transform: rotate(6deg); }
+  .contact__scribble  { right: 1.2rem; bottom: -2.6rem; transform: rotate(-5deg); }
 }
 
 /* Handgezeichneter Kreis um ein Wort */
@@ -675,5 +675,5 @@ body {
 
   /* Reihe 4: Lern-Logbuch und Kontakt */
   [data-thread="logbook"] { grid-row: 4; grid-column: 1 / span 8;  --tilt: -0.5deg; }
-  [data-thread="contact"] { grid-row: 4; grid-column: 9 / span 4;  --tilt: 2deg;  align-self: center; }
+  [data-thread="contact"] { grid-row: 4; grid-column: 9 / span 4;  --tilt: 1deg;  align-self: start; margin-top: var(--space-lg); }
 }

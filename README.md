@@ -24,6 +24,8 @@ js/api.js           GitHub-API (Commits, Pagination über Link-Header) + Cache i
 js/logbook.js       Lern-Logbuch: Notizen + Commits kombiniert, Filter, Pagination
 js/network.js       Ermittlungsnetzwerk mit D3.js (Kraft-Simulation, Ziehen, Klick filtert)
 css/logbook.css     Styles der Fallakten und des Netzwerks
+js/contact.js       Kontaktformular: eigene Validierung, öffnet E-Mail-Programm (mailto)
+css/contact.css     Styles des Kontaktformulars
 data/learnings.json Meine Lern-Notizen pro Arbeitstag
 ```
 
@@ -61,3 +63,9 @@ Akten ohne Spuren.
 `forceSimulation` ordnet die Knoten an, `d3.drag` macht sie verschiebbar. Ein Klick auf ein Thema setzt den
 Filter im Logbuch. Ist das CDN nicht erreichbar, wird das Netzwerk ausgeblendet und das Logbuch läuft weiter.
 Für Screenreader steht dieselbe Information als Liste daneben.
+
+## Kontaktformular
+
+`js/contact.js` prüft Name, E-Mail, Art des Hinweises und Nachricht (20–1000 Zeichen) mit eigenen Regeln
+(`novalidate`, Fehler unter dem Feld, `aria-invalid`). Ist alles gültig, wird ein `mailto:`-Link mit Betreff und
+Text gebaut (`encodeURIComponent`) und das E-Mail-Programm geöffnet. Die Adresse steht nicht als Ganzes im HTML.
