@@ -164,10 +164,19 @@
   }
 }
 
-.tips__back {
-  max-width: none; /* hebt die Zeilenlängen-Regel für Absätze auf, damit der Knopf mittig steht */
-  margin-top: var(--space-xl);
-  text-align: center;
+.tips__new {
+  position: relative;
+  max-width: 36rem;
+  margin: var(--space-xl) auto 0;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-note);
+  transform: rotate(0.6deg);
+  scroll-margin-top: calc(var(--header-height) + var(--space-md));
+}
+
+.tips__new-title {
+  font-size: var(--text-xl);
 }
 
 /* --- UV-Licht: Post-its leuchten in Neon --- */
@@ -184,6 +193,11 @@
 
 [data-theme="dark"] .postit {
   box-shadow: 0 0 22px color-mix(in srgb, var(--paper) 55%, transparent), 0 12px 20px -6px rgb(0 0 0 / 0.6);
+}
+
+[data-theme="dark"] .tips__new {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 0 2px var(--neon-cyan), 0 0 24px rgb(63 240 255 / 0.45);
 }
 
 [data-theme="dark"] .tips__status {

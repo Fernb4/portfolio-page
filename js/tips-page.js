@@ -7,11 +7,13 @@
 import { initNavigation } from "./navigation.js";
 import { initTheme } from "./theme.js";
 import { loadTips, removeTip, buildMailto } from "./tips.js";
+import { initContact } from "./contact.js";
 
 document.documentElement.classList.replace("no-js", "js");
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 initNavigation(document.querySelector(".site-header"));
 initTheme(document.querySelector(".theme-toggle"));
+initContact(document.querySelector("[data-contact]"));
 
 const COLORS = ["yellow", "pink", "blue", "green", "orange"];
 const dateFormat = new Intl.DateTimeFormat("de-CH", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -76,7 +78,7 @@ function render() {
 
   if (tips.length === 0) {
     const empty = el("li", "postit postit--empty");
-    empty.append(el("p", "postit__message", "Noch keine Hinweise an der Wand. Schreib mir über das Kontaktformular!"));
+    empty.append(el("p", "postit__message", "Noch keine Hinweise an der Wand. Schreib mir unten einen!"));
     wall.append(empty);
   }
 }
