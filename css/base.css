@@ -21,6 +21,7 @@ html {
 }
 
 body {
+  overflow-x: clip; /* zusätzlich zu html: schneidet Deko am Rand wirklich ab (sticky Header bleibt) */
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--text-base);
