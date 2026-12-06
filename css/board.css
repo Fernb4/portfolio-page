@@ -698,3 +698,18 @@ body {
   [data-thread="logbook"] { grid-row: 4; grid-column: 1 / span 8;  --tilt: -0.5deg; }
   [data-thread="contact"] { grid-row: 4; grid-column: 9 / span 4;  --tilt: 1deg;  align-self: start; margin-top: var(--space-lg); }
 }
+
+/* --- Echte Fotos in den kleinen Polaroids --- */
+.polaroid__photo--real {
+  display: block;
+  background: #222;
+}
+
+.polaroid__photo--real::after {
+  display: none; /* kein Fragezeichen mehr */
+}
+
+/* figure hat sonst Standard-Abstände */
+figure.clue--polaroid {
+  margin: 0;
+}

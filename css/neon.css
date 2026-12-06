@@ -292,6 +292,7 @@ body,
 
 .uv--circle {
   inset: 8%;
+  /* auf echten Fotos: Kreis um die wichtige Stelle (Position aus style="--cx/--cy/--cs") */
   display: block !important; /* auch auf kleinen Bildschirmen: bleibt im Foto */
 }
 
@@ -523,5 +524,18 @@ body,
 
 /* Porträt unter UV-Licht: leicht kühler, wie im Schwarzlicht */
 [data-theme="dark"] .polaroid__photo--portrait img {
+  filter: saturate(0.85) contrast(1.05) hue-rotate(-8deg);
+}
+
+/* Kreis gezielt auf eine Stelle im Foto setzen (z. B. den Lippenstift) */
+.polaroid__photo--real .uv--circle {
+  inset: auto;
+  left: calc(var(--cx) - var(--cs) / 2);
+  top: calc(var(--cy) - var(--cs) / 2);
+  width: var(--cs);
+  height: var(--cs);
+}
+
+[data-theme="dark"] .polaroid__photo--real img {
   filter: saturate(0.85) contrast(1.05) hue-rotate(-8deg);
 }
