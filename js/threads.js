@@ -9,7 +9,6 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 // Welche Zettel miteinander verbunden sind (Werte aus data-thread)
 const CONNECTIONS = [
   ["case", "photo1"],
-  ["photo1", "status"],
   ["status", "skills"],
   ["about", "skills"],
   ["news", "photo2"],
