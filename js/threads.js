@@ -13,8 +13,6 @@ const CONNECTIONS = [
   ["about", "skills"],
   ["news", "photo2"],
   ["photo2", "memo"],
-  ["news", "logbook"],
-  ["memo", "contact"],
   ["logbook", "contact"],
 ];
 
