@@ -135,6 +135,31 @@
           "code": "message.textContent = tip.message; // sicher\n// message.innerHTML = tip.message; // gefährlich!"
         }
       ]
+    },
+    {
+      "id": 7,
+      "date": "2026-12-06",
+      "title": "Beweisfotos gesichert",
+      "tags": [
+        "HTML",
+        "Barrierefreiheit",
+        "Bilder"
+      ],
+      "note": "Ich habe gelernt, wie Bilder für Webseiten optimiert werden können, um die Ladezeiten zu verkürzen, und welche Vorteile moderne Bildformate wie WebP bieten. Ausserdem habe ich verstanden, wie wichtig Alt-Texte für die Barrierefreiheit, die Einhaltung von Bildrechten sowie eine zielgruppenorientierte Gestaltung von Webseiten sind.",
+      "tech": [
+        {
+          "text": "Bilder verkleinern: Die Handyfotos (mehrere MB) wurden zugeschnitten und auf 400–600 px Breite verkleinert – so sind sie nur noch 20–60 KB gross.",
+          "code": "im = im.crop((300, 140, 1180, 1240))\nim = im.resize((480, 600))\nim.save(\"portrait.webp\", quality=80)"
+        },
+        {
+          "text": "WebP mit Ersatz: <picture> bietet zuerst WebP an. Kann ein Browser das nicht, nimmt er das JPG.",
+          "code": "<picture>\n  <source srcset=\"img/glass.webp\" type=\"image/webp\">\n  <img src=\"img/glass.jpg\" alt=\"…\" width=\"400\" height=\"400\" loading=\"lazy\">\n</picture>"
+        },
+        {
+          "text": "Alt-Text: beschreibt das Bild für Screenreader. width/height reservieren den Platz, damit nichts springt; loading=\"lazy\" lädt Bilder erst, wenn man hinscrollt.",
+          "code": "<img src=\"img/portrait.jpg\"\n     alt=\"Brightney Fernando im Winter, lächelnd, in schwarzer Jacke und rotem Schal\">"
+        }
+      ]
     }
   ]
 }
