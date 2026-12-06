@@ -448,7 +448,6 @@ body,
   /* quer über den Zeitungsausschnitt (Platzhalter) */
   .rant-why     { grid-row: 3 / span 1; grid-column: 2 / span 4; top: 45%; left: 18%; transform: rotate(-12deg); z-index: 8; }
   /* auf der Notiz (Platzhalter) */
-  .rant-works   { grid-row: 3 / span 1; grid-column: 10 / span 3; top: 3.6rem; left: 0.4rem; font-size: 1.35rem; }
   /* zwischen Logbuch und Kontakt, unten */
   .rant-session { grid-row: 4 / span 1; grid-column: 1 / span 12; bottom: -4.6rem; left: 34%; }
 }
@@ -538,4 +537,21 @@ body,
 
 [data-theme="dark"] .polaroid__photo--real img {
   filter: saturate(0.85) contrast(1.05) hue-rotate(-8deg);
+}
+
+/* Randbemerkung zur Notiz: nur im UV-Licht, blau-violett */
+.uv--memo-note {
+  position: static;
+  display: block !important;   /* auch auf Tablet sichtbar, liegt im Zettel */
+  margin-top: 0.4rem;
+  font-size: 1.25rem;
+  white-space: normal;
+  color: transparent;
+  transform: rotate(-3deg);
+}
+
+[data-theme="dark"] .uv--memo-note {
+  font-weight: 700;
+  color: #2a10a8;
+  text-shadow: 0 0 6px rgb(107 77 255 / 0.55);
 }

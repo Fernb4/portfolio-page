@@ -194,12 +194,6 @@
       <p class="rant__huge"><span class="ring">WARUM?</span></p>
     </div>
 
-    <div class="uv uv--rant rant-works" aria-hidden="true">
-      <p>es läuft.</p>
-      <p><span class="scratch">es läuft nicht.</span></p>
-      <p class="rant__big">es <span class="uuu">LÄUFT</span>.</p>
-    </div>
-
     <div class="uv uv--rant rant-session" aria-hidden="true">
       <p>noch eine Sitzung. <span class="uu">nur noch eine.</span> <span class="rant__big uuu">NUR NOCH EINE.</span></p>
     </div>
@@ -319,16 +313,16 @@
       <p class="uv uv--below" aria-hidden="true">Python war erst der Anfang …</p>
     </section>
 
-    <!-- Deko-Platzhalter: Zeitungsausschnitt, Polaroid, Notiz – Inhalt folgt -->
-    <div class="clue clue--clipping" data-thread="news" aria-hidden="true">
-      <span class="pin"></span>
+    <!-- Zeitungsausschnitt, Polaroid, Notiz -->
+    <aside class="clue clue--clipping" data-thread="news" aria-label="Zeitungsausschnitt">
+      <span class="pin" aria-hidden="true"></span>
       <div class="clipping">
         <p class="clipping__paper">Der Board-Kurier</p>
-        <p class="clipping__headline">Schlagzeile folgt</p>
-        <div class="clipping__columns"><span></span><span></span></div>
+        <p class="clipping__headline">Bereits im fünften Semester … wo führt der Weg hin?</p>
+        <div class="clipping__columns" aria-hidden="true"><span></span><span></span></div>
       </div>
       <p class="uv uv--desperate uv--news" aria-hidden="true"><s>Spur 1</s> <s>Spur 2</s> <s>Sackgasse</s> Spur 3?!</p>
-    </div>
+    </aside>
 
     <figure class="clue clue--polaroid" data-thread="photo2">
       <span class="pin"></span>
@@ -341,11 +335,15 @@
       <figcaption class="polaroid__caption">Beweisstück #2: Wer trug Rot?</figcaption>
     </figure>
 
-    <div class="clue clue--memo" data-thread="memo" aria-hidden="true">
-      <span class="tape"></span>
-      <p class="memo__text">Notiz folgt …</p>
+    <aside class="clue clue--memo" data-thread="memo" aria-label="Notiz">
+      <span class="tape" aria-hidden="true"></span>
+      <blockquote class="memo__quote" lang="en">
+        <p class="memo__text">“Get busy living, or get busy dying.”</p>
+        <footer class="memo__source">– Stephen King</footer>
+      </blockquote>
+      <p class="uv uv--memo-note" aria-hidden="true">(Liest eindeutig zu viele Thriller …)</p>
       <span class="uv uv--memo" aria-hidden="true"><svg class="uv-svg uv-svg--zigzag" viewBox="0 0 220 60" focusable="false"><path d="M4.0 46.3 L11.8 11.8 L21.5 9.5 L29.9 9.5 L40.9 43.6 L53.3 13.4 L64.6 37.7 L72.5 48.4 L85.3 16.5 L98.0 25.1 L107.9 53.5 L119.9 13.8 L129.5 30.7 L138.5 15.4 L147.4 40.7 L154.6 32.6 L164.2 6.9 L173.2 35.9 L183.3 9.1 L196.2 43.8 L209.0 11.0"/></svg><span>nicht aufgeben!!</span></span>
-    </div>
+    </aside>
 
     <!-- Case Files: Lern-Logbuch -->
     <section class="note note--paper note--wide" id="logbook" data-thread="logbook" aria-labelledby="logbook-title">

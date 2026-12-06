@@ -556,7 +556,7 @@ body {
 .clipping__headline {
   margin: 0 0 0.6rem;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.15;
 }
@@ -585,6 +585,18 @@ body {
     linear-gradient(to right, transparent 1.6rem, rgb(179 38 30 / 0.45) 1.6rem 1.7rem, transparent 1.7rem), /* roter Rand */
     repeating-linear-gradient(to bottom, #fffef8 0 1.55rem, #b9c7e0 1.55rem 1.6rem);                     /* Linien */
   box-shadow: var(--shadow-note);
+}
+
+.memo__quote {
+  margin: 0;
+}
+
+.memo__source {
+  margin-top: 0.4rem;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  text-align: right;
+  color: #2f3b8f;
 }
 
 .memo__text {
@@ -692,7 +704,7 @@ body {
   /* Reihe 3: Zeitungsausschnitt, Polaroid, Notiz */
   [data-thread="news"]    { grid-row: 3; grid-column: 2 / span 4;  --tilt: -2deg; }
   [data-thread="photo2"]  { grid-row: 3; grid-column: 7 / span 2;  --tilt: -5deg; align-self: center; }
-  [data-thread="memo"]    { grid-row: 3; grid-column: 10 / span 2; --tilt: 4deg;  align-self: start; }
+  [data-thread="memo"]    { grid-row: 3; grid-column: 10 / span 3; --tilt: 4deg;  align-self: start; }
 
   /* Reihe 4: Lern-Logbuch und Kontakt */
   [data-thread="logbook"] { grid-row: 4; grid-column: 1 / span 8;  --tilt: -0.5deg; }
