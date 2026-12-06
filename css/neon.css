@@ -520,3 +520,8 @@ body,
     transition: none;
   }
 }
+
+/* Porträt unter UV-Licht: leicht kühler, wie im Schwarzlicht */
+[data-theme="dark"] .polaroid__photo--portrait img {
+  filter: saturate(0.85) contrast(1.05) hue-rotate(-8deg);
+}

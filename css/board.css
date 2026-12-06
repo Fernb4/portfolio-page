@@ -145,6 +145,27 @@ body {
 
 .polaroid__photo--portrait {
   aspect-ratio: 4 / 5;
+  background: #ddd;
+}
+
+/* Echtes Foto: füllt das Polaroid, kein Fragezeichen */
+.polaroid__photo--portrait {
+  display: block;
+}
+
+.polaroid__photo--portrait::after {
+  display: none;
+}
+
+.polaroid__photo picture {
+  display: block;
+  height: 100%;
+}
+
+.polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Karteikarte: rote Kopflinie, blaue Linien */
