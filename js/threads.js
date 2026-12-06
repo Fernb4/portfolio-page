@@ -11,7 +11,6 @@ const CONNECTIONS = [
   ["case", "photo1"],
   ["photo1", "status"],
   ["status", "skills"],
-  ["portrait", "about"],
   ["about", "skills"],
   ["news", "photo2"],
   ["photo2", "memo"],
