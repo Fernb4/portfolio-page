@@ -76,3 +76,4 @@ gespeichert und `hinweise.html` geöffnet: Dort klebt er als Post-it am Board. D
 schreibenden Person sichtbar (GitHub Pages kann nichts serverseitig speichern). Über „An Brightney senden“ wird ein
 `mailto:`-Link mit Betreff und Text (`encodeURIComponent`) geöffnet. Eingaben werden nur mit `textContent`
 angezeigt, nie als HTML. Die Adresse steht nicht als Ganzes im HTML.
+Ab dem 6.12.2026 sind meine Commits mit meinem eigenen Schlüssel signiert.
