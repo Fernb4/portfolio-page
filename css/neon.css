@@ -495,8 +495,10 @@ body,
 
 @media (min-width: 64rem) {
   /* Handabdrücke: gross, an Rändern und auf dem Kork, als hätte jemand das Board gepackt */
-  .hand-1  { grid-row: 1 / span 1; grid-column: 1 / span 3; top: -5rem; left: -5rem; transform: rotate(-28deg); }
-  .hand-3  { grid-row: 4 / span 1; grid-column: 1 / span 3; top: -9rem; left: -8.5rem; transform: rotate(-70deg); }
+  /* am rechten Rand zwischen Skills und Notiz, ragt nur vom Kork her ins Bild */
+  .hand-1  { grid-row: 2 / span 1; grid-column: 10 / span 3; bottom: -4rem; right: -12rem; width: 13rem; transform: rotate(-105deg); }
+  /* am linken Rand, ragt nur vom Kork her ins Bild */
+  .hand-3  { grid-row: 4 / span 1; grid-column: 1 / span 3; top: -11rem; left: -13rem; width: 13rem; transform: rotate(75deg); }
   .hand-4  { grid-row: 1 / span 1; grid-column: 10 / span 3; top: -6rem; right: -5rem; transform: rotate(20deg) scaleX(-1); width: 13rem; }
 
   /* Verschüttetes: Pfützen mit Spritzern auf dem Kork */
