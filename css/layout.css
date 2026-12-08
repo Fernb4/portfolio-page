@@ -59,36 +59,63 @@
   list-style: none;
 }
 
-/* Navigation als Beschriftungsband (Prägeband) */
+/* Navigation als Register-Reiter einer Fallakte */
+.site-nav {
+  align-self: flex-end;       /* Reiter sitzen unten am Holzrahmen */
+}
+
+.site-nav__list {
+  gap: 0;                     /* Reiter überlappen sich leicht */
+  align-items: flex-end;
+}
+
+.site-nav__list li + li {
+  margin-left: -0.35rem;
+}
+
 .site-nav__list a {
-  display: inline-block;
-  padding: 0.3em 0.7em;
-  font-family: var(--font-type);
+  position: relative;
+  display: block;
+  padding: 0.55em 1.05em 0.45em;
+  font-family: var(--font-tab);
   font-size: 0.95rem;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #f3f1ea;
-  background: #1c1b22;
-  border-radius: 3px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 2px 3px rgb(0 0 0 / 0.45);
-  outline: 1px solid var(--color-label-edge, transparent); /* im Dunkelmodus sichtbare Kante */
-  transform: rotate(var(--label-tilt, 0deg));
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  color: #3a2f1c;
+  /* Karton: feine Fasern + leichter Verlauf nach unten */
+  background:
+    repeating-linear-gradient(0deg, rgb(120 90 40 / 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.35), transparent 60%),
+    var(--tab-color, #e6d3a3);
+  border: 1px solid rgb(90 65 25 / 0.45);
+  border-bottom: 0;
+  border-radius: 0.6rem 0.6rem 0 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), -2px -1px 4px rgb(0 0 0 / 0.25);
+  transform: translateY(3px);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-/* Jedes Band leicht anders geklebt */
-.site-nav__list li:nth-child(odd)  a { --label-tilt: -1.5deg; }
-.site-nav__list li:nth-child(even) a { --label-tilt: 1deg; }
+/* Jeder Reiter ein anderer Kartonton – wie echte Aktenmappen */
+.site-nav__list li:nth-child(3n + 1) a { --tab-color: #e6d3a3; }
+.site-nav__list li:nth-child(3n + 2) a { --tab-color: #dcc591; }
+.site-nav__list li:nth-child(3n)     a { --tab-color: #eadcb6; }
 
-.site-nav__list a[aria-current="page"] {
-  background: var(--color-thread); /* aktuelle Seite: rotes Etikett */
+/* Aktuelle Seite: roter Reiter, liegt vorne */
+.site-nav__list li a[aria-current="page"] { /* „li“ macht die Regel stärker als die Kartontöne */
+  z-index: 2;
+  color: #fff;
+  --tab-color: var(--color-thread);
+  border-color: rgb(0 0 0 / 0.35);
+  transform: translateY(0);
 }
 
+/* Hover: Reiter wird ein Stück herausgezogen */
 .site-nav__list a:hover,
 .site-nav__list a:focus-visible {
-  background: var(--color-thread);
-  transform: rotate(0deg) translateY(-1px);
+  z-index: 3;
+  transform: translateY(-2px);
 }
 
 /* --- Knopf „UV-Licht“ (Hell/Dunkel) --- */
@@ -137,14 +164,10 @@
 
 /* Mittlere Bildschirme: Etiketten kompakter, damit alle in eine Zeile passen */
 @media (min-width: 48rem) and (max-width: 79.99rem) {
-  .site-nav__list {
-    gap: 0.4rem 0.6rem;
-  }
-
   .site-nav__list a {
-    padding: 0.3em 0.5em;
+    padding: 0.5em 0.6em 0.4em;
     font-size: 0.8rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.03em;
   }
 
   .theme-toggle {
@@ -311,7 +334,23 @@
     padding-top: var(--space-md);
   }
 
+  /* Im Klappmenü: Reiter untereinander, wie Karteikarten */
+  .site-nav {
+    align-self: center;
+  }
+
+  .js .site-nav__list {
+    align-items: stretch;
+  }
+
+  .js .site-nav__list li + li {
+    margin-left: 0;
+  }
+
   .js .site-nav__list a {
     font-size: var(--text-lg);
+    border-bottom: 1px solid rgb(90 65 25 / 0.45);
+    border-radius: 0.6rem 0.6rem 0.2rem 0.2rem;
+    transform: none;
   }
 }

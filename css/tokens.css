@@ -42,6 +42,7 @@
   --font-type: "Special Elite", "Courier New", monospace;     /* Schreibmaschine */
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-hand: "Caveat", "Comic Sans MS", cursive;             /* Handschrift */
+  --font-tab:  "Courier Prime", "Courier New", monospace;      /* Akten-Reiter */
 
   /* Schriftgrössen wachsen fliessend mit der Bildschirmbreite (clamp = min, ideal, max) */
   --text-sm:   0.9rem;
