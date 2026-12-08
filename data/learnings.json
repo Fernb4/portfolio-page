@@ -160,6 +160,31 @@
           "code": "<img src=\"img/portrait.jpg\"\n     alt=\"Brightney Fernando im Winter, lächelnd, in schwarzer Jacke und rotem Schal\">"
         }
       ]
+    },
+    {
+      "id": 8,
+      "date": "2026-12-08",
+      "title": "Neue Reiter für die Akte",
+      "tags": [
+        "CSS",
+        "Typografie",
+        "Navigation"
+      ],
+      "note": "Die Wahl der Schriftart beeinflusst die Atmosphäre und Wahrnehmung einer Webseite. Während eine klassische Schreibmaschinenschrift nostalgisch und persönlich wirkt, vermittelt Courier Prime einen ähnlichen Charakter, sorgt aber durch ihre klarere Gestaltung für eine bessere Lesbarkeit und einen moderneren Eindruck.",
+      "tech": [
+        {
+          "text": "Schrift einbinden: Die Google-Schrift wird im <head> geladen und als Variable gespeichert. Falls sie nicht lädt, springt eine Ersatzschrift ein.",
+          "code": "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap\">\n\n:root { --font-tab: \"Courier Prime\", \"Courier New\", monospace; }"
+        },
+        {
+          "text": "Reiter-Form: Nur die oberen Ecken sind abgerundet, unten fehlt der Rand – so wirkt der Reiter, als käme er aus der Mappe darunter.",
+          "code": ".site-nav__list a {\n  font-family: var(--font-tab);\n  border: 1px solid rgb(90 65 25 / 0.45);\n  border-bottom: 0;\n  border-radius: 0.6rem 0.6rem 0 0;\n}"
+        },
+        {
+          "text": "Aktuelle Seite: aria-current=\"page\" sagt Screenreadern, wo man ist, und CSS färbt genau diesen Reiter rot und legt ihn nach vorne.",
+          "code": ".site-nav__list li a[aria-current=\"page\"] {\n  z-index: 2;\n  --tab-color: var(--color-thread);\n  color: #fff;\n}"
+        }
+      ]
     }
   ]
 }
