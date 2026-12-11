@@ -135,7 +135,9 @@ export function initGate(dialog) {
   showVisitor(read(NAME_KEY));
 
   if (!dialog || typeof dialog.showModal !== "function") return;
-  if (read(ACCESS_KEY) === "granted") return; // schon gelöst: Seite direkt zeigen
+  // schon gelöst: Seite direkt zeigen – ausser die Adresse endet auf ?raetsel (zum Testen/Vorführen)
+  const forceGate = new URLSearchParams(location.search).has("raetsel");
+  if (read(ACCESS_KEY) === "granted" && !forceGate) return;
 
   const target = cellsOf(WORDSEARCH.words.find((word) => word.name));
   const status = dialog.querySelector("[data-ws-status]");
