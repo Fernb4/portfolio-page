@@ -185,6 +185,31 @@
           "code": ".site-nav__list li a[aria-current=\"page\"] {\n  z-index: 2;\n  --tab-color: var(--color-thread);\n  color: #fff;\n}"
         }
       ]
+    },
+    {
+      "id": 9,
+      "date": "2026-12-11",
+      "title": "Der Browser vergisst nicht",
+      "tags": [
+        "HTML",
+        "Performance",
+        "Cache"
+      ],
+      "note": "Ich habe gelernt, dass Cache-Busting verhindert, dass der Browser nach einer Aktualisierung weiterhin veraltete CSS- oder JavaScript-Dateien verwendet. Durch das Ergänzen einer Versionsnummer im Dateipfad erkennt der Browser die Änderung und lädt die aktuelle Datei neu.",
+      "tech": [
+        {
+          "text": "Versionsnummer anhängen: Alles nach dem ? ist für den Server egal, aber für den Browser ist es eine neue Adresse. Darum lädt er die Datei frisch.",
+          "code": "<link rel=\"stylesheet\" href=\"css/layout.css?v=20261211\">\n<script type=\"module\" src=\"js/main.js?v=20261211\"></script>"
+        },
+        {
+          "text": "Bei einer Änderung die Nummer erhöhen: Heute hat sich neon.css nochmals geändert, also bekam nur diese Datei eine neue Version.",
+          "code": "<link rel=\"stylesheet\" href=\"css/neon.css?v=20261211b\">"
+        },
+        {
+          "text": "Grenze: Dateien, die main.js mit import nachlädt, haben keine Nummer. GitHub Pages lässt den Browser sie bis zu 10 Minuten zwischenspeichern – danach holt er sie neu.",
+          "code": "import { initNavigation } from \"./navigation.js\"; // ohne ?v=…"
+        }
+      ]
     }
   ]
 }
