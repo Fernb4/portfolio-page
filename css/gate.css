@@ -3,10 +3,11 @@
    Ein <dialog> mit Aktendeckel, Chiffre und Entschlüsselungsrad.
    ========================================================== */
 
-/* Hintergrund hinter dem Dialog: dunkel und unscharf */
+/* Hintergrund hinter dem Dialog: das Board scheint verdunkelt und verschwommen durch */
 .gate::backdrop {
-  background: rgb(10 8 20 / 0.82);
-  backdrop-filter: blur(6px);
+  background: rgb(10 8 20 / 0.55);
+  backdrop-filter: blur(8px) saturate(0.7);
+  -webkit-backdrop-filter: blur(8px) saturate(0.7);
 }
 
 /* Solange das Rätsel offen ist, scrollt die Seite nicht */
@@ -335,6 +336,31 @@
   40%, 80% { transform: translateX(8px); }
 }
 
+/* --- Akte freigegeben: kurz „poppen“, dann nach oben wegfliegen (js/gate.js: is-leaving) --- */
+.is-leaving .gate__folder {
+  animation: gate-pop-away 0.9s cubic-bezier(0.55, -0.2, 0.75, 0.4) forwards;
+}
+
+@keyframes gate-pop-away {
+  0%   { transform: scale(1); }
+  18%  { transform: scale(1.06); }              /* Pop! */
+  30%  { transform: scale(1.06) translateY(0); }
+  100% { transform: scale(0.96) translateY(-120vh) rotate(-4deg); }
+}
+
+/* Gleichzeitig wird das Board dahinter hell und scharf */
+.gate.is-leaving::backdrop {
+  animation: gate-backdrop-clear 0.9s ease forwards;
+}
+
+@keyframes gate-backdrop-clear {
+  to {
+    background: transparent;
+    backdrop-filter: blur(0) saturate(1);
+    -webkit-backdrop-filter: blur(0) saturate(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .is-granted .gate__stamp {
     transition: none;
@@ -349,7 +375,7 @@
 [data-theme="dark"] .gate::backdrop {
   background:
     radial-gradient(ellipse at 50% 0%, rgb(95 70 255 / 0.35), transparent 70%),
-    rgb(6 5 14 / 0.9);
+    rgb(6 5 14 / 0.6);
 }
 
 [data-theme="dark"] .gate__folder {

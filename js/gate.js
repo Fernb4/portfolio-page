@@ -149,10 +149,24 @@ export function initGate(dialog) {
     status.textContent = `${cells.size} ${cells.size === 1 ? "Buchstabe" : "Buchstaben"} markiert`;
   });
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let closed = false;
+
   const close = () => {
+    if (closed) return;
+    closed = true;
     write(ACCESS_KEY, "granted");
     dialog.close();
+    dialog.classList.remove("is-leaving");
     document.documentElement.classList.remove("has-gate");
+  };
+
+  // Akte poppt kurz, fliegt nach oben weg, das Board wird scharf (gate.css: is-leaving).
+  // Danach den Dialog wirklich schliessen. Bei „Bewegung reduzieren“ sofort.
+  const leave = () => {
+    if (reduceMotion.matches) return close();
+    dialog.classList.add("is-leaving");
+    setTimeout(close, 900);
   };
 
   const shake = () => {
@@ -193,15 +207,14 @@ export function initGate(dialog) {
     showVisitor(name);
     message.textContent = `Approved! Willkommen, Detective ${name}. Die Akte wird geöffnet …`;
     dialog.classList.add("is-granted");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(close, reduceMotion ? 900 : 2000);
+    setTimeout(leave, reduceMotion.matches ? 900 : 1500); // erst den Stempel zeigen
   });
 
   // Überspringen: Link oder Escape-Taste
-  dialog.querySelector("[data-skip]").addEventListener("click", close);
+  dialog.querySelector("[data-skip]").addEventListener("click", leave);
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
-    close();
+    leave();
   });
 
   document.documentElement.classList.add("has-gate");
