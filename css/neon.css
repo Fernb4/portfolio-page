@@ -409,21 +409,6 @@ body,
 .uv--news     { left: 0.5rem; top: calc(100% + 0.6rem); transform: rotate(-2deg); }
 .uv--contact  { right: 1rem; top: -4rem; font-size: 2.6rem; transform: rotate(12deg); }
 
-.uv--logbook {
-  right: -6.8rem;
-  top: 18%;
-  font-size: 1.6rem;
-  white-space: normal;
-  width: 6rem;
-  transform: rotate(6deg);
-}
-
-.uv--logbook .uv-svg--arrow {
-  width: 4.5rem;
-  margin-top: 0.3rem;
-  transform: rotate(20deg);
-}
-
 /* Strichliste auf dem Kork über dem Dossier */
 .uv--tally {
   right: 2rem;
