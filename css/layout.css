@@ -182,8 +182,10 @@
 
 /* --- Absperrband --- */
 .caution {
-  overflow: hidden;          /* das Band ist breiter als der Bildschirm */
-  padding-block: 1rem;
+  overflow-x: clip;          /* das Band ist breiter als der Bildschirm – seitlich abschneiden … */
+  overflow-y: visible;       /* … aber oben und unten nie (das schräge Band ragt sonst hinaus) */
+  /* Platz oben/unten wächst mit der Bildschirmbreite: je breiter, desto höher heben sich die Enden des schrägen Bands */
+  padding-block: calc(0.5rem + 1.1vw);
   margin-bottom: calc(-1 * var(--space-md)); /* ragt leicht ins Board hinein */
   position: relative;
   z-index: 8;
@@ -191,7 +193,9 @@
 }
 
 .caution__tape {
-  display: inline-block;     /* so breit wie der Text */
+  display: block;
+  width: calc(100% + 4rem);  /* genau so breit wie der Bildschirm (+ Rand): dreht sich um die Bildschirmmitte */
+  overflow: hidden;          /* überschüssiger Text wird im Band abgeschnitten */
   max-width: none;           /* hebt die Zeilenlängen-Regel für Absätze auf */
   margin: 0 0 0 -2rem;
   padding: 0.45rem 2rem;
