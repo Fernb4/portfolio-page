@@ -304,6 +304,30 @@ body,
   stroke-width: 2.5;
 }
 
+/* Pfeile auf die neuen Haare: „calico style.. but dark“ (nur unter UV).
+   Text steht rechts neben dem Polaroid auf dem Kork, die Pfeile zeigen ins Foto. */
+.uv--calico {
+  left: 0;
+  top: 0;
+  width: 168%;              /* wächst mit dem Polaroid mit, so treffen die Pfeile immer die Haare */
+  aspect-ratio: 330 / 220;
+}
+
+.uv-svg--calico {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-width: 2.5;
+}
+
+.uv-svg--calico text {
+  font-family: var(--font-hand);
+  font-size: 27px;          /* in SVG-Einheiten: wird zusammen mit dem Bild skaliert */
+  font-weight: 700;
+  fill: var(--uv-ink, transparent);
+  stroke: none;
+}
+
 /* Positionen auf grossen Bildschirmen */
 .uv--portrait { left: 0;     top: calc(100% + 1rem); transform: rotate(-5deg); }
 .uv--status   { right: 0.5rem; top: calc(100% + 0.8rem); transform: rotate(3deg); } /* rechtsbündig: bleibt im Bild */
