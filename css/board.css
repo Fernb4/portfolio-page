@@ -225,6 +225,7 @@ body {
   .person__scribble   { position: static; margin-top: var(--space-sm); text-align: right; transform: rotate(-4deg); transform-origin: right center; }
   .about__scribble    { right: -1rem;  bottom: -1.6rem; transform: rotate(-4deg); background: var(--color-sticky); padding: 0.3rem 0.7rem; box-shadow: 0 3px 8px rgb(0 0 0 / 0.25); }
   .skills__scribble   { right: 1.5rem; bottom: 0.8rem; transform: rotate(-8deg); }
+  #skills            { padding-bottom: 3.2rem; } /* Platz für „weitere Beweise folgen …“ */
   .logbook__scribble  { right: 2rem;   top: 1.6rem; transform: rotate(5deg); }
   .contact__scribble  { right: 1.2rem; bottom: -2.6rem; transform: rotate(-5deg); }
 }
