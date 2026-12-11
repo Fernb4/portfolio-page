@@ -105,6 +105,13 @@ function animate(nowMs) {
   if (!boardVisible || reducedMotion.matches) { running = false; return; }
   const now = nowMs / 1000;
 
+  // Solange das Rätsel offen ist, liegt das Board verschwommen dahinter:
+  // jede Fadenbewegung müsste der Browser neu unscharf rechnen – also Pause.
+  if (document.documentElement.classList.contains("has-gate")) {
+    requestAnimationFrame(animate);
+    return;
+  }
+
   threads.forEach((thread) => {
     let wobble = IDLE_AMPLITUDE * Math.sin(2 * Math.PI * thread.speed * now + thread.phase);
     if (thread.pluckStart) {

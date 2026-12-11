@@ -338,6 +338,7 @@
 
 /* --- Akte freigegeben: kurz „poppen“, dann nach oben wegfliegen (js/gate.js: is-leaving) --- */
 .is-leaving .gate__folder {
+  will-change: transform;   /* eigene Ebene: die Bewegung läuft flüssig auf der Grafikkarte */
   animation: gate-pop-away 0.9s cubic-bezier(0.55, -0.2, 0.75, 0.4) forwards;
 }
 
@@ -348,17 +349,15 @@
   100% { transform: scale(0.96) translateY(-120vh) rotate(-4deg); }
 }
 
-/* Gleichzeitig wird das Board dahinter hell und scharf */
+/* Gleichzeitig wird das Board dahinter hell und scharf.
+   Nur die Deckkraft wird animiert: das kann der Browser flüssig auf der Grafikkarte.
+   (Den Unschärfe-Filter selbst zu animieren müsste jedes Bild neu berechnen – das ruckelt.) */
 .gate.is-leaving::backdrop {
-  animation: gate-backdrop-clear 0.9s ease forwards;
+  animation: gate-backdrop-clear 0.7s ease forwards;
 }
 
 @keyframes gate-backdrop-clear {
-  to {
-    background: transparent;
-    backdrop-filter: blur(0) saturate(1);
-    -webkit-backdrop-filter: blur(0) saturate(1);
-  }
+  to { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
