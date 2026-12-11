@@ -9,6 +9,7 @@ import { initFocus } from "./focus.js";
 import { initTheme } from "./theme.js";
 import { initCountdown } from "./countdown.js";
 import { initGate } from "./gate.js";
+import { initRadio } from "./radio.js";
 import { initLogbook } from "./logbook.js";
 import { initContact } from "./contact.js";
 
@@ -34,5 +35,6 @@ initFocus(document.querySelector(".board"));
 initTheme(document.querySelector(".theme-toggle"));
 initCountdown(document.querySelector("[data-countdown]"));
 initGate(document.querySelector(".gate"));
+initRadio(); // nach initGate: weiss dann, ob das Rätsel offen ist
 initLogbook(document.querySelector("[data-logbook]"));
 initContact(document.querySelector("[data-contact]"));

@@ -180,6 +180,184 @@
   }
 }
 
+/* --- Marke „Detective …“ im Header (js/radio.js) --- */
+.detective-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  padding: 0.3em 0.7em;
+  font-family: var(--font-type);
+  font-size: 0.8rem;
+  color: var(--color-frame-text);
+  background: rgb(0 0 0 / 0.28);
+  border: 1px dashed rgb(255 255 255 / 0.35);
+  border-radius: 0.3rem;
+  white-space: nowrap;
+}
+
+.detective-badge__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.detective-badge__name {
+  overflow: hidden;
+  max-width: 9rem;
+  text-overflow: ellipsis;
+  color: #f2c919;
+}
+
+/* Roter Punkt: blinkt wie eine Aufnahme-Lampe */
+.detective-badge__dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #e5322b;
+  box-shadow: 0 0 6px #e5322b;
+  animation: badge-blink 1.6s steps(1) infinite;
+}
+
+@keyframes badge-blink {
+  50% { opacity: 0.25; }
+}
+
+.detective-badge.is-waiting {
+  visibility: hidden;   /* Platz ist reserviert, der Funkspruch fliegt gleich hinein */
+}
+
+.detective-badge.is-new {
+  animation: badge-land 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes badge-land {
+  0%   { transform: scale(0.6); box-shadow: 0 0 0 0 rgb(242 201 25 / 0.8); }
+  60%  { transform: scale(1.12); box-shadow: 0 0 0 8px rgb(242 201 25 / 0); }
+  100% { transform: scale(1); }
+}
+
+/* Bis Tablet-Breite: im Header ist kein Platz – die Marke hängt wie ein Etikett unten am Rahmen */
+@media (max-width: 63.99rem) {
+  .detective-badge {
+    position: absolute;
+    top: 100%;
+    left: var(--space-md);
+    padding: 0.25em 0.7em 0.35em;
+    background: #2a1f14;
+    border-top: 0;
+    border-radius: 0 0 0.35rem 0.35rem;
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.35);
+  }
+
+  .detective-badge__name {
+    max-width: 10rem;
+  }
+
+  [data-theme="dark"] .detective-badge {
+    background: #0d0b1a;
+  }
+}
+
+/* --- Funkspruch-Meldung oben in der Mitte --- */
+.radio-toast {
+  position: fixed;
+  top: calc(var(--header-height) + 0.8rem);
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.7rem 1.1rem;
+  color: #f4f1e6;
+  background: #1d1a2e;
+  border-left: 5px solid #f2c919;
+  border-radius: 0.4rem;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.45);
+  transform: translate(-50%, 0);
+  transform-origin: center;
+  animation: radio-in 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both, radio-crackle 0.5s steps(2) 0.55s 2;
+}
+
+.radio-toast p {
+  max-width: none;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.radio-toast__label {
+  display: block;
+  font-family: var(--font-type);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f2c919;
+}
+
+.radio-toast b {
+  color: #f2c919;
+}
+
+.radio-toast svg {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Funkwellen pulsieren */
+.radio-toast .radio-wave {
+  animation: radio-wave 1s ease-in-out infinite;
+}
+
+.radio-toast .radio-wave--2 {
+  animation-delay: 0.25s;
+}
+
+@keyframes radio-in {
+  from { opacity: 0; transform: translate(-50%, -1.5rem); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* kurzes Rauschen: die Meldung flackert, als käme sie über Funk */
+@keyframes radio-crackle {
+  50% { opacity: 0.75; }
+}
+
+@keyframes radio-wave {
+  50% { opacity: 0.2; }
+}
+
+[data-theme="dark"] .radio-toast {
+  background: #0d0b1a;
+  border-left-color: var(--neon-cyan);
+  box-shadow: 0 0 0 1px rgb(63 240 255 / 0.5), 0 0 24px rgb(63 240 255 / 0.35);
+}
+
+[data-theme="dark"] .radio-toast__label,
+[data-theme="dark"] .radio-toast b,
+[data-theme="dark"] .detective-badge__name {
+  color: var(--neon-cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio-toast,
+  .radio-toast .radio-wave,
+  .detective-badge__dot,
+  .detective-badge.is-new {
+    animation: none;
+  }
+}
+
 /* --- Absperrband --- */
 .caution {
   overflow-x: clip;          /* das Band ist breiter als der Bildschirm – seitlich abschneiden … */

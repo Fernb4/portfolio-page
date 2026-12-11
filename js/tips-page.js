@@ -8,12 +8,14 @@ import { initNavigation } from "./navigation.js";
 import { initTheme } from "./theme.js";
 import { loadTips, removeTip, buildMailto } from "./tips.js";
 import { initContact } from "./contact.js";
+import { initRadio } from "./radio.js";
 
 document.documentElement.classList.replace("no-js", "js");
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 initNavigation(document.querySelector(".site-header"));
 initTheme(document.querySelector(".theme-toggle"));
 initContact(document.querySelector("[data-contact]"));
+initRadio();
 
 const COLORS = ["yellow", "pink", "blue", "green", "orange"];
 const dateFormat = new Intl.DateTimeFormat("de-CH", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });

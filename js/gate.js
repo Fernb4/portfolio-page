@@ -10,6 +10,7 @@
 // ==========================================================
 
 import { WORDSEARCH } from "./wordsearch.js";
+import { announceArrival, showBadge } from "./radio.js";
 
 const ACCESS_KEY = "case-access";
 const NAME_KEY = "case-detective";
@@ -153,6 +154,7 @@ export function initGate(dialog) {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let closed = false;
+  let arrived = ""; // Name, sobald das Rätsel gelöst ist
 
   const close = () => {
     if (closed) return;
@@ -161,6 +163,9 @@ export function initGate(dialog) {
     dialog.close();
     dialog.classList.remove("is-leaving");
     document.documentElement.classList.remove("has-gate");
+    // Funkspruch „Detective … ist am Tatort eingetroffen“ (js/radio.js)
+    if (arrived) announceArrival(arrived);
+    else showBadge();
   };
 
   // Akte poppt kurz, fliegt nach oben weg, das Board wird scharf (gate.css: is-leaving).
@@ -205,6 +210,7 @@ export function initGate(dialog) {
 
     // Gelöst!
     const name = nameInput.value.trim();
+    arrived = name;
     write(NAME_KEY, name);
     showVisitor(name);
     message.textContent = `Approved! Willkommen, Detective ${name}. Die Akte wird geöffnet …`;
