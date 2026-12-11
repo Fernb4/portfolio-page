@@ -71,31 +71,57 @@ function saggingPath(a, b, index, wobble = 0) {
   return `M ${a.x} ${a.y} C ${c1x} ${c1y} ${c2x} ${c2y} ${b.x} ${b.y}`;
 }
 
-// Alle gezeichneten Fäden: { path, hit, a, b, index, plucking }
+// Alle gezeichneten Fäden: { path, hit, a, b, index, pluckStart, phase, speed }
 let threads = [];
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// Ruhiges Schwingen (immer) und Zupfen (beim Hover) in einer gemeinsamen Animation
+const IDLE_AMPLITUDE = 3;    // Pixel: leichtes Wiegen wie im Luftzug
+const PLUCK_AMPLITUDE = 14;  // Pixel: kräftiger Ausschlag beim Zupfen
+const PLUCK_DURATION = 1.2;  // Sekunden, bis das Zupfen abgeklungen ist
+
+let boardVisible = true;     // nur animieren, wenn das Board im Bild ist
+let running = false;
+
 /**
- * Zupft einen Faden: er schwingt kurz hin und her und kommt zur Ruhe.
- * Gedämpfte Schwingung: Ausschlag = A · e^(−t/τ) · sin(2π · f · t)
+ * Zupft einen Faden: merkt sich nur die Startzeit.
+ * Die Schwingung selbst berechnet animate().
  */
 function pluck(thread) {
-  if (thread.plucking || reducedMotion.matches) return;
-  thread.plucking = true;
-  const start = performance.now();
-  const amplitude = 14; // Pixel
-  const duration = 1100; // Millisekunden
+  if (reducedMotion.matches) return;
+  const now = performance.now() / 1000;
+  if (thread.pluckStart && now - thread.pluckStart < 0.4) return; // nicht dauernd neu starten
+  thread.pluckStart = now;
+}
 
-  const step = (now) => {
-    const t = (now - start) / 1000;
-    const done = now - start >= duration;
-    const wobble = done ? 0 : amplitude * Math.exp(-t / 0.28) * Math.sin(2 * Math.PI * 5 * t);
+/**
+ * Ein Bild der Animation. Jeder Faden hat eine eigene Phase und
+ * Geschwindigkeit, damit sie nicht im Gleichtakt schwingen.
+ *   Wiegen:  A · sin(2π · f · t + Phase)
+ *   Zupfen:  A · e^(−t/τ) · sin(2π · 5 · t)   (gedämpfte Schwingung)
+ */
+function animate(nowMs) {
+  if (!boardVisible || reducedMotion.matches) { running = false; return; }
+  const now = nowMs / 1000;
+
+  threads.forEach((thread) => {
+    let wobble = IDLE_AMPLITUDE * Math.sin(2 * Math.PI * thread.speed * now + thread.phase);
+    if (thread.pluckStart) {
+      const t = now - thread.pluckStart;
+      if (t < PLUCK_DURATION) wobble += PLUCK_AMPLITUDE * Math.exp(-t / 0.28) * Math.sin(2 * Math.PI * 5 * t);
+      else thread.pluckStart = 0;
+    }
     thread.path.setAttribute("d", saggingPath(thread.a, thread.b, thread.index, wobble));
-    if (done) thread.plucking = false;
-    else requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+function startAnimation() {
+  if (running || !boardVisible || reducedMotion.matches) return;
+  running = true;
+  requestAnimationFrame(animate);
 }
 
 /**
@@ -156,7 +182,7 @@ function draw(board, svg) {
     hit.setAttribute("d", d);
 
     svg.append(hit, path);
-    threads.push({ path, hit, a, b, index, plucking: false });
+    threads.push({ path, hit, a, b, index, pluckStart: 0, phase: index * 1.7, speed: 0.18 + (index % 3) * 0.05 });
   });
 
   // Pinköpfe zuletzt zeichnen: sie liegen damit ÜBER den Fadenenden,
@@ -180,8 +206,15 @@ export function initThreads(board) {
   const svg = board?.querySelector(".board__threads");
   if (!svg) return;
 
-  const redraw = () => requestAnimationFrame(() => draw(board, svg));
+  const redraw = () => requestAnimationFrame(() => { draw(board, svg); startAnimation(); });
   watchHover(board);
+
+  // Board ausserhalb des Bildschirms: Animation pausieren (spart Akku)
+  new IntersectionObserver(([entry]) => {
+    boardVisible = entry.isIntersecting;
+    startAnimation();
+  }).observe(board);
+  reducedMotion.addEventListener("change", startAnimation);
   new ResizeObserver(redraw).observe(board);
   document.fonts?.ready.then(redraw); // nach dem Laden der Schriften verschieben sich Zettel
   redraw();
