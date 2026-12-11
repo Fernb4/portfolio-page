@@ -171,6 +171,10 @@ body,
   filter: drop-shadow(0 0 3px var(--neon-pink)) drop-shadow(0 0 8px rgb(255 59 127 / 0.6));
 }
 
+[data-theme="dark"] .board__threads .thread-hit {
+  filter: none;
+}
+
 [data-theme="dark"] .pin {
   box-shadow: 0 0 10px 2px rgb(185 155 255 / 0.8);
 }

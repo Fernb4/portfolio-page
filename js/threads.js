@@ -53,19 +53,73 @@ function pinDefs() {
  * Steile Fäden bekommen zusätzlich einen seitlichen Schwung,
  * abwechselnd nach links und rechts (index).
  */
-function saggingPath(a, b, index) {
+function saggingPath(a, b, index, wobble = 0) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const distance = Math.hypot(dx, dy);
+  // Zupfen: beide Kontrollpunkte quer zum Faden verschieben (Normale = Senkrechte zur Linie)
+  const nx = -dy / distance;
+  const ny = dx / distance;
   const sag = distance * 0.16;                              // Durchhang nach unten
   const sway = (Math.abs(dy) / distance) * distance * 0.06; // seitlicher Schwung bei steilen Fäden
   const side = index % 2 === 0 ? 1 : -1;
 
-  const c1x = a.x + dx * 0.25 + sway * side;
-  const c1y = a.y + dy * 0.25 + sag;
-  const c2x = a.x + dx * 0.75 + sway * side;
-  const c2y = a.y + dy * 0.75 + sag;
+  const c1x = a.x + dx * 0.25 + sway * side + nx * wobble;
+  const c1y = a.y + dy * 0.25 + sag + ny * wobble;
+  const c2x = a.x + dx * 0.75 + sway * side + nx * wobble * 0.7;
+  const c2y = a.y + dy * 0.75 + sag + ny * wobble * 0.7;
   return `M ${a.x} ${a.y} C ${c1x} ${c1y} ${c2x} ${c2y} ${b.x} ${b.y}`;
+}
+
+// Alle gezeichneten Fäden: { path, hit, a, b, index, plucking }
+let threads = [];
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/**
+ * Zupft einen Faden: er schwingt kurz hin und her und kommt zur Ruhe.
+ * Gedämpfte Schwingung: Ausschlag = A · e^(−t/τ) · sin(2π · f · t)
+ */
+function pluck(thread) {
+  if (thread.plucking || reducedMotion.matches) return;
+  thread.plucking = true;
+  const start = performance.now();
+  const amplitude = 14; // Pixel
+  const duration = 1100; // Millisekunden
+
+  const step = (now) => {
+    const t = (now - start) / 1000;
+    const done = now - start >= duration;
+    const wobble = done ? 0 : amplitude * Math.exp(-t / 0.28) * Math.sin(2 * Math.PI * 5 * t);
+    thread.path.setAttribute("d", saggingPath(thread.a, thread.b, thread.index, wobble));
+    if (done) thread.plucking = false;
+    else requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/**
+ * Prüft bei jeder Mausbewegung, ob die Maus einen Faden berührt.
+ * Das SVG selbst bleibt durchklickbar (pointer-events: none) –
+ * isPointInStroke() prüft gegen einen unsichtbaren, breiteren Fühl-Pfad.
+ */
+function watchHover(board) {
+  let pending = false;
+  let hovered = null;
+
+  board.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const rect = board.getBoundingClientRect();
+      const point = new DOMPoint(event.clientX - rect.left, event.clientY - rect.top);
+      const hit = threads.find((thread) => thread.hit.isPointInStroke(point)) ?? null;
+      if (hit && hit !== hovered) pluck(hit); // nur beim Hineinfahren zupfen
+      hovered = hit;
+    });
+  });
+  board.addEventListener("pointerleave", () => { hovered = null; });
 }
 
 /**
@@ -86,11 +140,23 @@ function draw(board, svg) {
     points[note.dataset.thread] = anchorPoint(note, boardRect);
   });
 
+  threads = [];
   CONNECTIONS.forEach(([from, to], index) => {
     if (!points[from] || !points[to]) return;
+    const a = points[from];
+    const b = points[to];
+    const d = saggingPath(a, b, index);
+
     const path = document.createElementNS(SVG_NS, "path");
-    path.setAttribute("d", saggingPath(points[from], points[to], index));
-    svg.append(path);
+    path.setAttribute("d", d);
+
+    // unsichtbarer, breiter „Fühl-Pfad“: so trifft man den dünnen Faden leichter
+    const hit = document.createElementNS(SVG_NS, "path");
+    hit.setAttribute("class", "thread-hit");
+    hit.setAttribute("d", d);
+
+    svg.append(hit, path);
+    threads.push({ path, hit, a, b, index, plucking: false });
   });
 
   // Pinköpfe zuletzt zeichnen: sie liegen damit ÜBER den Fadenenden,
@@ -115,6 +181,7 @@ export function initThreads(board) {
   if (!svg) return;
 
   const redraw = () => requestAnimationFrame(() => draw(board, svg));
+  watchHover(board);
   new ResizeObserver(redraw).observe(board);
   document.fonts?.ready.then(redraw); // nach dem Laden der Schriften verschieben sich Zettel
   redraw();
